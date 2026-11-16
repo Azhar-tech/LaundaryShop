@@ -29,8 +29,12 @@ function outFileForPath(routePath) {
 
 /**
  * react-helmet-async 3 on React 19 renders <title>/<meta>/<link>/<script>
- * into the component tree. Hoist them into <head> for crawlers, and strip
- * them from #root so hydration matches the client hoist.
+ * into the component tree. React hoists <title>/<meta>/<link> into <head> on
+ * the client, so hoist those here and strip them from #root to match.
+ *
+ * JSON-LD <script> tags are NOT hoisted by React: the client keeps them where
+ * the component renders. They must stay in #root, otherwise hydration adds a
+ * second copy in <body> next to the prerendered one in <head>.
  */
 function hoistHeadTagsFromBody(appHtml) {
   const parts = [];
@@ -43,7 +47,6 @@ function hoistHeadTagsFromBody(appHtml) {
   take(/<title\b[^>]*>[\s\S]*?<\/title>/gi);
   take(/<meta\b[^>]*>/gi);
   take(/<link\b[^>]*>/gi);
-  take(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi);
   return { body: appHtml, head: parts.join('\n    ') };
 }
 

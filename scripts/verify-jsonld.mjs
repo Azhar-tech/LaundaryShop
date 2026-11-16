@@ -74,8 +74,25 @@ for (const file of files) {
   const rel = path.relative(process.cwd(), file);
   let match;
   const re = new RegExp(LD_RE.source, 'gi');
+  const seenIds = new Set();
+  let pageRatings = 0;
+  const headEnd = html.indexOf('</head>');
   while ((match = re.exec(html))) {
     blocks += 1;
+    // React keeps JSON-LD where the component renders it. A copy in <head>
+    // would be duplicated in <body> once the page hydrates.
+    if (match.index < headEnd) {
+      console.error(`FAIL ${rel} has JSON-LD in <head>; it must stay inside #root`);
+      failed = true;
+    }
+    const id = /\bid=["']([^"']+)["']/.exec(match[0].slice(0, match[0].indexOf('>')))?.[1];
+    if (id) {
+      if (seenIds.has(id)) {
+        console.error(`FAIL ${rel} has duplicate JSON-LD id "${id}"`);
+        failed = true;
+      }
+      seenIds.add(id);
+    }
     const raw = decodeEntities(match[1].trim());
     let parsed;
     try {
@@ -90,7 +107,9 @@ for (const file of files) {
       console.error(`FAIL ${rel} emits Review schema`);
       failed = true;
     }
-    for (const rating of collectAggregateRatings(parsed)) {
+    // The collector reaches a rating both via its parent and directly; count each object once.
+    for (const rating of new Set(collectAggregateRatings(parsed))) {
+      pageRatings += 1;
       const visible = `${rating.reviewCount} Google reviews`;
       if (!html.includes(String(rating.ratingValue)) || !html.includes(visible)) {
         console.error(
@@ -99,6 +118,10 @@ for (const file of files) {
         failed = true;
       }
     }
+  }
+  if (pageRatings > 1) {
+    console.error(`FAIL ${rel} has ${pageRatings} aggregateRating blocks; expected at most 1`);
+    failed = true;
   }
 }
 
