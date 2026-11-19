@@ -1,5 +1,6 @@
 import { LOCATIONS, getWhatsAppUrl } from '../../seo/constants.js';
 import { getLandingPage } from '../landingPages.js';
+import { formatLongDate } from '../prices.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
@@ -56,4 +57,14 @@ export function blogServiceLinksHtml({ lead, paths }) {
       <p>${lead} ${list}.</p>
     </div>
   </section>`;
+}
+
+/** Visible post dates: "Published 14 October 2026 · Updated 19 November 2026 · 5 min read". */
+export function blogMetaHtml({ publishedAt, updatedAt, readMinutes }) {
+  const published = `Published <time datetime="${publishedAt}">${formatLongDate(publishedAt)}</time>`;
+  const updated =
+    updatedAt && updatedAt !== publishedAt
+      ? ` · Updated <time datetime="${updatedAt}">${formatLongDate(updatedAt)}</time>`
+      : '';
+  return `<p class="lede blog-meta">${published}${updated} · ${readMinutes} min read</p>`;
 }

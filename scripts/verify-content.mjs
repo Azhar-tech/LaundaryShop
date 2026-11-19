@@ -108,7 +108,17 @@ const LAST_UPDATED_PAGES = [
   `/${LOCATIONS.pakway.slug}`,
 ];
 const HOWTO_PAGES = ['/', '/services'];
-const MIN_WORDS = { '/about': 700, '/contact': 500, '/services': 900 };
+const EXPANDED_POSTS = [
+  '/blog/blanket-wash-offer-5th-free-islamabad',
+  '/blog/wash-and-fold-vs-laundromat-islamabad',
+  '/blog/how-often-dry-clean-suits-islamabad',
+];
+const MIN_WORDS = {
+  '/about': 700,
+  '/contact': 500,
+  '/services': 900,
+  ...Object.fromEntries(EXPANDED_POSTS.map((r) => [r, 1000])),
+};
 const REQUIRED_TYPES = {
   '/': ['Organization', 'FAQPage', 'HowTo'],
   '/about': ['AboutPage', 'Organization'],
@@ -212,6 +222,14 @@ for (const route of getPrerenderPaths()) {
 
   if (MIN_WORDS[route]) {
     if (row.words < MIN_WORDS[route]) fail(`${route} has ${row.words} words, want ${MIN_WORDS[route]}+`);
+  }
+
+  if (EXPANDED_POSTS.includes(route)) {
+    const post = findAll(blocks, 'BlogPosting')[0];
+    if (!post?.author?.name) fail(`${route} BlogPosting lacks author`);
+    if (post?.dateModified !== CONTENT_UPDATED) fail(`${route} BlogPosting dateModified is ${post?.dateModified}`);
+    if (!text.includes(`Updated ${prices.formatLongDate(CONTENT_UPDATED)}`)) fail(`${route} missing visible updated date`);
+    if (!/Rs\. \d/.test(text)) fail(`${route} shows no price from the price list`);
   }
 
   // Internal links.

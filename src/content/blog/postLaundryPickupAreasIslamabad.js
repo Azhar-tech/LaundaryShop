@@ -13,6 +13,7 @@ export const post = {
   keywords:
     'laundry pickup Islamabad, laundry delivery F10, G15 laundry, Bahria laundry pickup, LaundryCare.pk areas',
   publishedAt: '2026-03-05',
+  updatedAt: '2026-11-19',
   readMinutes: 4,
   excerpt:
     'Two shops, one umbrella brand — here is how we split pickup routes between New Way (F10) and Pak Way (G15), and how to book the shop nearest you.',
@@ -22,7 +23,7 @@ export const post = {
       <p class="blog-breadcrumb"><a href="/">Home</a> · <a href="/blog">Blog</a> · Pickup areas</p>
       <span class="eyebrow" style="margin-bottom:14px">Service areas</span>
       <h1>Laundry pickup areas in Islamabad — F10, G15 &amp; twin cities</h1>
-      <p class="lede blog-meta">Published 5 March 2026 · ${4} min read</p>
+      <p class="lede blog-meta">Published 5 March 2026 · Updated 19 November 2026 · ${4} min read</p>
       <p class="lede">
         <strong>Laundry pickup in Islamabad</strong> should not mean guessing whether a rider will reach your sector. LaundryCare.pk runs two shops — <strong>New Way</strong> and <strong>Pak Way</strong> — with routes built around where each storefront already serves walk-in customers.
       </p>
@@ -56,9 +57,9 @@ export const post = {
       <p>
         For service details see our <a href="/laundry-service-islamabad">laundry service page</a> and <a href="/contact">contact &amp; maps</a>. Not sure which shop is closer? Use <a href="/laundry-near-me-islamabad">laundry near me</a> tips or message both numbers — we will point you to the right rider.
       </p>
- 
-  ${blogServiceLinksHtml({ lead: 'Once you know which shop covers your sector, find your counter with', paths: ['/laundry-near-me-islamabad', '/dry-cleaners-near-me-islamabad', '/laundry-service-islamabad'] })}   </div>
+    </div>
   </section>
+  ${blogServiceLinksHtml({ lead: 'Once you know which shop covers your sector, find your counter with', paths: ['/laundry-near-me-islamabad', '/dry-cleaners-near-me-islamabad', '/laundry-service-islamabad'] })}   </div>
   ${blogBookCtaHtml({ highlight: 'both' })}
 `,
 };

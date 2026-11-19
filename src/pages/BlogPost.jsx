@@ -5,6 +5,7 @@ import { buildRelatedPostsHtml } from '../content/blog/blogIndexMarkup.js';
 import { SeoHead } from '../seo/SeoHead.jsx';
 import { JsonLdScript } from '../seo/JsonLdScript.jsx';
 import { getArticleJsonLd, getBlogBreadcrumbJsonLd } from '../seo/articleJsonLd.js';
+import { PriceSection } from '../components/PriceTable.jsx';
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -47,7 +48,23 @@ export default function BlogPost() {
       />
       <JsonLdScript id={`ld-article-${post.slug}`} json={getArticleJsonLd(post)} />
       <JsonLdScript id={`ld-breadcrumb-${post.slug}`} json={getBlogBreadcrumbJsonLd(post)} />
-      <PageContent html={post.html} />
+      <PageContent
+        html={post.html}
+        slots={
+          post.priceCategories
+            ? {
+                prices: (
+                  <PriceSection
+                    categoryIds={post.priceCategories}
+                    heading={post.priceHeading}
+                    intro={post.priceIntro}
+                    linkToFullList
+                  />
+                ),
+              }
+            : undefined
+        }
+      />
       <PageContent html={buildRelatedPostsHtml(post.slug)} />
     </>
   );
