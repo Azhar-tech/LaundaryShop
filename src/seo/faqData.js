@@ -1,10 +1,20 @@
 /** Shared FAQ entries: visible copy on home must match FAQPage schema. */
 
 import { LOCATIONS } from './constants.js';
+import { formatPkr, getPriceItem } from '../content/prices.js';
 
 const { newWay: NW, pakway: PW } = LOCATIONS;
 
+const price = (categoryId, itemId) => formatPkr(getPriceItem(categoryId, itemId).price);
+
+/** Direct-answer price FAQ. Shared by the visible FAQ and FAQPage JSON-LD on home, F-10 and dry cleaning. */
+export const PRICE_FAQ = {
+  q: 'How much does dry cleaning cost in Islamabad?',
+  a: `At ${NW.name} in F-10, a shalwar kameez dry clean is ${price('shalwar-kameez', 'dry-clean')}, a pant coat ${price('winter-wear', 'pant-coat')}, and a blanket ${price('winter-wear', 'blanket')}, with free pickup and delivery. Pak Way prices may differ, call to confirm.`,
+};
+
 export const HOME_FAQ = [
+  PRICE_FAQ,
   {
     q: 'Do you offer laundry pickup in Islamabad?',
     a: 'Yes. We offer free laundry pickup and delivery across Islamabad and nearby areas—including F sectors, parts of Rawalpindi, Bahria Town, and DHA. WhatsApp us to book a time slot.',
@@ -71,6 +81,7 @@ export const LAUNDRY_SERVICE_FAQ = [
 ];
 
 export const DRY_CLEANING_FAQ = [
+  PRICE_FAQ,
   {
     q: 'Which clothes should be dry cleaned rather than washed?',
     a: 'Suits, blazers, wool coats, silk, beaded sarees, lehengas, structured kameez and anything labelled “dry clean only”. If you are unsure, WhatsApp a photo before pickup.',
@@ -179,6 +190,7 @@ export const DRY_CLEANERS_NEAR_ME_FAQ = [
 ];
 
 export const NEW_WAY_FAQ = [
+  PRICE_FAQ,
   {
     q: 'Where is New Way Dry Cleaners in F-10?',
     a: `New Way Dry Cleaners and Steam Press is at ${NW.fullAddress}. Use plus code ${NW.plusCode} in Google Maps, or open directions from this shop page.`,
@@ -197,7 +209,7 @@ export const NEW_WAY_FAQ = [
   },
   {
     q: 'How do I book New Way on WhatsApp?',
-    a: `Message ${NW.phoneDisplay}. Send your sector, a time window, and a photo if you want a quote. You can also call ${NW.phoneSecondaryDisplay}. Quotes stay on WhatsApp — there is no public price list.`,
+    a: `Message ${NW.phoneDisplay}. Send your sector, a time window, and a photo if you want a quote. You can also call ${NW.phoneSecondaryDisplay}. Our price list is on the services page; sofa, carpet and special pieces are quoted on WhatsApp.`,
   },
 ];
 
@@ -220,7 +232,7 @@ export const PAKWAY_FAQ = [
   },
   {
     q: 'How do I book Pak Way on WhatsApp?',
-    a: `WhatsApp ${PW.phoneDisplay} with your sector, a window, and a photo for a quote. There is no public price list. Pickup and delivery stay free in covered G-sector areas.`,
+    a: `WhatsApp ${PW.phoneDisplay} with your sector, a window, and a photo for a quote. The published price list is for New Way F-10; Pak Way prices may differ, so call to confirm. Pickup and delivery stay free in covered G-sector areas.`,
   },
 ];
 

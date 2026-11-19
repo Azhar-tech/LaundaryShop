@@ -133,6 +133,8 @@ export const MARKUP = `
     </div>
   </section>
 
+  <!--slot:prices-->
+
   __FAQ__
 
   ${quoteCtaHtml({

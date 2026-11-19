@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 import parse, { attributesToProps, domToReact } from 'html-react-parser';
 import { Link } from 'react-router-dom';
 
@@ -14,8 +14,26 @@ function rewriteStaticLinks(html) {
   );
 }
 
-export function PageContent({ html }) {
-  const content = useMemo(() => rewriteStaticLinks(html), [html]);
+/**
+ * React components (price tables, reviews) can sit inside HTML-string pages. Put
+ * `<!--slot:name-->` between two top-level sections and pass `slots={{ name: <Node /> }}`.
+ */
+const SLOT_RE = /<!--slot:([a-z0-9-]+)-->/g;
+
+function splitSlots(html) {
+  const parts = [];
+  let last = 0;
+  for (const match of html.matchAll(SLOT_RE)) {
+    parts.push({ html: html.slice(last, match.index) });
+    parts.push({ slot: match[1] });
+    last = match.index + match[0].length;
+  }
+  parts.push({ html: html.slice(last) });
+  return parts;
+}
+
+export function PageContent({ html, slots }) {
+  const parts = useMemo(() => splitSlots(rewriteStaticLinks(html)), [html]);
 
   const options = {
     replace(domNode) {
@@ -34,5 +52,13 @@ export function PageContent({ html }) {
     },
   };
 
-  return <>{parse(content, options)}</>;
+  return (
+    <>
+      {parts.map((part, index) => (
+        <Fragment key={index}>
+          {'slot' in part ? (slots?.[part.slot] ?? null) : parse(part.html, options)}
+        </Fragment>
+      ))}
+    </>
+  );
 }

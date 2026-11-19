@@ -1,7 +1,10 @@
-import { LOCATIONS, SITE_NAME, SITE_URL } from './constants.js';
+import { CONTENT_UPDATED, LOCATIONS, SITE_NAME, SITE_URL } from './constants.js';
+import { formatPkr, getPriceItem } from '../content/prices.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
+
+const price = (categoryId, itemId) => formatPkr(getPriceItem(categoryId, itemId).price);
 
 export const TITLE_SUFFIX = ` | ${SITE_NAME}`;
 
@@ -12,7 +15,7 @@ function entry(path, titleWithoutSuffix, description, extra = {}) {
     exactTitle: `${titleWithoutSuffix}${TITLE_SUFFIX}`,
     description,
     canonical: `${SITE_URL}${path === '/' ? '/' : path}`,
-    lastmod: extra.lastmod || '2026-11-06',
+    lastmod: extra.lastmod || CONTENT_UPDATED,
     keywords: extra.keywords,
   };
 }
@@ -45,9 +48,9 @@ export const PAGE_META = {
   ),
   '/services': entry(
     '/services',
-    'Laundry Services in Islamabad',
-    `Dry cleaning, wash and fold, steam press, sofa and carpet care with free pickup. New Way F-10 ${NW.hoursShort} and Pak Way G-15 ${PW.hoursShort} every day in Islamabad.`,
-    { keywords: 'laundry services Islamabad, dry cleaning, wash and fold, steam press' },
+    'Dry Cleaning & Laundry Prices Islamabad',
+    `Dry cleaning and laundry prices in Islamabad at New Way F-10: shalwar kameez from ${price('shalwar-kameez', 'wash-press')}, shirts ${price('shirts-pants', 'shirt')}, pant coat ${price('winter-wear', 'pant-coat')}. Free pickup and delivery.`,
+    { keywords: 'dry cleaning prices Islamabad, laundry prices Islamabad, dry cleaning rates, wash and fold, steam press' },
   ),
   '/new-way-dry-cleaners-f10': entry(
     '/new-way-dry-cleaners-f10',

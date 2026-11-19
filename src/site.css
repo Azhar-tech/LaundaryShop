@@ -1541,3 +1541,40 @@ a.nav-drawer-link.active {
     transform: none;
   }
 }
+
+/* ── Price tables (PriceTable component) ───────────────────── */
+.price-section { background: var(--blue-50); }
+.price-updated { margin: 0 0 24px; font-size: 15px; color: var(--ink-soft); }
+.price-updated strong { color: var(--ink); }
+.price-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px; align-items: start;
+}
+.price-card {
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  overflow-x: auto; box-shadow: var(--shadow-sm);
+}
+.price-table { width: 100%; border-collapse: collapse; }
+.price-table caption {
+  caption-side: top; text-align: left; padding: 18px 22px;
+  font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--ink);
+}
+.price-table .price-table-sub { display: block; font-family: var(--font-body); font-weight: 500; font-size: 12.5px; color: var(--ink-mute); margin-top: 2px; }
+.price-table thead th {
+  text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-soft); background: var(--blue-50); padding: 10px 22px; border-bottom: 1px solid var(--line-soft);
+}
+.price-table tbody th,
+.price-table tbody td { padding: 12px 22px; border-bottom: 1px dashed var(--line-soft); font-size: 15px; }
+.price-table tbody th { text-align: left; font-weight: 500; color: var(--ink); }
+.price-table tbody tr:last-child th,
+.price-table tbody tr:last-child td { border-bottom: 0; }
+.price-table .price-table-amount { text-align: right; white-space: nowrap; font-family: var(--font-display); font-weight: 600; color: var(--ink); }
+.price-note { margin: 22px 0 0; max-width: 78ch; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+@media (max-width: 480px) {
+  .price-grid { grid-template-columns: 1fr; }
+  .price-table caption { padding: 16px 16px; }
+  .price-table thead th,
+  .price-table tbody th,
+  .price-table tbody td { padding-left: 16px; padding-right: 16px; }
+}

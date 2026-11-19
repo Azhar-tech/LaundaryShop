@@ -1,8 +1,22 @@
 /** Canonical public site (www, HTTPS, no trailing slash on paths). */
 export const SITE_URL = 'https://www.laundrycare.pk';
 
-/** Quotes are on WhatsApp. No public itemised price list. */
-export const PRICE_LIST_URL = '';
+/**
+ * ISO date the page copy was last reviewed. Bump by hand when page content changes.
+ * Drives the visible "Last updated" line, dateModified in JSON-LD and sitemap lastmod.
+ */
+export const CONTENT_UPDATED = '2026-11-19';
+
+export {
+  PRICES_UPDATED,
+  PRICES_UPDATED_LABEL,
+  PRICE_CATEGORIES,
+  PRICE_CURRENCY,
+  PRICE_SHOP_ID,
+} from '../content/prices.js';
+
+/** Public price list (New Way F-10 prices). Sofa, carpet and special pieces are still quoted on WhatsApp. */
+export const PRICE_LIST_URL = `${SITE_URL}/services#prices`;
 
 export const LOGO_URL = `${SITE_URL}/logo.webp`;
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.webp`;
@@ -56,6 +70,9 @@ export const LOCATIONS = {
     alternateName: 'LaundryCare.pk',
     primaryCategory: 'Dry cleaner',
     secondaryCategory: 'Laundry',
+    // TODO(owner): the printed New Way price list shows 0313 555 7878. That matches neither number below
+    // (Google Business Profile: 0323 555 7878 primary, 0345 481 0410 secondary). Phones are unchanged
+    // until the owner confirms which number is correct, then update here only.
     phone: '+923235557878',
     phoneDisplay: '0323 555 7878',
     phoneSecondary: '+923454810410',

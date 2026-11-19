@@ -1,4 +1,5 @@
 import { getGoogleRating } from '../../seo/constants.js';
+import { PRICE_SHOP_ID } from '../../content/prices.js';
 
 /** Build location page HTML from a LOCATIONS entry. */
 
@@ -36,7 +37,7 @@ function shopGuideHtml(loc, other) {
         <p>
           Call or WhatsApp <a href="tel:${loc.phone}">${loc.phoneDisplay}</a>
           ${loc.phoneSecondary ? ` or <a href="tel:${loc.phoneSecondary}">${loc.phoneSecondaryDisplay}</a>` : ''}
-          if you want a rider instead of a walk-in. Quotes stay on WhatsApp; there is no public price list.
+          if you want a rider instead of a walk-in. Our <a href="/services#prices">price list</a> covers the everyday items; sofa and carpet jobs are quoted on WhatsApp.
           ${loc.sinceYear ? `This F-10 counter has been serving the market since ${loc.sinceYear}.` : ''}
         </p>
         <h2>Services at this F-10 shop</h2>
@@ -84,7 +85,7 @@ function shopGuideHtml(loc, other) {
           Pak Way Dry Cleaners is at ${loc.fullAddress}. Shop 16 is in the basement of Century Mall Plaza
           at G15 Markaz. Walk in during ${loc.hoursShort}, every day, or WhatsApp
           <a href="tel:${loc.phone}">${loc.phoneDisplay}</a> and a rider will collect from your door.
-          Quotes stay on WhatsApp; there is no public price list.
+          The published <a href="/services#prices">price list</a> is for New Way F-10; Pak Way prices may differ, call to confirm.
         </p>
         <p>
           If you are comparing counters, New Way sits in F-10 Idrees Market;
@@ -194,6 +195,8 @@ export function buildLocationMarkup(loc, other, urls) {
       ${shopGuideHtml(loc, other)}
     </div>
   </section>
+
+  ${loc.id === PRICE_SHOP_ID ? '<!--slot:prices-->' : ''}
 
   <section class="section">
     <div class="container">

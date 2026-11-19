@@ -55,7 +55,7 @@ function applyHelmet(template, appHtml, helmet) {
 
   const htmlAttrs = helmet?.htmlAttributes?.toString?.() || '';
   if (htmlAttrs) {
-    html = html.replace(/<html([^>]*)>/i, `<html$1 ${htmlAttrs}>`);
+    html = html.replace(/<html([^>]*)>/i, (_, attrs) => `<html${attrs} ${htmlAttrs}>`);
   }
 
   const hoisted = hoistHeadTagsFromBody(appHtml);
@@ -70,10 +70,11 @@ function applyHelmet(template, appHtml, helmet) {
     .filter(Boolean)
     .join('\n    ');
 
-  html = html.replace('</head>', `    ${headBits}\n  </head>`);
+  // Function replacers: a plain string would turn "$$" (e.g. priceRange) into "$".
+  html = html.replace('</head>', () => `    ${headBits}\n  </head>`);
   html = html.replace(
     /<div id="root"><\/div>/,
-    `<div id="root">${hoisted.body}</div>`,
+    () => `<div id="root">${hoisted.body}</div>`,
   );
   return html;
 }

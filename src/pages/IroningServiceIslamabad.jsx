@@ -1,6 +1,8 @@
 import { PageContent } from '../PageContent.jsx';
 import { MARKUP as MARKUP_RAW } from '../content/seo/ironingServiceIslamabad.js';
 import { PageSeo } from '../seo/PageSeo.jsx';
+import { PriceSection } from '../components/PriceTable.jsx';
+import { PRICE_CATEGORY_IDS } from '../content/prices.js';
 import { JsonLdScript } from '../seo/JsonLdScript.jsx';
 import { IRONING_FAQ } from '../seo/faqData.js';
 import { buildFaqSectionHtml } from '../seo/faqMarkup.js';
@@ -31,7 +33,20 @@ export default function IroningServiceIslamabad() {
       <JsonLdScript id="ld-crumb-ironing" json={ld.breadcrumb} />
       <JsonLdScript id="ld-faq-ironing" json={ld.faq} />
       <JsonLdScript id="ld-service-ironing" json={ld.service} />
-      <PageContent html={MARKUP} />
+      <PageContent
+        html={MARKUP}
+        slots={{
+          prices: (
+            <PriceSection
+              categoryIds={PRICE_CATEGORY_IDS.ironing}
+              heading="Ironing and steam press prices in Islamabad"
+              intro="Official prices from our F-10 shop for shalwar kameez, shirts and pants."
+              note="This list has no separate press-only line. Wash & Press includes pressing, and press-only jobs are quoted on WhatsApp."
+              linkToFullList
+            />
+          ),
+        }}
+      />
     </>
   );
 }

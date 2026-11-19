@@ -1,6 +1,7 @@
 import { PageContent } from '../PageContent.jsx';
 import { buildLocationMarkup } from '../content/seo/locationPageMarkup.js';
 import { PageSeo } from '../seo/PageSeo.jsx';
+import { PriceSection } from '../components/PriceTable.jsx';
 import { JsonLdScript } from '../seo/JsonLdScript.jsx';
 import { getLocationBreadcrumbJsonLd, getLocationJsonLd } from '../seo/localBusinessJsonLd.js';
 import { NEW_WAY_FAQ, getFaqJsonLd } from '../seo/faqData.js';
@@ -33,7 +34,17 @@ export default function NewWayLocation() {
       <JsonLdScript id="ld-json-new-way" json={getLocationJsonLd('newWay')} />
       <JsonLdScript id="ld-faq-new-way" json={getFaqJsonLd(NEW_WAY_FAQ)} />
       <JsonLdScript id="ld-crumb-new-way" json={getLocationBreadcrumbJsonLd('newWay')} />
-      <PageContent html={MARKUP} />
+      <PageContent
+        html={MARKUP}
+        slots={{
+          prices: (
+            <PriceSection
+              heading="New Way F-10 price list"
+              intro="The official price list for this shop. Sofa, carpet and special pieces are quoted on WhatsApp."
+            />
+          ),
+        }}
+      />
     </>
   );
 }

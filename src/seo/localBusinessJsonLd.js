@@ -7,6 +7,7 @@ import {
   getGoogleRating,
   getLocationPageUrl,
 } from './constants.js';
+import { PRICE_SHOP_ID, getPriceRangeLabel } from '../content/prices.js';
 
 const DAYS_ALL = [
   'Monday',
@@ -55,7 +56,8 @@ export function getLocationJsonLd(locationId) {
     image: LOGO_URL,
     logo: LOGO_URL,
     telephone: loc.phone,
-    priceRange: '$$',
+    // Only New Way has a confirmed price list; its range comes from that list.
+    priceRange: loc.id === PRICE_SHOP_ID ? getPriceRangeLabel() : '$$',
     parentOrganization: {
       '@type': 'Organization',
       name: SITE_NAME,
