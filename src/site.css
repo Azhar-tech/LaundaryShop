@@ -1578,3 +1578,7 @@ a.nav-drawer-link.active {
   .price-table tbody th,
   .price-table tbody td { padding-left: 16px; padding-right: 16px; }
 }
+
+/* Reviews: figure.testi needs its UA margin removed */
+figure.testi { margin: 0; }
+figure.testi blockquote { margin: 0; }

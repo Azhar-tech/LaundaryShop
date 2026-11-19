@@ -6,6 +6,7 @@ import {
   SOCIAL_LINKS,
   getGoogleRating,
   getLocationPageUrl,
+  getWhatsAppProfileUrl,
 } from './constants.js';
 import { PRICE_SHOP_ID, getPriceRangeLabel } from '../content/prices.js';
 
@@ -143,10 +144,26 @@ export function getLocationJsonLd(locationId) {
   return node;
 }
 
-/** Organization + both locations for homepage. */
-export function getOrganizationJsonLd() {
+/**
+ * sameAs for the umbrella brand: Google Maps/GBP listings, Facebook and WhatsApp chat links
+ * always come from constants.js. Instagram, Bing and Apple appear only once their URL is filled in.
+ */
+function getOrganizationSameAs() {
   const locations = Object.values(LOCATIONS);
+  const urls = [
+    ...locations.map((loc) => loc.gbpUrl),
+    SOCIAL_LINKS.facebook,
+    SOCIAL_LINKS.instagram,
+    SOCIAL_LINKS.bing,
+    SOCIAL_LINKS.apple,
+    ...locations.map((loc) => getWhatsAppProfileUrl(loc)),
+  ];
+  return [...new Set(urls.filter(Boolean))];
+}
 
+/** Organization node shared by the homepage graph and the About page (same @id). */
+export function getOrganizationNode() {
+  const locations = Object.values(LOCATIONS);
   const organization = {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
@@ -166,13 +183,19 @@ export function getOrganizationJsonLd() {
       },
     })),
   };
-  const orgSameAs = [SOCIAL_LINKS.instagram, SOCIAL_LINKS.facebook].filter(Boolean);
-  if (orgSameAs.length) organization.sameAs = orgSameAs;
+  const sameAs = getOrganizationSameAs();
+  if (sameAs.length) organization.sameAs = sameAs;
+  return organization;
+}
+
+/** Organization + both locations for homepage. */
+export function getOrganizationJsonLd() {
+  const locations = Object.values(LOCATIONS);
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      organization,
+      getOrganizationNode(),
       ...locations.map((loc) => {
         const summary = getLocationJsonLd(loc.id);
         // Keep AggregateRating on the shop page, where the Google score is shown.

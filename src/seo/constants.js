@@ -30,7 +30,13 @@ export const SITE_NAME = 'LaundryCare.pk';
 export const SOCIAL_LINKS = {
   instagram: '', // TODO: paste Instagram profile URL
   facebook: 'https://www.facebook.com/profile.php?id=61555667625168',
+  bing: '', // TODO(owner): paste the Bing Places listing URL once it exists
+  apple: '', // TODO(owner): paste the Apple Business Connect / Maps listing URL once it exists
 };
+
+/** Google "Write a review" link for the New Way profile. Hides the "Review us on Google" button while empty. */
+// TODO(owner): paste the link from Google Business Profile > Get more reviews > Share review form.
+export const REVIEW_URL = '';
 
 const SHARED_ADDRESS = {
   addressLocality: 'Islamabad',
@@ -186,6 +192,11 @@ export function getLocationMapsEmbedUrl(loc) {
 export function getWhatsAppUrl(loc, text = loc.whatsappText) {
   const digits = loc.phone.replace(/\D/g, '');
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
+/** Plain wa.me chat URL (no prefilled text) for schema sameAs. */
+export function getWhatsAppProfileUrl(loc) {
+  return `https://wa.me/${loc.phone.replace(/\D/g, '')}`;
 }
 
 /** Backward-compatible alias — primary legacy references use New Way F10. */
