@@ -7,7 +7,7 @@
  */
 
 /** Google "Write a review" link for the New Way profile. The button stays hidden while empty. */
-export const REVIEWS_URL = '';
+export const REVIEWS_URL = 'https://g.page/r/CRCs08wW5nvIEAE/review';
 
 // TODO(owner): add more real Google reviews with written text. Never invent or edit reviews.
 /** @type {{ author: string, rating: number, text: string, relativeDate: string, source: 'Google' }[]} */
