@@ -1,4 +1,4 @@
-import { blogBookCtaHtml } from './blogCta.js';
+import { blogBookCtaHtml, blogServiceLinksHtml } from './blogCta.js';
 import { LOCATIONS } from '../../seo/constants.js';
 
 const NW = LOCATIONS.newWay;
@@ -56,7 +56,8 @@ export const post = {
       <p>
         For service details see our <a href="/laundry-service-islamabad">laundry service page</a> and <a href="/contact">contact &amp; maps</a>. Not sure which shop is closer? Use <a href="/laundry-near-me-islamabad">laundry near me</a> tips or message both numbers — we will point you to the right rider.
       </p>
-    </div>
+ 
+  ${blogServiceLinksHtml({ lead: 'Once you know which shop covers your sector, find your counter with', paths: ['/laundry-near-me-islamabad', '/dry-cleaners-near-me-islamabad', '/laundry-service-islamabad'] })}   </div>
   </section>
   ${blogBookCtaHtml({ highlight: 'both' })}
 `,

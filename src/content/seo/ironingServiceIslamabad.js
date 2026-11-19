@@ -5,6 +5,7 @@ import {
   processSectionHtml,
   PRIMARY_WHATSAPP_HREF,
   quoteCtaHtml,
+  relatedLinksHtml,
 } from '../../seo/landingHtml.js';
 import { LOCATIONS } from '../../seo/constants.js';
 
@@ -121,6 +122,8 @@ export const MARKUP = `
   <!--slot:prices-->
 
   __FAQ__
+
+  ${relatedLinksHtml('/ironing-service-islamabad')}
 
   ${quoteCtaHtml({
     heading: 'Send a shirt count. Get a press quote.',

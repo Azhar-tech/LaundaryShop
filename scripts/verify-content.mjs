@@ -16,6 +16,7 @@ const prices = await imp('src/content/prices.js');
 const { getPrerenderPaths } = await imp('src/seo/prerenderRoutes.js');
 const { PICKUP_STEPS, PICKUP_HOWTO_NAME } = await imp('src/content/pickupSteps.js');
 const { buildLlmsTxt } = await imp('scripts/write-llms-txt.mjs');
+const { LANDING_PAGES } = await imp('src/content/landingPages.js');
 
 const { CONTENT_UPDATED, LOCATIONS } = c;
 const NW = LOCATIONS.newWay;
@@ -122,6 +123,15 @@ const REQUIRED_TYPES = {
   '/dry-cleaners-near-me-islamabad': ['Service', 'FAQPage', 'WebPage'],
 };
 
+/** Internal hrefs (no fragments) found in an HTML fragment. */
+function internalHrefs(html) {
+  const out = new Set();
+  for (const m of html.matchAll(/href=["'](\/[^"'#?]*)/g)) out.add(m[1]);
+  return out;
+}
+
+const LANDING_PATHS = LANDING_PAGES.map((p) => p.path);
+
 const report = [];
 
 for (const route of getPrerenderPaths()) {
@@ -202,6 +212,33 @@ for (const route of getPrerenderPaths()) {
 
   if (MIN_WORDS[route]) {
     if (row.words < MIN_WORDS[route]) fail(`${route} has ${row.words} words, want ${MIN_WORDS[route]}+`);
+  }
+
+  // Internal links.
+  const mainHtml = html.slice(html.indexOf('</header>'), html.indexOf('<footer'));
+  const footerHtml = html.slice(html.indexOf('<footer'));
+  const mainLinks = internalHrefs(mainHtml);
+
+  if (route !== '/404') {
+    const footerLinks = internalHrefs(footerHtml);
+    for (const target of ['/services', ...LANDING_PATHS]) {
+      if (!footerLinks.has(target)) fail(`${route} footer does not link to ${target}`);
+    }
+  }
+  if (route === '/') {
+    for (const target of ['/ironing-service-islamabad', '/laundry-service-islamabad', '/services']) {
+      if (!mainLinks.has(target)) fail(`/ body does not link to ${target}`);
+    }
+  }
+  const landing = LANDING_PAGES.find((p) => p.path === route);
+  if (landing) {
+    for (const target of [...landing.related, `/${NW.slug}`]) {
+      if (!mainLinks.has(target)) fail(`${route} does not link to related page ${target}`);
+    }
+  }
+  if (route.startsWith('/blog/')) {
+    const landingLinks = LANDING_PATHS.filter((p) => mainLinks.has(p));
+    if (landingLinks.length < 2) fail(`${route} links to ${landingLinks.length} landing pages, want 2+`);
   }
 
   report.push(row);

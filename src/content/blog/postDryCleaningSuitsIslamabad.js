@@ -1,4 +1,4 @@
-import { blogBookCtaHtml } from './blogCta.js';
+import { blogBookCtaHtml, blogServiceLinksHtml } from './blogCta.js';
 import { LOCATIONS } from '../../seo/constants.js';
 
 const NW = LOCATIONS.newWay;
@@ -54,7 +54,8 @@ export const post = {
       <p>
         <a href="/new-way-dry-cleaners-f10">New Way Dry Cleaners</a> at F10/2 Idrees Market has handled suits, bridal wear, and coats since ${NW.sinceYear}, with free pickup across F sectors, E-11, Bahria, and DHA. For G-13 to G-16, <a href="/dry-cleaners-near-me-islamabad">Pak Way G15</a> is often closer — same quality bar, different doorstep routes.
       </p>
-    </div>
+ 
+  ${blogServiceLinksHtml({ lead: 'To get a suit cleaned or pressed, read about', paths: ['/dry-cleaning-islamabad', '/ironing-service-islamabad', '/dry-cleaners-near-me-islamabad'] })}   </div>
   </section>
   ${blogBookCtaHtml({ highlight: 'newWay' })}
 `,

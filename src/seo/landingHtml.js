@@ -1,5 +1,6 @@
 import { CONTENT_UPDATED, LOCATIONS, getWhatsAppUrl } from './constants.js';
 import { formatLongDate } from '../content/prices.js';
+import { getLandingPage } from '../content/landingPages.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
@@ -86,6 +87,33 @@ export function areasHtml({ heading, intro }) {
           <p style="margin: 0; line-height: 1.65;">${PW.areaLabel} · ${PW.phoneDisplay}<br/>Pickup: ${PW.pickupAreas}. Open ${PW.hoursShort} daily.</p>
         </article>
       </div>
+    </div>
+  </section>`;
+}
+
+const sentenceCase = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/**
+ * "Related services and your nearest shop" block for the five landing pages: the two most
+ * related landing pages (from LANDING_PAGES) plus the shop page that covers the reader's sector.
+ */
+export function relatedLinksHtml(path) {
+  const page = getLandingPage(path);
+  if (!page) throw new Error(`No landing page registered for ${path}`);
+  const related = page.related.map((p) => getLandingPage(p));
+  const items = related
+    .map((r) => `<li><a href="${r.path}">${sentenceCase(r.anchor)}</a>: ${r.summary}</li>`)
+    .join('\n        ');
+
+  return `
+  <section class="section" id="related" aria-labelledby="related-heading" style="background: var(--blue-50);">
+    <div class="container blog-prose">
+      <h2 id="related-heading">Related services and your nearest shop</h2>
+      <ul class="seo-checklist">
+        ${items}
+        <li>Nearest shop: <a href="/${NW.slug}">${NW.name} in ${NW.areaLabel}</a> covers ${NW.pickupAreas}. <a href="/${PW.slug}">${PW.name} in ${PW.areaLabel}</a> covers ${PW.pickupAreas}.</li>
+        <li>Prices: see the <a href="/services#prices">dry cleaning and laundry price list for Islamabad</a>.</li>
+      </ul>
     </div>
   </section>`;
 }

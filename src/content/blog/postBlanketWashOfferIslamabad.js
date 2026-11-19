@@ -1,4 +1,4 @@
-import { blogBookCtaHtml } from './blogCta.js';
+import { blogBookCtaHtml, blogServiceLinksHtml } from './blogCta.js';
 import { LOCATIONS } from '../../seo/constants.js';
 
 const NW = LOCATIONS.newWay;
@@ -67,7 +67,8 @@ export const post = {
       <p>
         Need regular laundry too? See our <a href="/laundry-service-islamabad">laundry pickup service</a> or browse more tips on the <a href="/blog">blog</a>.
       </p>
-    </div>
+ 
+  ${blogServiceLinksHtml({ lead: 'Blankets are only part of winter care. For everyday clothes and bedding, and for pant coats and other pieces that need solvent, read about', paths: ['/laundry-service-islamabad', '/dry-cleaning-islamabad'] })}   </div>
   </section>
   ${blogBookCtaHtml({ highlight: 'both' })}
 `,

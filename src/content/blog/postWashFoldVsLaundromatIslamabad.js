@@ -1,4 +1,4 @@
-import { blogBookCtaHtml } from './blogCta.js';
+import { blogBookCtaHtml, blogServiceLinksHtml } from './blogCta.js';
 
 export const post = {
   slug: 'wash-and-fold-vs-laundromat-islamabad',
@@ -58,7 +58,8 @@ export const post = {
       <p>
         Many customers use both: laundromat for a quick gym kit, pickup for the main household load. Our shops — <a href="/new-way-dry-cleaners-f10">New Way F10</a> and <a href="/pak-way-dry-cleaners-g15">Pak Way G15</a> — also accept walk-ins if you prefer to drop bags yourself.
       </p>
-    </div>
+ 
+  ${blogServiceLinksHtml({ lead: 'To try pickup instead of the laundromat, start with', paths: ['/laundry-service-islamabad', '/laundry-near-me-islamabad', '/ironing-service-islamabad'] })}   </div>
   </section>
   ${blogBookCtaHtml({ highlight: 'both' })}
 `,

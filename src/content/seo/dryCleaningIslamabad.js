@@ -5,6 +5,7 @@ import {
   PRIMARY_WHATSAPP_HREF,
   processSectionHtml,
   quoteCtaHtml,
+  relatedLinksHtml,
 } from '../../seo/landingHtml.js';
 import { LOCATIONS } from '../../seo/constants.js';
 
@@ -136,6 +137,8 @@ export const MARKUP = `
   <!--slot:prices-->
 
   __FAQ__
+
+  ${relatedLinksHtml('/dry-cleaning-islamabad')}
 
   ${quoteCtaHtml({
     heading: 'Not sure whether to dry-clean?',

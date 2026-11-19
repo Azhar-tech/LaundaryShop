@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { LOCATIONS, SOCIAL_LINKS, getLocationPagePath, getWhatsAppUrl } from './seo/constants.js';
 import { useAnalytics } from './analytics.js';
 import { StickyContactBar } from './StickyContactBar.jsx';
+import { LANDING_PAGES } from './content/landingPages.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
@@ -288,20 +289,13 @@ export function Layout() {
               <h4>Services</h4>
               <ul>
                 <li>
-                  <Link to="/services#dry-cleaning">Dry Cleaning</Link>
+                  <Link to="/services">All services &amp; prices</Link>
                 </li>
-                <li>
-                  <Link to="/services#washing">Wash & Fold</Link>
-                </li>
-                <li>
-                  <Link to="/services#steam">Steam Press</Link>
-                </li>
-                <li>
-                  <Link to="/services#sofa">Sofa Cleaning</Link>
-                </li>
-                <li>
-                  <Link to="/services#carpet">Carpet Cleaning</Link>
-                </li>
+                {LANDING_PAGES.map((page) => (
+                  <li key={page.path}>
+                    <Link to={page.path}>{page.label}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
             <div>
@@ -314,27 +308,7 @@ export function Layout() {
                   <Link to={getLocationPagePath(PW)}>Pak Way — G15</Link>
                 </li>
                 <li>
-                  <Link to="/laundry-near-me-islamabad">Laundry near me</Link>
-                </li>
-                <li>
-                  <Link to="/dry-cleaners-near-me-islamabad">Dry cleaners near me</Link>
-                </li>
-                <li>
                   <Link to="/contact#book">Book pickup</Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4>Popular in Islamabad</h4>
-              <ul>
-                <li>
-                  <Link to="/laundry-service-islamabad">Laundry pickup Islamabad</Link>
-                </li>
-                <li>
-                  <Link to="/dry-cleaning-islamabad">Dry cleaning Islamabad</Link>
-                </li>
-                <li>
-                  <Link to="/ironing-service-islamabad">Ironing / steam press</Link>
                 </li>
               </ul>
             </div>

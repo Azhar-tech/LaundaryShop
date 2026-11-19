@@ -5,6 +5,7 @@ import {
   processSectionHtml,
   PRIMARY_WHATSAPP_HREF,
   quoteCtaHtml,
+  relatedLinksHtml,
 } from '../../seo/landingHtml.js';
 import { LOCATIONS } from '../../seo/constants.js';
 
@@ -126,6 +127,8 @@ export const MARKUP = `
   </section>
 
   __FAQ__
+
+  ${relatedLinksHtml('/laundry-near-me-islamabad')}
 
   ${quoteCtaHtml({
     heading: 'Laundry near you — message the closer shop',

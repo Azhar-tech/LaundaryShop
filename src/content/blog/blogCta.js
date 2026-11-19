@@ -1,4 +1,5 @@
 import { LOCATIONS, getWhatsAppUrl } from '../../seo/constants.js';
+import { getLandingPage } from '../landingPages.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
@@ -29,6 +30,30 @@ export function blogBookCtaHtml({ highlight = 'both' } = {}) {
           <a class="btn btn-ghost btn-lg" href="/services">See services</a>
         </div>
       </div>
+    </div>
+  </section>`;
+}
+
+/**
+ * Contextual links from a blog post to the landing pages it relates to.
+ * Anchor text comes from LANDING_PAGES so every link is descriptive.
+ *
+ * @param {{ lead: string, paths: string[] }} opts
+ */
+export function blogServiceLinksHtml({ lead, paths }) {
+  const links = paths.map((path) => {
+    const page = getLandingPage(path);
+    if (!page) throw new Error(`No landing page registered for ${path}`);
+    return `<a href="${page.path}">${page.anchor}</a>`;
+  });
+  const list =
+    links.length > 2 ? `${links.slice(0, -1).join(', ')} and ${links[links.length - 1]}` : links.join(' and ');
+
+  return `
+  <section class="section" style="padding-top:0;">
+    <div class="container blog-prose">
+      <h2>Related services</h2>
+      <p>${lead} ${list}.</p>
     </div>
   </section>`;
 }

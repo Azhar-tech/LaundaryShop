@@ -1,4 +1,4 @@
-import { blogBookCtaHtml } from './blogCta.js';
+import { blogBookCtaHtml, blogServiceLinksHtml } from './blogCta.js';
 
 export const post = {
   slug: 'dry-cleaning-vs-washing',
@@ -164,7 +164,8 @@ export const post = {
       <p>
         If you are unsure how to treat a particular garment, ask before you wash it. At <a href="/new-way-dry-cleaners-f10">New Way Dry Cleaners</a> in Idrees Market, F-10/2, Islamabad, we offer laundry, dry cleaning, ironing and steam pressing, blanket and quilt cleaning, carpet and sofa cleaning, and pickup and delivery. Send us a message about your item and we will point you in the right direction, or <a href="/services">explore all of our services</a>.
       </p>
-    </div>
+ 
+  ${blogServiceLinksHtml({ lead: 'To put this into practice, see', paths: ['/dry-cleaning-islamabad', '/laundry-service-islamabad', '/ironing-service-islamabad'] })}   </div>
   </section>
   ${blogBookCtaHtml({ highlight: 'newWay' })}
 `,
