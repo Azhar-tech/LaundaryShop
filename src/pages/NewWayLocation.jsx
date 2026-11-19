@@ -2,7 +2,7 @@ import { PageContent } from '../PageContent.jsx';
 import { buildLocationMarkup } from '../content/seo/locationPageMarkup.js';
 import { PageSeo } from '../seo/PageSeo.jsx';
 import { PriceSection } from '../components/PriceTable.jsx';
-import { GoogleReviews } from '../components/GoogleReviews.jsx';
+import { ReviewsSection } from '../components/ReviewsSection.jsx';
 import { JsonLdScript } from '../seo/JsonLdScript.jsx';
 import { getLocationBreadcrumbJsonLd, getLocationJsonLd } from '../seo/localBusinessJsonLd.js';
 import { getWebPageJsonLd } from '../seo/webPageJsonLd.js';
@@ -50,7 +50,7 @@ export default function NewWayLocation() {
       <PageContent
         html={MARKUP}
         slots={{
-          reviews: <GoogleReviews />,
+          reviews: <ReviewsSection />,
           prices: (
             <PriceSection
               heading="New Way F-10 price list"

@@ -82,6 +82,8 @@ export function buildContactGuideHtml() {
         Message the shop during its opening hours and we reply with a quote and a pickup slot. We do not promise a fixed reply time. If your job is urgent, call the shop on the number above instead of waiting for a message. Once your order is with us, most items are ready in about 24 hours, and same-day is available for many everyday items if you ask when you book. Bridal and heavily embellished pieces may take longer.
       </p>
 
+      <p><a href="${NW.gbpUrl}" target="_blank" rel="noopener">See our Google reviews</a></p>
+
       <h2>Prices before you book</h2>
       <p>
         You can check what an order will cost before you message. The <a href="/services#prices">price list</a> shows ${NW.name} prices for the F-10 shop. ${PW.name} prices may differ, call to confirm. For the full range of what we do, see <a href="/services">all services</a>, or the pages for <a href="/dry-cleaning-islamabad">dry cleaning</a>, <a href="/laundry-service-islamabad">laundry pickup</a> and <a href="/ironing-service-islamabad">ironing</a>.

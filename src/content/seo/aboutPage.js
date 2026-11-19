@@ -148,6 +148,7 @@ export function buildAboutMarkup() {
       <p>
         ${NW.name} is at ${NW.fullAddress}. ${PW.name} is at ${PW.fullAddress}. For pickup, message the shop closest to you on the <a href="/contact#book">contact page</a>, or read how it works on our <a href="/services">services and prices</a> page. If you are not sure which counter covers your sector, the <a href="/blog/laundry-pickup-areas-islamabad-f10-g15">pickup areas guide</a> explains the split.
       </p>
+      <p><a href="${NW.gbpUrl}" target="_blank" rel="noopener">See our Google reviews</a></p>
       <p>
         <a href="${getLocationMapsDirectionsUrl(NW)}" target="_blank" rel="noopener">Directions to ${NW.name}</a> ·
         <a href="${getLocationMapsDirectionsUrl(PW)}" target="_blank" rel="noopener">Directions to ${PW.name}</a>

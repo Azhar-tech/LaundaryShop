@@ -198,7 +198,7 @@ export function buildLocationMarkup(loc, other, urls) {
     </div>
   </section>
 
-  ${loc.id === PRICE_SHOP_ID ? '<!--slot:prices--><!--slot:reviews-->' : ''}
+  ${loc.id === PRICE_SHOP_ID ? '<!--slot:prices-->' : ''}
 
   <section class="section">
     <div class="container">
@@ -234,6 +234,8 @@ export function buildLocationMarkup(loc, other, urls) {
   </section>
 
   __FAQ__
+
+  ${loc.id === PRICE_SHOP_ID ? '<!--slot:reviews-->' : ''}
 
   <section style="padding: 0 0 96px;">
     <div class="container">

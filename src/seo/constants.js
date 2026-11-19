@@ -34,9 +34,6 @@ export const SOCIAL_LINKS = {
   apple: '', // TODO(owner): paste the Apple Business Connect / Maps listing URL once it exists
 };
 
-/** Replaced by REVIEWS_URL in src/content/reviews.js (Task B). */
-export const REVIEW_URL = '';
-
 const SHARED_ADDRESS = {
   addressLocality: 'Islamabad',
   addressRegion: 'ICT',

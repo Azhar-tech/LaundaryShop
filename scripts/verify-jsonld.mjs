@@ -65,6 +65,17 @@ function collectAggregateRatings(node, acc = []) {
   return acc;
 }
 
+function findReviews(node, acc = []) {
+  if (!node || typeof node !== 'object') return acc;
+  if (Array.isArray(node)) {
+    node.forEach((n) => findReviews(n, acc));
+    return acc;
+  }
+  if (node['@type'] === 'Review') acc.push(node);
+  Object.values(node).forEach((v) => findReviews(v, acc));
+  return acc;
+}
+
 const files = walkHtmlFiles(distDir);
 let failed = false;
 let blocks = 0;
@@ -104,8 +115,22 @@ for (const file of files) {
     }
     const types = collectTypes(parsed);
     if (types.includes('Review')) {
-      console.error(`FAIL ${rel} emits Review schema`);
-      failed = true;
+      // Review markup is allowed only on the New Way shop page, and only for reviews shown on it.
+      if (!/new-way-dry-cleaners-f10/.test(rel)) {
+        console.error(`FAIL ${rel} emits Review schema`);
+        failed = true;
+      } else {
+        for (const review of findReviews(parsed)) {
+          if (!html.includes(review.reviewBody)) {
+            console.error(`FAIL ${rel} Review text not visible: ${review.reviewBody.slice(0, 40)}`);
+            failed = true;
+          }
+          if (!html.includes(review.author?.name)) {
+            console.error(`FAIL ${rel} Review author not visible: ${review.author?.name}`);
+            failed = true;
+          }
+        }
+      }
     }
     // The collector reaches a rating both via its parent and directly; count each object once.
     for (const rating of new Set(collectAggregateRatings(parsed))) {

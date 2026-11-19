@@ -9,6 +9,7 @@ import {
   getWhatsAppProfileUrl,
 } from './constants.js';
 import { PRICE_SHOP_ID, getPriceRangeLabel } from '../content/prices.js';
+import { REVIEWS } from '../content/reviews.js';
 
 const DAYS_ALL = [
   'Monday',
@@ -141,6 +142,17 @@ export function getLocationJsonLd(locationId) {
     };
   }
 
+  // Review markup mirrors the reviews shown on the F-10 page. New Way only.
+  if (loc.id === PRICE_SHOP_ID && REVIEWS.length) {
+    node.review = REVIEWS.map((review) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: review.author },
+      reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 1 },
+      reviewBody: review.text,
+      itemReviewed: { '@id': `${pageUrl}#localbusiness` },
+    }));
+  }
+
   return node;
 }
 
@@ -200,6 +212,7 @@ export function getOrganizationJsonLd() {
         const summary = getLocationJsonLd(loc.id);
         // Keep AggregateRating on the shop page, where the Google score is shown.
         delete summary.aggregateRating;
+        delete summary.review;
         return {
           ...summary,
           '@id': `${getLocationPageUrl(loc)}#localbusiness-summary`,

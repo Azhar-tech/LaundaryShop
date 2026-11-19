@@ -1,35 +1,22 @@
 /**
- * Real Google reviews for New Way Dry Cleaners (F-10), shown in the "What customers say" section.
+ * Real Google reviews for New Way Dry Cleaners (F-10), shown in the ReviewsSection on the
+ * homepage and the F-10 page and mirrored as Review JSON-LD on the F-10 page.
  *
- * Rules:
- * - Paste real reviews only, word for word, with the reviewer's Google display name.
- * - An entry is shown only when `author` and `text` are both filled in and `rating` is 1-5.
- *   The placeholders below render nothing, and the section disappears while none are filled.
- * - `date` is optional (ISO, e.g. '2026-10-02'). Do not invent one.
- * - No Review/AggregateRating markup is generated from this file.
+ * Each entry: { author, rating (1-5), text, relativeDate, source: 'Google' }.
+ * The overall score ("5.0 from 6 Google reviews") comes from LOCATIONS.newWay.aggregateRating.
  */
 
-/** @typedef {{ author: string, rating: number, text: string, date?: string }} GoogleReview */
+/** Google "Write a review" link for the New Way profile. The button stays hidden while empty. */
+export const REVIEWS_URL = '';
 
-/** @type {GoogleReview[]} */
-export const GOOGLE_REVIEWS = [
-  // TODO(owner): paste real Google review #1 (author, rating, text, optional date)
-  { author: '', rating: 5, text: '', date: '' },
-  // TODO(owner): paste real Google review #2
-  { author: '', rating: 5, text: '', date: '' },
-  // TODO(owner): paste real Google review #3
-  { author: '', rating: 5, text: '', date: '' },
+// TODO(owner): add more real Google reviews with written text. Never invent or edit reviews.
+/** @type {{ author: string, rating: number, text: string, relativeDate: string, source: 'Google' }[]} */
+export const REVIEWS = [
+  {
+    author: 'Esi W.',
+    rating: 5,
+    text: 'Great dry cleaning service! The staff were super friendly and helpful, with very solution-oriented communication. Everything came back clean and smelling fresh.',
+    relativeDate: '3 months ago',
+    source: 'Google',
+  },
 ];
-
-/** Reviews that are actually filled in. */
-export function getPublishedReviews(reviews = GOOGLE_REVIEWS) {
-  return reviews.filter(
-    (r) =>
-      r &&
-      String(r.author || '').trim() &&
-      String(r.text || '').trim() &&
-      Number.isInteger(r.rating) &&
-      r.rating >= 1 &&
-      r.rating <= 5,
-  );
-}
