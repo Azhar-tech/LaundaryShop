@@ -1,6 +1,8 @@
 import { PageContent } from '../PageContent.jsx';
 import { MARKUP as MARKUP_RAW } from '../content/seo/dryCleanersNearMeIslamabad.js';
 import { PageSeo } from '../seo/PageSeo.jsx';
+import { PriceSection } from '../components/PriceTable.jsx';
+import { PRICE_CATEGORY_IDS } from '../content/prices.js';
 import { JsonLdScript } from '../seo/JsonLdScript.jsx';
 import { DRY_CLEANERS_NEAR_ME_FAQ } from '../seo/faqData.js';
 import { buildFaqSectionHtml } from '../seo/faqMarkup.js';
@@ -33,7 +35,19 @@ export default function DryCleanersNearMeIslamabad() {
       <JsonLdScript id="ld-faq-dry-cleaners-near-me" json={ld.faq} />
       <JsonLdScript id="ld-service-dry-cleaners-near-me" json={ld.service} />
       <JsonLdScript id="ld-webpage-dry-cleaners-near-me" json={getWebPageJsonLd({ path: PATH, name: meta.exactTitle, description: meta.description })} />
-      <PageContent html={MARKUP} />
+      <PageContent
+        html={MARKUP}
+        slots={{
+          prices: (
+            <PriceSection
+              categoryIds={PRICE_CATEGORY_IDS.dryCleanersNearMe}
+              heading="Dry cleaning prices near you in Islamabad"
+              intro="Official prices from our F-10 shop for kameez, suits and winter wear."
+              linkToFullList
+            />
+          ),
+        }}
+      />
     </>
   );
 }

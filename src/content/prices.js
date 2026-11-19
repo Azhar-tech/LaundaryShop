@@ -70,6 +70,8 @@ export const PRICE_CATEGORY_IDS = {
   dryCleaning: ['shalwar-kameez', 'shirts-pants', 'winter-wear'],
   laundry: ['shalwar-kameez', 'shirts-pants', 'bedding'],
   ironing: ['shalwar-kameez', 'shirts-pants'],
+  laundryNearMe: ['shirts-pants', 'bedding'],
+  dryCleanersNearMe: ['shalwar-kameez', 'winter-wear'],
 };
 
 const MONTHS = [

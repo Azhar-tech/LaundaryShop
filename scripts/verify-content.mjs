@@ -97,6 +97,15 @@ const PRICE_PAGES = {
   '/dry-cleaning-islamabad': prices.PRICE_CATEGORY_IDS.dryCleaning.length,
   '/laundry-service-islamabad': prices.PRICE_CATEGORY_IDS.laundry.length,
   '/ironing-service-islamabad': prices.PRICE_CATEGORY_IDS.ironing.length,
+  '/laundry-near-me-islamabad': prices.PRICE_CATEGORY_IDS.laundryNearMe.length,
+  '/dry-cleaners-near-me-islamabad': prices.PRICE_CATEGORY_IDS.dryCleanersNearMe.length,
+};
+const PAGE_CATEGORY_IDS = {
+  '/dry-cleaning-islamabad': prices.PRICE_CATEGORY_IDS.dryCleaning,
+  '/laundry-service-islamabad': prices.PRICE_CATEGORY_IDS.laundry,
+  '/ironing-service-islamabad': prices.PRICE_CATEGORY_IDS.ironing,
+  '/laundry-near-me-islamabad': prices.PRICE_CATEGORY_IDS.laundryNearMe,
+  '/dry-cleaners-near-me-islamabad': prices.PRICE_CATEGORY_IDS.dryCleanersNearMe,
 };
 const FAQ_PRICE_PAGES = ['/', `/${NW.slug}`, '/dry-cleaning-islamabad'];
 const LAST_UPDATED_PAGES = [
@@ -121,6 +130,7 @@ const MIN_WORDS = {
   ...Object.fromEntries(EXPANDED_POSTS.map((r) => [r, 1000])),
 };
 const REQUIRED_TYPES = {
+  '/blog': ['CollectionPage', 'ItemList'],
   '/': ['Organization', 'FAQPage', 'HowTo'],
   '/about': ['AboutPage', 'Organization'],
   '/contact': ['ContactPage'],
@@ -164,15 +174,7 @@ for (const route of getPrerenderPaths()) {
     if (!text.includes(`Prices updated ${prices.PRICES_UPDATED_LABEL}. Free pickup & delivery.`)) {
       fail(`${route} missing "Prices updated ${prices.PRICES_UPDATED_LABEL}. Free pickup & delivery."`);
     }
-    for (const category of prices.getPriceCategories(
-      route === '/dry-cleaning-islamabad'
-        ? prices.PRICE_CATEGORY_IDS.dryCleaning
-        : route === '/laundry-service-islamabad'
-          ? prices.PRICE_CATEGORY_IDS.laundry
-          : route === '/ironing-service-islamabad'
-            ? prices.PRICE_CATEGORY_IDS.ironing
-            : undefined,
-    )) {
+    for (const category of prices.getPriceCategories(PAGE_CATEGORY_IDS[route])) {
       for (const item of category.items) {
         if (!text.includes(`${item.name} ${prices.formatPkr(item.price)}`)) {
           fail(`${route} missing price row "${item.name} ${prices.formatPkr(item.price)}"`);

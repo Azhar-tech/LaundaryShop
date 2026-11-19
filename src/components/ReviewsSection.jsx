@@ -26,7 +26,7 @@ export function ReviewsSection({ id = 'reviews' }) {
         <div className="section-head">
           <div className="h-left">
             <span className="eyebrow">Google reviews</span>
-            <h2 id={`${id}-heading`}>What customers say about {NW.name}</h2>
+            <h2 id={`${id}-heading`}>{`What customers say about ${NW.name}`}</h2>
             {rating ? (
               <p className="lede" style={{ margin: 0 }}>
                 <strong>{`${rating.ratingValue} ★ from ${rating.reviewCount} Google reviews`}</strong>

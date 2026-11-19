@@ -139,6 +139,8 @@ export const MARKUP = `
     </div>
   </section>
 
+  <!--slot:prices-->
+
   __FAQ__
 
   ${relatedLinksHtml('/dry-cleaners-near-me-islamabad')}
