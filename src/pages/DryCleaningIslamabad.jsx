@@ -7,6 +7,7 @@ import { JsonLdScript } from '../seo/JsonLdScript.jsx';
 import { DRY_CLEANING_FAQ } from '../seo/faqData.js';
 import { buildFaqSectionHtml } from '../seo/faqMarkup.js';
 import { getServicePageJsonLd } from '../seo/servicePageJsonLd.js';
+import { getWebPageJsonLd } from '../seo/webPageJsonLd.js';
 import { getPageMeta } from '../seo/pageMeta.js';
 
 const PATH = '/dry-cleaning-islamabad';
@@ -33,6 +34,7 @@ export default function DryCleaningIslamabad() {
       <JsonLdScript id="ld-crumb-dry-cleaning" json={ld.breadcrumb} />
       <JsonLdScript id="ld-faq-dry-cleaning" json={ld.faq} />
       <JsonLdScript id="ld-service-dry-cleaning" json={ld.service} />
+      <JsonLdScript id="ld-webpage-dry-cleaning" json={getWebPageJsonLd({ path: PATH, name: meta.exactTitle, description: meta.description })} />
       <PageContent
         html={MARKUP}
         slots={{

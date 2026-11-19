@@ -1,4 +1,5 @@
 import { getGoogleRating } from '../../seo/constants.js';
+import { lastUpdatedHtml } from '../../seo/landingHtml.js';
 import { PRICE_SHOP_ID } from '../../content/prices.js';
 
 /** Build location page HTML from a LOCATIONS entry. */
@@ -145,6 +146,7 @@ export function buildLocationMarkup(loc, other, urls) {
   <section class="page-hero">
     <div class="container">
       <nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> → <span>${loc.name}</span></nav>
+      ${lastUpdatedHtml()}
       <span class="eyebrow" style="margin-bottom:14px">${loc.areaLabel}</span>
       <h1>${loc.name} — ${loc.areaLabel}, Islamabad</h1>
       <p class="lede">

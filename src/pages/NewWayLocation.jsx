@@ -5,6 +5,9 @@ import { PriceSection } from '../components/PriceTable.jsx';
 import { GoogleReviews } from '../components/GoogleReviews.jsx';
 import { JsonLdScript } from '../seo/JsonLdScript.jsx';
 import { getLocationBreadcrumbJsonLd, getLocationJsonLd } from '../seo/localBusinessJsonLd.js';
+import { getWebPageJsonLd } from '../seo/webPageJsonLd.js';
+import { getPageMeta } from '../seo/pageMeta.js';
+import { getLocationPageUrl } from '../seo/constants.js';
 import { NEW_WAY_FAQ, getFaqJsonLd } from '../seo/faqData.js';
 import { buildFaqSectionHtml } from '../seo/faqMarkup.js';
 import {
@@ -35,6 +38,15 @@ export default function NewWayLocation() {
       <JsonLdScript id="ld-json-new-way" json={getLocationJsonLd('newWay')} />
       <JsonLdScript id="ld-faq-new-way" json={getFaqJsonLd(NEW_WAY_FAQ)} />
       <JsonLdScript id="ld-crumb-new-way" json={getLocationBreadcrumbJsonLd('newWay')} />
+      <JsonLdScript
+        id="ld-webpage-new-way"
+        json={getWebPageJsonLd({
+          path: `/${loc.slug}`,
+          name: getPageMeta(`/${loc.slug}`).exactTitle,
+          description: getPageMeta(`/${loc.slug}`).description,
+          extra: { mainEntity: { '@id': `${getLocationPageUrl(loc)}#localbusiness` } },
+        })}
+      />
       <PageContent
         html={MARKUP}
         slots={{

@@ -1,12 +1,20 @@
-import { LOCATIONS, getWhatsAppUrl } from './constants.js';
+import { CONTENT_UPDATED, LOCATIONS, getWhatsAppUrl } from './constants.js';
+import { formatLongDate } from '../content/prices.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
 
 export const PRIMARY_WHATSAPP_HREF = getWhatsAppUrl(NW);
 
+/** Visible "Last updated" line. The date is CONTENT_UPDATED, bumped by hand in constants.js. */
+export function lastUpdatedHtml() {
+  return `<p class="last-updated">Last updated: <time datetime="${CONTENT_UPDATED}">${formatLongDate(CONTENT_UPDATED)}</time></p>`;
+}
+
+/** Breadcrumb for the five landing pages, followed by their "Last updated" line. */
 export function breadcrumbHtml(label) {
-  return `<nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> → <span>${label}</span></nav>`;
+  return `<nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> → <span>${label}</span></nav>
+      ${lastUpdatedHtml()}`;
 }
 
 export function processSectionHtml({ eyebrow, heading, lede, steps }) {

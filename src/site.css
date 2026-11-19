@@ -1582,3 +1582,11 @@ a.nav-drawer-link.active {
 /* Reviews: figure.testi needs its UA margin removed */
 figure.testi { margin: 0; }
 figure.testi blockquote { margin: 0; }
+
+/* ── Last updated line, 5-step pickup section ──────────────── */
+.last-updated { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-mute); }
+.last-updated time { color: var(--ink-soft); font-weight: 600; }
+@media (min-width: 1100px) {
+  .steps.steps-5 { grid-template-columns: repeat(5, 1fr); }
+}
+.step h3 { overflow-wrap: anywhere; }

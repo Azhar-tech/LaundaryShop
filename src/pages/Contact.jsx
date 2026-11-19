@@ -1,10 +1,27 @@
 import { PageContent } from '../PageContent.jsx';
 import { PageSeo } from '../seo/PageSeo.jsx';
+import { JsonLdScript } from '../seo/JsonLdScript.jsx';
 import { buildContactShopPanel } from '../content/seo/shopSections.js';
-import { LOCATIONS } from '../seo/constants.js';
+import { buildContactGuideHtml } from '../content/seo/contactGuide.js';
+import { LOCATIONS, getLocationPageUrl } from '../seo/constants.js';
+import { getPageMeta } from '../seo/pageMeta.js';
+import { getWebPageJsonLd } from '../seo/webPageJsonLd.js';
 
+const PATH = '/contact';
 const nwPanel = buildContactShopPanel(LOCATIONS.newWay, 'new-way');
 const pwPanel = buildContactShopPanel(LOCATIONS.pakway, 'pakway');
+const meta = getPageMeta(PATH);
+
+/** ContactPage pointing at both LocalBusiness nodes defined on the shop pages. */
+const CONTACT_LD = getWebPageJsonLd({
+  path: PATH,
+  name: meta.exactTitle,
+  description: meta.description,
+  type: 'ContactPage',
+  extra: {
+    mainEntity: Object.values(LOCATIONS).map((loc) => ({ '@id': `${getLocationPageUrl(loc)}#localbusiness` })),
+  },
+});
 
 const MARKUP = `
   <section class="page-hero">
@@ -23,12 +40,14 @@ const MARKUP = `
       ${pwPanel}
     </div>
   </section>
+  ${buildContactGuideHtml()}
 `;
 
 export default function Contact() {
   return (
     <>
-      <PageSeo path="/contact" />
+      <PageSeo path={PATH} />
+      <JsonLdScript id="ld-contact" json={CONTACT_LD} />
       <PageContent html={MARKUP} />
     </>
   );
