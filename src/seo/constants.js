@@ -34,8 +34,7 @@ export const SOCIAL_LINKS = {
   apple: '', // TODO(owner): paste the Apple Business Connect / Maps listing URL once it exists
 };
 
-/** Google "Write a review" link for the New Way profile. Hides the "Review us on Google" button while empty. */
-// TODO(owner): paste the link from Google Business Profile > Get more reviews > Share review form.
+/** Replaced by REVIEWS_URL in src/content/reviews.js (Task B). */
 export const REVIEW_URL = '';
 
 const SHARED_ADDRESS = {
@@ -76,9 +75,6 @@ export const LOCATIONS = {
     alternateName: 'LaundryCare.pk',
     primaryCategory: 'Dry cleaner',
     secondaryCategory: 'Laundry',
-    // TODO(owner): the printed New Way price list shows 0313 555 7878. That matches neither number below
-    // (Google Business Profile: 0323 555 7878 primary, 0345 481 0410 secondary). Phones are unchanged
-    // until the owner confirms which number is correct, then update here only.
     phone: '+923235557878',
     phoneDisplay: '0323 555 7878',
     phoneSecondary: '+923454810410',
@@ -102,7 +98,7 @@ export const LOCATIONS = {
     opens: '08:00',
     closes: '23:00',
     ...NEW_WAY_HOURS,
-    aggregateRating: { ratingValue: '5.0', reviewCount: '5' },
+    aggregateRating: { ratingValue: '5.0', reviewCount: '6' },
     pickupAreas: 'F sectors, E-11, G-9, G-10, Bahria & DHA',
     ...SHARED_ADDRESS,
   },
