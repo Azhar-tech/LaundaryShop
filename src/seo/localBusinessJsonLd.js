@@ -149,7 +149,6 @@ export function getLocationJsonLd(locationId) {
       author: { '@type': 'Person', name: review.author },
       reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 1 },
       reviewBody: review.text,
-      itemReviewed: { '@id': `${pageUrl}#localbusiness` },
     }));
   }
 
