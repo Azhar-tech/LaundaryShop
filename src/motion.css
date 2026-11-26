@@ -1,0 +1,192 @@
+/* ===========================================================
+   Site-wide motion: link hovers, buttons, header and footer.
+   =========================================================== */
+
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --glow-a: #38d6ff;
+  --glow-b: #7cf5c8;
+}
+
+/* ── Scroll progress ───────────────────────────────────────── */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 130;
+  background: linear-gradient(90deg, var(--blue-700), var(--glow-a), var(--glow-b));
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+.site-header { transition: box-shadow .3s ease, background .3s ease; }
+.nav { transition: min-height .35s var(--ease-out), padding .35s var(--ease-out); }
+.site-header .logo-mark img { transition: height .35s var(--ease-out), transform .4s var(--ease-spring); }
+.site-header .logo:hover .logo-mark img { transform: rotate(-4deg) scale(1.06); }
+html[data-scrolled] .site-header {
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+  box-shadow: 0 10px 30px -18px rgba(10, 37, 64, .35);
+}
+@media (min-width: 961px) {
+  html[data-scrolled] .nav { min-height: 78px; padding-block: 8px; }
+  html[data-scrolled] .site-header .logo-mark img { height: 62px; }
+}
+/* The dropdown must be able to hang below the header. */
+@media (min-width: 961px) {
+  .site-header { overflow: visible; }
+}
+
+.nav-links a, .nav-dropdown-trigger, .nav-phone { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1120px) {
+  .nav-links { gap: 2px; }
+  .nav-links a, .nav-dropdown-trigger { padding-inline: 9px; font-size: 13.5px; }
+  .nav-links > a::after, .nav-dropdown-trigger::after { left: 9px; right: 9px; }
+  .nav-phone { padding-inline: 6px; font-size: 13px; }
+  .nav-book-btn.btn { padding-inline: 16px; }
+}
+/* Very small phones: the call button keeps its icon and drops the digits. */
+@media (max-width: 360px) {
+  .nav-phone { font-size: 0; gap: 0; }
+  .nav-phone svg { width: 18px; height: 18px; }
+}
+
+/* Desktop nav: a gradient underline that grows from the centre */
+.nav-links a,
+.nav-dropdown-trigger { position: relative; transition: background .25s, color .25s, transform .25s var(--ease-spring); }
+.nav-links > a::after,
+.nav-dropdown-trigger::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue-700), var(--glow-a));
+  transform: scaleX(0); transition: transform .35s var(--ease-out);
+}
+.nav-links > a:hover,
+.nav-dropdown-trigger:hover { transform: translateY(-2px); }
+.nav-links > a:hover::after,
+.nav-links > a.active::after,
+.nav-dropdown.is-open .nav-dropdown-trigger::after { transform: scaleX(1); }
+.nav-dropdown-trigger svg { transition: transform .3s var(--ease-spring); }
+.nav-dropdown.is-open .nav-dropdown-trigger svg { transform: rotate(180deg); }
+
+/* Invisible bridge so the pointer can travel from trigger to menu */
+.nav-dropdown-menu::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
+.nav-dropdown-menu { transform: translateY(-10px) scale(.96); transform-origin: top left; transition: opacity .25s, transform .35s var(--ease-spring), visibility .25s; }
+.nav-dropdown.is-open .nav-dropdown-menu { transform: none; }
+.nav-links a.nav-dropdown-item { transition: background .2s, color .2s, padding .3s var(--ease-out); }
+.nav-links a.nav-dropdown-item:hover { padding-left: 22px; background: linear-gradient(90deg, var(--blue-100), transparent); }
+.nav-dropdown.is-open .nav-dropdown-item { animation: item-in .4s var(--ease-out) backwards; }
+.nav-dropdown-item:nth-child(2) { animation-delay: .03s !important; }
+.nav-dropdown-item:nth-child(3) { animation-delay: .06s !important; }
+.nav-dropdown-item:nth-child(4) { animation-delay: .09s !important; }
+.nav-dropdown-item:nth-child(5) { animation-delay: .12s !important; }
+.nav-dropdown-item:nth-child(6) { animation-delay: .15s !important; }
+.nav-dropdown-item:nth-child(7) { animation-delay: .18s !important; }
+
+.nav-phone { transition: color .2s, background .25s; }
+.nav-phone svg { transform-origin: 50% 50%; }
+.nav-phone:hover { color: var(--blue-700); background: var(--blue-50); }
+.nav-phone:hover svg { animation: ring .7s ease-in-out; }
+
+/* Mobile drawer */
+.nav-overlay { animation: fade-in .3s ease; }
+.nav-drawer { animation: drawer-in .45s var(--ease-out); }
+.nav-drawer-links > a { animation: item-in .45s var(--ease-out) backwards; }
+.nav-drawer-links > a:nth-child(1) { animation-delay: .08s; }
+.nav-drawer-links > a:nth-child(2) { animation-delay: .11s; }
+.nav-drawer-links > a:nth-child(3) { animation-delay: .14s; }
+.nav-drawer-links > a:nth-child(4) { animation-delay: .17s; }
+.nav-drawer-links > a:nth-child(5) { animation-delay: .2s; }
+.nav-drawer-links > a:nth-child(n+6) { animation-delay: .23s; }
+
+/* ── Buttons: shine sweep and lift ─────────────────────────── */
+.btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: transform .25s var(--ease-spring), translate .25s var(--ease-out), box-shadow .25s ease, background .25s ease, border-color .25s ease;
+}
+.btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+}
+.btn:hover::after { transform: translateX(330%) skewX(-18deg); transition: transform .75s ease; }
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(0) scale(.97); }
+.btn-primary:hover { box-shadow: 0 14px 30px -10px rgba(30, 79, 217, .65); }
+.btn-ghost::after { background: linear-gradient(100deg, transparent, rgba(74, 144, 240, .22), transparent); }
+.btn .ico { transition: transform .3s var(--ease-spring); }
+.btn:hover .ico { transform: translateX(5px); }
+
+/* ── In-text links: underline that swells into a highlight ─── */
+main p a:not(.btn),
+.section p a:not(.btn),
+.lede a,
+.seo-checklist a,
+.blog-breadcrumb a,
+.blog-prose li a {
+  color: var(--blue-700); font-weight: 600; border-radius: 3px;
+  background-image: linear-gradient(90deg, rgba(56, 214, 255, .28), rgba(124, 245, 200, .38)), linear-gradient(90deg, var(--blue-700), var(--glow-a));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-size: 0% 100%, 100% 1.5px;
+  transition: background-size .4s var(--ease-out), color .25s;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+main p a:not(.btn):hover,
+.section p a:not(.btn):hover,
+.lede a:hover,
+.seo-checklist a:hover,
+.blog-breadcrumb a:hover,
+.blog-prose li a:hover {
+  color: var(--ink);
+  background-size: 100% 100%, 100% 1.5px;
+}
+
+.blog-card { transition: transform .35s var(--ease-out), box-shadow .35s ease, border-color .35s ease; }
+.blog-card:hover { transform: translateY(-6px); border-color: var(--blue-200); box-shadow: var(--shadow-lg); }
+.blog-card-link { transition: gap .3s var(--ease-spring); }
+.blog-card-link:hover { gap: 14px; }
+
+/* ── Footer links ──────────────────────────────────────────── */
+.site-footer ul a {
+  display: inline-block; position: relative; padding-bottom: 2px;
+  transition: color .25s, transform .35s var(--ease-spring);
+}
+.site-footer ul a::before {
+  content: "→"; position: absolute; left: -18px; opacity: 0; color: var(--glow-a);
+  transform: translateX(-6px); transition: opacity .25s, transform .35s var(--ease-spring);
+}
+.site-footer ul a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px;
+  background: linear-gradient(90deg, var(--glow-a), var(--glow-b));
+  transform: scaleX(0); transform-origin: 100% 50%; transition: transform .4s var(--ease-out);
+}
+.site-footer ul a:hover { transform: translateX(14px); }
+.site-footer ul a:hover::before { opacity: 1; transform: none; }
+.site-footer ul a:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+.foot-social a { transition: background .25s, transform .35s var(--ease-spring), box-shadow .3s; }
+.foot-social a:hover {
+  background: linear-gradient(135deg, var(--blue-600), var(--glow-a));
+  transform: translateY(-5px) rotate(8deg);
+  box-shadow: 0 10px 22px -8px rgba(56, 214, 255, .7);
+}
+.foot-social a:hover svg { color: #fff; }
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes item-in { from { opacity: 0; transform: translateX(14px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes drawer-in { from { transform: translateX(100%); } }
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(18deg); }
+  40% { transform: rotate(-15deg); }
+  60% { transform: rotate(10deg); }
+  80% { transform: rotate(-6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

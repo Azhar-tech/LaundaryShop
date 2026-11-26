@@ -21,27 +21,6 @@ function shopCard(loc) {
     </a>`;
 }
 
-const SHOP_PICKER = `
-  <section class="hero hero-shops">
-    <div class="container">
-      <span class="eyebrow" style="margin-bottom:14px">LaundryCare.pk</span>
-      <h1>Laundry &amp; dry cleaning in Islamabad — choose your shop</h1>
-      <p class="lede" style="margin-top:16px; max-width:52ch">
-        Two trusted locations: <strong>New Way</strong> at F-10 Idrees Market and <strong>Pak Way</strong> at G-15 Century Mall Plaza. Same quality — dry cleaning, wash &amp; fold, steam press and free pickup.
-      </p>
-      <div class="shop-picker-grid">
-        ${shopCard(nw)}
-        ${shopCard(pw)}
-      </div>
-      <div class="hero-actions" style="margin-top:28px">
-        <a class="btn btn-primary btn-lg" href="/contact#book">Book pickup
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-        <a class="btn btn-ghost btn-lg" href="/services">See all services</a>
-      </div>
-    </div>
-  </section>`;
-
 const DUAL_SHOPS_SECTION = `
   <section class="section">
     <div class="container">
@@ -59,7 +38,7 @@ const DUAL_SHOPS_SECTION = `
     </div>
   </section>`;
 
-export { SHOP_PICKER, DUAL_SHOPS_SECTION, nw as NW, pw as PW };
+export { DUAL_SHOPS_SECTION, nw as NW, pw as PW };
 
 export function buildContactShopPanel(loc, panelId) {
   const wa = getWhatsAppUrl(loc);

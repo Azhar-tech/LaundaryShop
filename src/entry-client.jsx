@@ -5,6 +5,8 @@ import { HelmetProvider } from 'react-helmet-async';
 import App from './App.jsx';
 import { loadAnalytics } from './analytics.js';
 import './site.css';
+import './motion.css';
+import './home.css';
 
 loadAnalytics();
 

@@ -5,7 +5,7 @@ import { PRICES_UPDATED_LABEL, formatPkr, getPriceItem } from '../prices.js';
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
 
-const price = (categoryId, itemId) => formatPkr(getPriceItem(categoryId, itemId).price);
+const price = (categoryId, itemId) => `<mark>${formatPkr(getPriceItem(categoryId, itemId).price)}</mark>`;
 
 /** Homepage pricing mention: real numbers from the price list plus a link to /services. */
 export const PRICE_TEASER_HTML = `

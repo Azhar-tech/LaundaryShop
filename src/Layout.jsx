@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { LOCATIONS, SOCIAL_LINKS, getLocationPagePath, getWhatsAppUrl } from './seo/constants.js';
 import { useAnalytics } from './analytics.js';
 import { StickyContactBar } from './StickyContactBar.jsx';
+import { ScrollProgress } from './motion/ScrollProgress.jsx';
 import { LANDING_PAGES } from './content/landingPages.js';
 
 const NW = LOCATIONS.newWay;
@@ -127,6 +128,7 @@ export function Layout() {
 
   return (
     <>
+      <ScrollProgress />
       <header className="site-header">
         <div className="container nav">
           <Link className="logo" to="/" aria-label="LaundryCare.pk — Home">
