@@ -7,6 +7,7 @@ import { loadAnalytics } from './analytics.js';
 import './site.css';
 import './motion.css';
 import './home.css';
+import './hero.css';
 
 loadAnalytics();
 

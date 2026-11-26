@@ -4,6 +4,7 @@ import { LOCATIONS, SOCIAL_LINKS, getLocationPagePath, getWhatsAppUrl } from './
 import { useAnalytics } from './analytics.js';
 import { StickyContactBar } from './StickyContactBar.jsx';
 import { ScrollProgress } from './motion/ScrollProgress.jsx';
+import { CursorFollower } from './motion/CursorFollower.jsx';
 import { LANDING_PAGES } from './content/landingPages.js';
 
 const NW = LOCATIONS.newWay;
@@ -86,7 +87,9 @@ function NavLinkItem({ to, label, end, drawer = false }) {
           .join(' ')
       }
     >
-      {label}
+      <span className="nav-roll">
+        <span>{label}</span>
+      </span>
     </NavLink>
   );
 }
@@ -129,6 +132,7 @@ export function Layout() {
   return (
     <>
       <ScrollProgress />
+      <CursorFollower />
       <header className="site-header">
         <div className="container nav">
           <Link className="logo" to="/" aria-label="LaundryCare.pk — Home">

@@ -2,28 +2,34 @@ import { useEffect } from 'react';
 
 /** [selector, animation variant, stagger in ms between siblings] */
 const REVEALS = [
-  ['.stat-card', 'pop', 110],
-  ['.section-head .eyebrow', 'pop', 0],
-  ['.section-head h2', 'wipe', 0],
+  ['.stat-card', 'flip', 120],
+  ['.trust-strip .item', 'pop', 100],
+  ['.section-head .eyebrow', 'left', 0],
+  ['.section-head h2:has(.w)', 'words', 0],
+  ['.section-head h2:not(:has(.w))', 'mask', 0],
   ['.section-head .lede', 'up', 0],
   ['.section-head > .btn', 'pop', 0],
-  ['.svc-card', 'rise', 90],
-  ['#explore-services h2, #explore-services p', 'up', 90],
-  ['#explore-services li', 'left', 80],
-  ['#pricing .container > p', 'up', 0],
-  ['#pricing mark', 'mark', 130],
-  ['.feat', 'flip', 110],
-  ['.step', 'rise', 120],
-  ['.faq-item', 'right', 70],
+  ['.svc-card', 'flip', 110],
+  ['.explore-intro', 'left', 0],
+  ['.explore-list li', 'right', 100],
+  ['.price-intro, .price-foot', 'up', 0],
+  ['.price-menu li', 'pop', 80],
+  ['.feat', 'flip', 140],
+  ['.step', 'up', 140],
+  ['.faq-item', 'right', 90],
   ['.section-faq .container > p', 'up', 0],
-  ['.testi', 'rise', 110],
-  ['.shop-picker-card', 'rise', 130],
-  ['.cta', 'zoom', 0],
-  ['.cta h2, .cta p, .cta-actions', 'up', 110],
+  ['.testi', 'pop', 130],
+  ['.shop-picker-card', 'flip', 160],
+  ['.cta', 'pop', 0],
+  ['.cta h2:has(.w)', 'words', 0],
+  ['.cta p, .cta-actions', 'up', 160],
 ];
 
-const TILT = '.svc-card, .feat, .step, .shop-picker-card, .hx-shop, .testi, .stat-card';
-const MAGNET = '.btn';
+/** Cards that lean towards the pointer, and everything that receives its position. */
+const TILT = '.dock-card, .svc-card, .shop-picker-card';
+const SPOT = `${TILT}, .stat-card`;
+
+const clamp01 = (n) => Math.max(0, Math.min(n, 1));
 
 /** Hides below-the-fold elements, then animates each one as it scrolls into view. */
 function setupReveals(root) {
@@ -47,7 +53,7 @@ function setupReveals(root) {
     { rootMargin: '0px 0px -6% 0px' },
   );
 
-  // Drop the reveal attributes once finished so hover transforms take over cleanly.
+  // Drop the reveal attributes once finished so hover transitions take over cleanly.
   const onEnd = (event) => {
     if (event.target.dataset?.reveal && event.animationName.startsWith('rv-')) finish(event.target);
   };
@@ -74,17 +80,45 @@ function setupReveals(root) {
   };
 }
 
-/** Draws the line joining the pickup steps as the section scrolls past. */
-function setupStepProgress(root) {
+/**
+ * Everything tied to scroll position: the hero shrinking away, the pickup line filling,
+ * the dark band widening and the ribbons speeding up with the visitor.
+ */
+function setupScroll(root) {
+  const hero = root.querySelector('.hx');
   const steps = root.querySelector('.steps');
-  if (!steps) return () => {};
+  const why = root.querySelector('.why');
+  const ribbons = root.querySelector('.ribbons');
   let frame = 0;
+  let lastY = window.scrollY;
+  let speed = 0;
 
   const update = () => {
     frame = 0;
-    const { top } = steps.getBoundingClientRect();
-    const progress = (window.innerHeight * 0.88 - top) / (window.innerHeight * 0.5);
-    steps.style.setProperty('--progress', String(Math.max(0, Math.min(progress, 1))));
+    const vh = window.innerHeight;
+    const y = window.scrollY;
+
+    if (hero) hero.style.setProperty('--hp', clamp01(y / (hero.offsetHeight * 0.85)).toFixed(3));
+
+    if (steps) {
+      const progress = clamp01((vh * 0.88 - steps.getBoundingClientRect().top) / (vh * 0.5));
+      steps.style.setProperty('--progress', progress.toFixed(3));
+      const items = steps.children;
+      for (let i = 0; i < items.length; i++) items[i].classList.toggle('is-lit', progress > i / items.length + 0.02);
+    }
+
+    if (why) why.style.setProperty('--in', clamp01((vh - why.getBoundingClientRect().top) / (vh * 0.75)).toFixed(3));
+
+    speed = Math.max(speed * 0.92, Math.min(Math.abs(y - lastY) / 12, 6));
+    lastY = y;
+    if (ribbons?.getAnimations) {
+      for (const animation of ribbons.getAnimations({ subtree: true })) {
+        if (animation.animationName === 'ribbon') animation.playbackRate = 1 + speed;
+      }
+    }
+    // Keep ticking until the ribbons have settled back to their resting speed.
+    if (speed > 0.05) frame = window.requestAnimationFrame(update);
+    else speed = 0;
   };
   const onScroll = () => {
     if (!frame) frame = window.requestAnimationFrame(update);
@@ -92,89 +126,72 @@ function setupStepProgress(root) {
 
   update();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   return () => {
     window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
     window.cancelAnimationFrame(frame);
-    steps.style.removeProperty('--progress');
+    hero?.style.removeProperty('--hp');
+    steps?.style.removeProperty('--progress');
+    why?.style.removeProperty('--in');
   };
 }
 
-/** Card tilt and spotlight, magnetic buttons and hero parallax. */
+/** Pointer-aware hovers: spotlights, 3D tilt and the side the explore rows flood from. */
 function setupPointer(root) {
-  let tilted = null;
-  let magnet = null;
-  let last = null;
-  let frame = 0;
-
-  const releaseTilt = () => {
-    tilted?.style.removeProperty('--rx');
-    tilted?.style.removeProperty('--ry');
-    tilted = null;
-  };
-  const releaseMagnet = () => {
-    magnet?.style.removeProperty('translate');
-    magnet = null;
+  const place = (el, event) => {
+    const box = el.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    el.style.setProperty('--mx', `${x}px`);
+    el.style.setProperty('--my', `${y}px`);
+    return { px: x / box.width - 0.5, py: y / box.height - 0.5 };
   };
 
-  const apply = () => {
-    frame = 0;
-    const { target, x, y } = last;
+  const reset = (el) => {
+    el.style.removeProperty('--rx');
+    el.style.removeProperty('--ry');
+  };
 
-    const nextTilt = target.closest(TILT);
-    if (nextTilt !== tilted) {
-      releaseTilt();
-      tilted = nextTilt;
-    }
-    if (tilted) {
-      const rect = tilted.getBoundingClientRect();
-      const px = (x - rect.left) / rect.width;
-      const py = (y - rect.top) / rect.height;
-      tilted.style.setProperty('--mx', `${px * 100}%`);
-      tilted.style.setProperty('--my', `${py * 100}%`);
-      tilted.style.setProperty('--rx', `${(0.5 - py) * 9}deg`);
-      tilted.style.setProperty('--ry', `${(px - 0.5) * 11}deg`);
-    }
-
-    const nextMagnet = target.closest(MAGNET);
-    if (nextMagnet !== magnet) {
-      releaseMagnet();
-      magnet = nextMagnet;
-    }
-    if (magnet) {
-      const rect = magnet.getBoundingClientRect();
-      const dx = (x - rect.left - rect.width / 2) * 0.16;
-      const dy = (y - rect.top - rect.height / 2) * 0.26;
-      magnet.style.translate = `${dx}px ${dy}px`;
-    }
-
-    const hero = target.closest('.hx');
-    if (hero) {
-      const rect = hero.getBoundingClientRect();
-      hero.style.setProperty('--px', String(((x - rect.left) / rect.width) * 2 - 1));
-      hero.style.setProperty('--py', String(((y - rect.top) / rect.height) * 2 - 1));
-      hero.style.setProperty('--gx', `${x - rect.left}px`);
-      hero.style.setProperty('--gy', `${y - rect.top}px`);
-    }
+  const setSide = (event) => {
+    const row = event.target.closest?.('.explore-list li');
+    if (!row || row.contains(event.relatedTarget)) return;
+    const box = row.getBoundingClientRect();
+    row.style.setProperty('--from', event.clientY < box.top + box.height / 2 ? '0%' : '100%');
   };
 
   const onMove = (event) => {
-    if (!(event.target instanceof Element)) return;
-    last = { target: event.target, x: event.clientX, y: event.clientY };
-    if (!frame) frame = window.requestAnimationFrame(apply);
-  };
-  const onLeave = () => {
-    window.cancelAnimationFrame(frame);
-    frame = 0;
-    releaseTilt();
-    releaseMagnet();
+    if (event.pointerType === 'touch') return;
+    // The "why" cards share one light, so every card tracks it.
+    const grid = event.target.closest('.features-grid');
+    if (grid) for (const card of grid.children) place(card, event);
+
+    const el = event.target.closest(SPOT);
+    if (!el) return;
+    const { px, py } = place(el, event);
+    if (el.matches(TILT)) {
+      const strength = el.matches('.dock-card') ? 6 : 10;
+      el.style.setProperty('--rx', `${(-py * strength).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${(px * strength).toFixed(2)}deg`);
+    }
   };
 
-  root.addEventListener('pointermove', onMove);
-  root.addEventListener('pointerleave', onLeave);
+  const onOut = (event) => {
+    setSide(event);
+    const el = event.target.closest?.(TILT);
+    if (el && !el.contains(event.relatedTarget)) reset(el);
+  };
+
+  // pathLength=1 lets the icon strokes draw themselves with one dash rule.
+  root.querySelectorAll('.svc-icon svg *, .feat .ico svg *').forEach((shape) => shape.setAttribute('pathLength', '1'));
+
+  root.addEventListener('pointermove', onMove, { passive: true });
+  root.addEventListener('pointerover', setSide);
+  root.addEventListener('pointerout', onOut);
   return () => {
     root.removeEventListener('pointermove', onMove);
-    root.removeEventListener('pointerleave', onLeave);
-    onLeave();
+    root.removeEventListener('pointerover', setSide);
+    root.removeEventListener('pointerout', onOut);
   };
 }
 
@@ -184,10 +201,7 @@ export function useHomeMotion(rootRef) {
     const root = rootRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const cleanups = [setupReveals(root), setupStepProgress(root)];
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      cleanups.push(setupPointer(root));
-    }
+    const cleanups = [setupReveals(root), setupScroll(root), setupPointer(root)];
     return () => cleanups.forEach((cleanup) => cleanup());
   }, [rootRef]);
 }
