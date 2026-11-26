@@ -1,6 +1,7 @@
 import { Fragment, useMemo } from 'react';
 import parse, { attributesToProps, domToReact } from 'html-react-parser';
 import { Link } from 'react-router-dom';
+import { LivingPhoto } from './components/LivingPhoto.jsx';
 
 /** Map static HTML filenames to SPA paths (homepage markup still uses *.html links). */
 function rewriteStaticLinks(html) {
@@ -37,7 +38,11 @@ export function PageContent({ html, slots }) {
 
   const options = {
     replace(domNode) {
-      if (domNode.type !== 'tag' || domNode.name !== 'a' || !domNode.attribs?.href) return undefined;
+      if (domNode.type !== 'tag') return undefined;
+      if (domNode.name === 'div' && domNode.attribs?.class?.split(' ').includes('svc-visual-card')) {
+        return <LivingPhoto {...attributesToProps(domNode.attribs)}>{domToReact(domNode.children, options)}</LivingPhoto>;
+      }
+      if (domNode.name !== 'a' || !domNode.attribs?.href) return undefined;
       const href = domNode.attribs.href;
       if (!(href.startsWith('/') && !href.startsWith('//'))) return undefined;
 
