@@ -14,9 +14,9 @@ function shopDetails(loc) {
   const phones = `<a href="tel:${loc.phone}">${loc.phoneDisplay}</a>`;
 
   return `
-        <article style="padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);">
-          <h3 style="font-size: 18px; margin-bottom: 10px;"><a href="/${loc.slug}">${loc.name}</a> (${loc.areaLabel})</h3>
-          <ul style="margin: 0; padding-left: 18px; line-height: 1.8;">
+        <article class="card">
+          <h3><a href="/${loc.slug}">${loc.name}</a> (${loc.areaLabel})</h3>
+          <ul class="plain-list">
             <li><strong>Address:</strong> ${loc.fullAddress}</li>
             <li><strong>Map:</strong> <a href="${getLocationMapsSearchUrl(loc)}" target="_blank" rel="noopener">Open in Google Maps</a> · <a href="${getLocationMapsDirectionsUrl(loc)}" target="_blank" rel="noopener">Get directions</a></li>
             <li><strong>Hours:</strong> ${loc.hoursLabel}</li>
@@ -33,14 +33,14 @@ function shopDetails(loc) {
  */
 export function buildContactGuideHtml() {
   return `
-  <section class="section" style="background: var(--blue-50);">
+  <section class="section section-alt">
     <div class="container">
       <div class="section-head">
         <div class="h-left">
           <span class="eyebrow">Shop details</span>
           <h2>New Way at a glance</h2>
         </div>
-        <p class="lede" style="max-width:44ch">Address, map, hours, phone and WhatsApp for New Way, every day of the week.</p>
+        <p class="lede">Address, map, hours, phone and WhatsApp for New Way, every day of the week.</p>
       </div>
       <div class="seo-cards-grid">${shopDetails(NW)}
       </div>

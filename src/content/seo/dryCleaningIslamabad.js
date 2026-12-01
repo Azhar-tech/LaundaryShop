@@ -15,9 +15,9 @@ const price = (categoryId, itemId) => formatPkr(getPriceItem(categoryId, itemId)
 
 const dryImg = landingImg({
   src: '/dryCleaning.webp',
-  alt: 'Suits and formal wear on the dry-cleaning rail at New Way, F-10 Islamabad',
-  width: 1600,
-  height: 1056,
+  alt: 'Shirts and suits in protective covers on a garment rail',
+  width: 780,
+  height: 515,
 });
 
 const pressImg = landingImg({
@@ -28,19 +28,18 @@ const pressImg = landingImg({
   lazy: true,
 });
 
-const P = 'style="margin-top:14px; font-size:16.5px; line-height:1.7;"';
 
 /** SEO landing: dry cleaning Islamabad (the main page for that search). */
 export const MARKUP = `
   <section class="page-hero">
     <div class="container">
       ${breadcrumbHtml('Dry cleaning')}
-      <span class="eyebrow" style="margin-bottom:14px">Dry cleaning Islamabad</span>
+      <span class="eyebrow">Dry cleaning Islamabad</span>
       <h1>Dry cleaning in Islamabad — suits, coats, bridal wear and kameez</h1>
       <p class="lede">
         ${NW.gbpName} has dry cleaned for F-10 and the sectors around it since ${NW.sinceYear}. Shirts from ${price('shirts-pants', 'shirt')}, shalwar kameez from ${price('shalwar-kameez', 'wash-press')} to ${price('shalwar-kameez', 'dry-clean')}, a pant coat ${price('winter-wear', 'pant-coat')}. Free pickup, ready in about 24 hours, and same-day if we have it before 5pm.
       </p>
-      <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
+      <div class="actions">
         <a class="btn btn-primary" ${BOOKING_ATTRS}>Book pickup</a>
         <a class="btn btn-ghost" href="#prices">See dry cleaning prices</a>
       </div>
@@ -51,18 +50,18 @@ export const MARKUP = `
 
   <section class="section">
     <div class="container">
-      <div style="display:grid; grid-template-columns: 1fr 1.1fr; gap:48px; align-items:center;">
+      <div class="split">
         <div class="svc-visual-card">${dryImg}</div>
         <div>
           <span class="eyebrow">The process</span>
-          <h2 style="margin-top:14px">Hand-checked, solvent-cleaned, then pressed</h2>
-          <p style="margin-top:18px; font-size:16.5px; line-height:1.7;">
+          <h2>Hand-checked, solvent-cleaned, then pressed</h2>
+          <p>
             Dry cleaning is for garments water would shrink, fade or distort. A tailored two-piece, a silk saree, a wool overcoat, a sherwani, a lehenga with beadwork — those pieces are inspected when they arrive. Stains are treated by hand before the solvent cycle. Trims, linings and hidden seams are checked so a sequin trail or a fused canvas is not a surprise after the drum stops.
           </p>
-          <p ${P}>
+          <p>
             The cycle is not a home washer with “dry clean” on the panel. Solvent lifts oil and city dust without soaking fibres the way detergent and water do. After cleaning, pieces go to commercial presses: trousers get a crease, jackets get shape, sarees and dupattas are finished so pleats sit. Everything leaves on a hanger in a protective cover — not folded into a damp bag.
           </p>
-          <p ${P}>
+          <p>
             If a label is unclear, WhatsApp a close-up to <a href="/new-way-dry-cleaners-f10">New Way</a> before the rider comes. We will say solvent, wash, or “bring it in so we can look”.
           </p>
         </div>
@@ -70,7 +69,7 @@ export const MARKUP = `
     </div>
   </section>
 
-  <section class="section" style="background: var(--blue-50);" id="coats-suits">
+  <section class="section section-alt" id="coats-suits">
     <div class="container blog-prose">
       <h2>Coats and suits</h2>
       <p>
@@ -84,7 +83,7 @@ export const MARKUP = `
 
   <section class="section" id="bridal">
     <div class="container">
-      <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap:48px; align-items:center;">
+      <div class="split">
         <div class="blog-prose">
           <h2>Bridal and fancy wear</h2>
           <p>
@@ -99,7 +98,7 @@ export const MARKUP = `
     </div>
   </section>
 
-  <section class="section" style="background: var(--blue-50);" id="same-day">
+  <section class="section section-alt" id="same-day">
     <div class="container blog-prose">
       <h2>Same-day dry cleaning — book before 5pm</h2>
       <p>
@@ -126,7 +125,7 @@ export const MARKUP = `
         <li>Wool, cashmere, structured jackets and pieces labelled dry clean only</li>
         <li>Sherwanis and formal sets that should not go through a washer</li>
       </ul>
-      <p style="margin-top:28px; font-size:16.5px; line-height:1.7; max-width:68ch;">
+      <p>
         Households often mix a dry-clean pile with a wash basket. Book both on the same pickup: wash-and-fold is described on <a href="/laundry-service-islamabad">laundry service Islamabad</a>. Looking for the nearest counter rather than the method? <a href="/dry-cleaners-near-me-islamabad">Dry cleaners near me</a> has the map and hours. Cotton tees and bed sheets belong in wash and fold; structured wool, silk and beadwork do not — the side-by-side is in <a href="/blog/dry-cleaning-vs-washing">dry cleaning vs washing</a>.
       </p>
     </div>

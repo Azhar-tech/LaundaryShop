@@ -21,7 +21,7 @@ export const post = {
   <section class="page-hero">
     <div class="container">
       <p class="blog-breadcrumb"><a href="/">Home</a> · <a href="/blog">Blog</a> · Dry cleaning vs. washing</p>
-      <span class="eyebrow" style="margin-bottom:14px">Garment care</span>
+      <span class="eyebrow">Garment care</span>
       <h1>Dry Cleaning vs. Washing: Which Is Better for Your Clothes?</h1>
       ${blogMetaHtml({ publishedAt: '2026-10-29', updatedAt: '2026-12-01', readMinutes: 6 })}
       <p class="lede">

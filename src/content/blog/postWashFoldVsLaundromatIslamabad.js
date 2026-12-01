@@ -41,7 +41,7 @@ export const post = {
   <section class="page-hero">
     <div class="container">
       <p class="blog-breadcrumb"><a href="/">Home</a> · <a href="/blog">Blog</a> · Wash &amp; fold vs laundromat</p>
-      <span class="eyebrow" style="margin-bottom:14px">Laundry tips</span>
+      <span class="eyebrow">Laundry tips</span>
       <h1>Wash &amp; fold vs laundromat in Islamabad — which is better?</h1>
       ${blogMetaHtml({ publishedAt: PUBLISHED, updatedAt: CONTENT_UPDATED, readMinutes: READ_MINUTES })}
       <p class="lede">

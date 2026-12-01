@@ -14,9 +14,9 @@ export const BOOKING_HREF = getBookingUrl();
 export const BOOKING_ATTRS = `href="${BOOKING_HREF}" target="_blank" rel="noopener"`;
 
 /** Placeholder that PageContent swaps for <MapOnTap>: the Google Maps iframe loads only after a tap. */
-export function mapOnTapHtml({ embed, title, address, style = '' }) {
+export function mapOnTapHtml({ embed, title, address, className = '' }) {
   const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-  return `<div class="map-frame" data-map-embed="${esc(embed)}" data-map-title="${esc(title)}" data-map-address="${esc(address)}"${style ? ` style="${style}"` : ''}></div>`;
+  return `<div class="map-frame${className ? ` ${className}` : ''}" data-map-embed="${esc(embed)}" data-map-title="${esc(title)}" data-map-address="${esc(address)}"></div>`;
 }
 
 /**
@@ -55,7 +55,7 @@ export function processSectionHtml({ eyebrow, heading, lede, steps }) {
           <span class="eyebrow">${eyebrow}</span>
           <h2>${heading}</h2>
         </div>
-        <p class="lede" style="max-width:42ch">${lede}</p>
+        <p class="lede">${lede}</p>
       </div>
       <div class="steps">
         ${items}
@@ -71,12 +71,12 @@ export function landingImg({ src, alt, width, height, lazy = true, priority = fa
 }
 
 export function quoteCtaHtml({ heading, text }) {
-  return `  <section style="padding: 0 0 96px;">
+  return `  <section class="section section-flush">
     <div class="container">
       <div class="cta">
         <div>
-          <h2 style="margin-top:6px">${heading}</h2>
-          <p style="margin-top:14px">${text}</p>
+          <h2>${heading}</h2>
+          <p>${text}</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" href="${getWhatsAppUrl(NW)}" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
@@ -93,22 +93,22 @@ export function quoteCtaHtml({ heading, text }) {
  */
 export function areasHtml({ heading, intro }) {
   const chips = NW.pickupAreaList.map((area) => `<li>${area}</li>`).join('');
-  return `  <section class="section" id="areas" style="background: var(--blue-50);">
+  return `  <section class="section section-alt" id="areas">
     <div class="container">
       <div class="section-head">
         <div class="h-left">
           <span class="eyebrow">Areas served</span>
           <h2>${heading}</h2>
         </div>
-        <p class="lede" style="max-width:46ch">${intro}</p>
+        <p class="lede">${intro}</p>
       </div>
-      <article style="padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);">
-        <h3 style="font-size: 18px; margin-bottom: 10px;"><a href="/${NW.slug}">${NW.name}</a> · ${NW.areaLabel}</h3>
-        <p style="margin: 0 0 14px; line-height: 1.65;">Free pickup and delivery, no minimum order. Open ${NW.hoursShort} daily · <a href="tel:${NW.phone}">${NW.phoneDisplay}</a></p>
+      <article class="card">
+        <h3><a href="/${NW.slug}">${NW.name}</a> · ${NW.areaLabel}</h3>
+        <p>Free pickup and delivery, no minimum order. Open ${NW.hoursShort} daily · <a href="tel:${NW.phone}">${NW.phoneDisplay}</a></p>
         <ul class="area-chips" aria-label="Sectors New Way picks up from">${chips}</ul>
-        <p style="margin: 16px 0 0; line-height: 1.65;"><a href="${PICKUP_AREAS_PATH}">See every pickup area and how to check your street</a></p>
+        <p><a href="${PICKUP_AREAS_PATH}">See every pickup area and how to check your street</a></p>
       </article>
-      <p style="margin-top:18px; font-size:15px; line-height:1.65;">${sisterShopLineHtml()}</p>
+      <p>${sisterShopLineHtml()}</p>
     </div>
   </section>`;
 }
@@ -128,7 +128,7 @@ export function relatedLinksHtml(path) {
     .join('\n        ');
 
   return `
-  <section class="section" id="related" aria-labelledby="related-heading" style="background: var(--blue-50);">
+  <section class="section section-alt" id="related" aria-labelledby="related-heading">
     <div class="container blog-prose">
       <h2 id="related-heading">Related services and your nearest shop</h2>
       <ul class="seo-checklist">

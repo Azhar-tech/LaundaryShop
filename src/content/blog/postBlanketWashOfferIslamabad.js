@@ -41,7 +41,7 @@ export const post = {
   <section class="page-hero">
     <div class="container">
       <p class="blog-breadcrumb"><a href="/">Home</a> · <a href="/blog">Blog</a> · Blanket wash offer</p>
-      <span class="eyebrow" style="margin-bottom:14px">Special offer</span>
+      <span class="eyebrow">Special offer</span>
       <h1>Blanket wash offer — Rs 800 each, 5th blanket free</h1>
       ${blogMetaHtml({ publishedAt: PUBLISHED, updatedAt: CONTENT_UPDATED, readMinutes: READ_MINUTES })}
       <p class="lede">

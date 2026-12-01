@@ -26,7 +26,7 @@ function ownerSectionHtml() {
   <section class="section">
     <div class="container blog-prose">
       <h2>Who runs New Way</h2>
-      ${owner.photo ? `<img src="${esc(owner.photo)}" alt="${esc(owner.name)}" width="600" height="600" loading="lazy" decoding="async" style="width:160px;height:160px;border-radius:50%;object-fit:cover"/>` : ''}
+      ${owner.photo ? `<img class="owner-photo" src="${esc(owner.photo)}" alt="${esc(owner.name)}" width="600" height="600" loading="lazy" decoding="async"/>` : ''}
       <p><strong>${esc(owner.name)}</strong>${owner.role ? `, ${esc(owner.role)}` : ''}</p>
       <p>${esc(owner.bio)}</p>
     </div>
@@ -38,16 +38,16 @@ export function buildAboutMarkup() {
   const rating = getGoogleRating(NW);
   const ratingCard = rating
     ? `
-        <article style="padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">Google rating</h3>
-          <p style="margin: 0; line-height: 1.65;"><a href="${NW.gbpUrl}" target="_blank" rel="noopener">${googleRatingText(NW)}</a></p>
+        <article class="card">
+          <h2>Google rating</h2>
+          <p><a href="${NW.gbpUrl}" target="_blank" rel="noopener">${googleRatingText(NW)}</a></p>
         </article>`
     : '';
 
   return `
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow" style="margin-bottom:14px">Our story</span>
+      <span class="eyebrow">Our story</span>
       <h1>A family-run cleaner, one careful order at a time.</h1>
       ${lastUpdatedHtml()}
       <p class="lede">
@@ -59,19 +59,19 @@ export function buildAboutMarkup() {
   <section class="section">
     <div class="container">
       <div class="seo-cards-grid">
-        <article style="padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">Since ${NW.sinceYear}</h3>
-          <p style="margin: 0; line-height: 1.65;">${NW.name} opened on ${formatLongDate(NW.foundingDate)} at ${NW.addressLine1}, ${NW.areaLabel}.</p>
+        <article class="card">
+          <h2>Since ${NW.sinceYear}</h2>
+          <p>${NW.name} opened on ${formatLongDate(NW.foundingDate)} at ${NW.addressLine1}, ${NW.areaLabel}.</p>
         </article>
-        <article style="padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">Open every day</h3>
-          <p style="margin: 0; line-height: 1.65;"><a href="/${NW.slug}">${NW.name}</a> in F-10 is open ${hoursToWords(NW)}, Monday to Sunday.</p>
+        <article class="card">
+          <h2>Open every day</h2>
+          <p><a href="/${NW.slug}">${NW.name}</a> in F-10 is open ${hoursToWords(NW)}, Monday to Sunday.</p>
         </article>${ratingCard}
       </div>
     </div>
   </section>
 
-  <section class="section" style="background: var(--blue-50);">
+  <section class="section section-alt">
     <div class="container blog-prose">
       <h2>Our history: F-10 since ${NW.sinceYear}</h2>
       <p>
@@ -156,12 +156,12 @@ export function buildAboutMarkup() {
     </div>
   </section>
 
-  <section style="padding: 0 0 96px;">
+  <section class="section section-flush">
     <div class="container">
       <div class="cta">
         <div>
-          <h2 style="margin-top:6px">Come say hi.</h2>
-          <p style="margin-top:14px">We are at ${NW.addressLine1}, every day ${hoursToWords(NW)}. Walk in or send us your order and we will take care of the rest.</p>
+          <h2>Come say hi.</h2>
+          <p>We are at ${NW.addressLine1}, every day ${hoursToWords(NW)}. Walk in or send us your order and we will take care of the rest.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" href="/${NW.slug}">Find us</a>

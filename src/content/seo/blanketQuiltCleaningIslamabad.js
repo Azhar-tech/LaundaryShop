@@ -12,13 +12,12 @@ import { formatPkr, getPriceItem } from '../prices.js';
 
 const NW = LOCATIONS.newWay;
 const BLANKET = getPriceItem('blanket-quilt', 'blanket').price;
-const P = 'style="margin-top:14px; font-size:16.5px; line-height:1.7;"';
 
 const washImg = landingImg({
   src: '/WashandFold.webp',
-  alt: 'Washed and folded bedding ready for delivery from New Way, Islamabad',
-  width: 1600,
-  height: 1057,
+  alt: 'Folded linen stacked on shelves beside a rail of pressed garments',
+  width: 760,
+  height: 502,
 });
 
 /** /blanket-quilt-cleaning-islamabad */
@@ -26,12 +25,12 @@ export const BLANKET_MARKUP = `
   <section class="page-hero">
     <div class="container">
       ${breadcrumbHtml('Blanket & quilt cleaning')}
-      <span class="eyebrow" style="margin-bottom:14px">Blanket &amp; razai cleaning Islamabad</span>
+      <span class="eyebrow">Blanket &amp; razai cleaning Islamabad</span>
       <h1>Blanket, razai and quilt cleaning in Islamabad</h1>
       <p class="lede">
         Blankets are ${formatPkr(BLANKET)} each and the 5th one is free. Razais and quilts are priced on WhatsApp after a photo. Free pickup and delivery from New Way, F-10, with no minimum order.
       </p>
-      <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
+      <div class="actions">
         <a class="btn btn-primary" ${BOOKING_ATTRS}>Book pickup</a>
         <a class="btn btn-ghost" href="#prices">See prices</a>
       </div>
@@ -42,18 +41,18 @@ export const BLANKET_MARKUP = `
 
   <section class="section">
     <div class="container">
-      <div style="display:grid; grid-template-columns: 1fr 1.1fr; gap:48px; align-items:center;">
+      <div class="split">
         <div class="svc-visual-card">${washImg}</div>
         <div>
           <span class="eyebrow">The blanket offer</span>
-          <h2 style="margin-top:14px">Five blankets, pay for four</h2>
-          <p style="margin-top:18px; font-size:16.5px; line-height:1.7;">
+          <h2>Five blankets, pay for four</h2>
+          <p>
             Every blanket is ${formatPkr(BLANKET)}. Send five in one order and the 5th is free, so five blankets cost ${formatPkr(BLANKET * 4)} instead of ${formatPkr(BLANKET * 5)}.
           </p>
-          <p ${P}>
+          <p>
             The offer counts blankets booked together in one order. The full story is in our post on the <a href="/blog/blanket-wash-offer-5th-free-islamabad">blanket wash offer</a>.
           </p>
-          <p ${P}>
+          <p>
             Heavy blankets are the hardest thing in a house to wash well. A home machine is usually too small to rinse them properly, and they take days to dry on a roof. Ours go on a wash cycle suited to the fabric and fill, are rinsed well, and are dried fully before folding.
           </p>
         </div>
@@ -81,7 +80,7 @@ export const BLANKET_MARKUP = `
     ],
   })}
 
-  <section class="section" style="background: var(--blue-50);">
+  <section class="section section-alt">
     <div class="container blog-prose">
       <h2>Razais and quilts</h2>
       <p>

@@ -14,9 +14,9 @@ const NW = LOCATIONS.newWay;
 
 const washImg = landingImg({
   src: '/WashandFold.webp',
-  alt: 'Wash-and-fold laundry stacked after pickup in Islamabad',
-  width: 1600,
-  height: 1057,
+  alt: 'Folded linen stacked on shelves beside a rail of pressed garments',
+  width: 760,
+  height: 502,
 });
 
 const beddingImg = landingImg({
@@ -32,12 +32,12 @@ export const MARKUP = `
   <section class="page-hero">
     <div class="container">
       ${breadcrumbHtml('Wash & fold pickup')}
-      <span class="eyebrow" style="margin-bottom:14px">Laundry Islamabad</span>
+      <span class="eyebrow">Laundry Islamabad</span>
       <h1>Wash &amp; fold laundry with free pickup in Islamabad</h1>
       <p class="lede">
         Everyday laundry is sorted by colour, washed, dried and folded, then returned ready to put away. Book free pickup on WhatsApp with New Way, F-10, with no minimum order. Standard turnaround is about 24 hours; book before 5pm and many loads come back the same day.
       </p>
-      <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
+      <div class="actions">
         <a class="btn btn-primary" href="${PRIMARY_WHATSAPP_HREF}" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
         <a class="btn btn-ghost" ${BOOKING_ATTRS}>Book pickup</a>
       </div>
@@ -46,17 +46,17 @@ export const MARKUP = `
 
   <section class="section">
     <div class="container">
-      <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap:48px; align-items:center;">
+      <div class="split">
         <div>
           <span class="eyebrow">What wash &amp; fold includes</span>
-          <h2 style="margin-top:14px">Sorted, washed, dried, folded — not a laundromat queue</h2>
-          <p style="margin-top:18px; font-size:16.5px; line-height:1.7;">
+          <h2>Sorted, washed, dried, folded — not a laundromat queue</h2>
+          <p>
             Wash and fold is the service for the clothes you wear every week: tees, jeans, kurtas, shalwar sets, school uniforms, towels and bed sheets. We do not throw a mixed bag into one cycle. Colour and fabric are separated so whites stay brighter and darks do not bleed. Loads that need a gentler temperature — baby clothes, delicates you still want washed rather than solvent-cleaned — are split out before the machines start.
           </p>
-          <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
+          <p>
             You never have to sit with a coin machine. Message <a href="/new-way-dry-cleaners-f10">New Way in F-10</a>, leave a bag for the rider, and get stacks back that go straight into a cupboard. If some pieces in the same pickup should not see water — a wool blazer, a beaded kameez — tell the rider. Those go to <a href="/dry-cleaning-islamabad">dry cleaning</a> instead of the washers.
           </p>
-          <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
+          <p>
             Office shirts in the basket can be finished on the steam press in the same turnaround. That is our <a href="/ironing-service-islamabad">ironing service</a>, not a surprise add-on sprung at the door. Say “press these” when you book. Per-piece prices are in the table on this page.
           </p>
         </div>
@@ -98,7 +98,7 @@ export const MARKUP = `
     <div class="container">
       <div class="blog-promo-box">
         <p class="blog-promo-box-title">Seasonal blankets and razais</p>
-        <p style="margin:0 0 12px; line-height:1.65;">
+        <p>
           Blanket season is the one published offer on this site: <strong>Rs 800 per blanket, fifth blanket free</strong>. It is not a guess at other item prices. Read the terms and book through the shop on
           <a href="/blog/blanket-wash-offer-5th-free-islamabad">the blanket wash offer</a>.
         </p>
@@ -117,11 +117,11 @@ export const MARKUP = `
         <li>Gym kits on request — not mixed with whites</li>
         <li>Blankets and razais in season, including the published 5th-free offer</li>
       </ul>
-      <p style="margin-top:28px; font-size:16.5px; line-height:1.7; max-width:68ch;">
+      <p>
         Searching from your phone for a shop rather than a service? Use <a href="/laundry-near-me-islamabad">laundry near me in Islamabad</a> for both counters, maps and hours. Prefer to compare pickup versus a self-service hall? <a href="/blog/wash-and-fold-vs-laundromat-islamabad">Wash &amp; fold vs a laundromat</a> spells out the difference. Pickup streets and sectors are listed in
         <a href="/blog/laundry-pickup-areas-islamabad-f10-g15">laundry pickup areas — F10, G15 and the twin cities</a>.
       </p>
-      <div class="svc-visual-card" style="margin-top:32px; max-width:640px;">${beddingImg}</div>
+      <div class="svc-visual-card media-narrow">${beddingImg}</div>
     </div>
   </section>
 

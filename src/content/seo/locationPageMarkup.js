@@ -3,14 +3,13 @@ import { BOOKING_ATTRS, lastUpdatedHtml, mapOnTapHtml, sisterShopLineHtml } from
 
 /** New Way F-10 shop page HTML, built from LOCATIONS.newWay. Pakway has its own page (pakwayPage.js). */
 
-const CARD = 'padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);';
 
 function googleRatingCard(loc) {
   if (!getGoogleRating(loc)) return '';
   return `
-        <article style="${CARD}">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">Google rating</h3>
-          <p style="margin: 0; line-height: 1.65;">
+        <article class="card">
+          <h2>Google rating</h2>
+          <p>
             <a href="${loc.gbpUrl}" target="_blank" rel="noopener">${googleRatingText(loc)}</a>
           </p>
         </article>`;
@@ -18,7 +17,7 @@ function googleRatingCard(loc) {
 
 function shopGuideHtml(loc) {
   return `
-      <div class="blog-prose" style="margin-top:36px; max-width:72ch;">
+      <div class="blog-prose">
         <h2>How to find New Way at Idrees Market</h2>
         <p>
           The shop is <strong>${loc.gbpName}</strong>, a dry cleaner and laundry at
@@ -75,12 +74,12 @@ export function buildLocationMarkup(loc, urls) {
     <div class="container">
       <nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> → <span>${loc.name}</span></nav>
       ${lastUpdatedHtml()}
-      <span class="eyebrow" style="margin-bottom:14px">${loc.areaLabel}</span>
+      <span class="eyebrow">${loc.areaLabel}</span>
       <h1>${loc.name} — ${loc.areaLabel}, Islamabad</h1>
       <p class="lede">
         ${sinceLine} Dry cleaner and laundry — wash &amp; fold, steam press and free pickup across Islamabad. Call <a href="tel:${loc.phone}">${loc.phoneDisplay}</a> or WhatsApp to book.
       </p>
-      <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
+      <div class="actions">
         <a class="btn btn-primary" ${BOOKING_ATTRS}>Book pickup on WhatsApp
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
@@ -92,23 +91,23 @@ export function buildLocationMarkup(loc, urls) {
   <section class="section">
     <div class="container">
       <div class="seo-cards-grid">
-        <article style="${CARD}">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">Address</h3>
-          <p style="margin: 0; line-height: 1.65;">${loc.addressLine1}<br/>${loc.addressLine2}</p>
+        <article class="card">
+          <h2>Address</h2>
+          <p>${loc.addressLine1}<br/>${loc.addressLine2}</p>
         </article>
-        <article style="${CARD}">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">Hours</h3>
-          <p style="margin: 0; line-height: 1.65;">${loc.hoursCard}<br/>Monday to Sunday</p>
+        <article class="card">
+          <h2>Hours</h2>
+          <p>${loc.hoursCard}<br/>Monday to Sunday</p>
         </article>
-        <article style="${CARD}">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">Pickup area</h3>
-          <p style="margin: 0; line-height: 1.65;">Free pickup &amp; delivery: ${loc.pickupAreas}. No minimum order. <a href="/pickup-areas">All pickup areas</a></p>
+        <article class="card">
+          <h2>Pickup area</h2>
+          <p>Free pickup &amp; delivery: ${loc.pickupAreas}. No minimum order. <a href="/pickup-areas">All pickup areas</a></p>
         </article>${googleRatingCard(loc)}
       </div>
     </div>
   </section>
 
-  <section class="section" style="background: var(--blue-50);">
+  <section class="section section-alt">
     <div class="container">
       <div class="section-head">
         <div class="h-left">
@@ -143,7 +142,7 @@ export function buildLocationMarkup(loc, urls) {
               <div class="val"><a href="tel:${loc.phone}">${loc.phoneDisplay}</a></div>
             </div>
           </div>
-          <div style="display:flex; gap:10px; margin-top:6px; flex-wrap:wrap;">
+          <div class="actions">
             <a class="btn btn-primary" href="${urls.whatsapp}" target="_blank" rel="noopener">WhatsApp us</a>
             <a class="btn btn-ghost" href="${urls.directions}" target="_blank" rel="noopener">Get directions</a>
           </div>
@@ -157,12 +156,12 @@ export function buildLocationMarkup(loc, urls) {
 
   <!--slot:reviews-->
 
-  <section style="padding: 0 0 96px;">
+  <section class="section section-flush">
     <div class="container">
       <div class="cta">
         <div>
-          <h2 style="margin-top:6px">Book ${loc.name} on WhatsApp</h2>
-          <p style="margin-top:14px">${loc.phoneDisplay} · free pickup across ${loc.pickupAreas}</p>
+          <h2>Book ${loc.name} on WhatsApp</h2>
+          <p>${loc.phoneDisplay} · free pickup across ${loc.pickupAreas}</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" ${BOOKING_ATTRS}>Book pickup</a>

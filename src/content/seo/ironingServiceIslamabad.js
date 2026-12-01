@@ -21,9 +21,9 @@ const pressImg = landingImg({
 
 const dryImg = landingImg({
   src: '/dryCleaning.webp',
-  alt: 'Pressed garments on hangers after steam finishing',
-  width: 1600,
-  height: 1056,
+  alt: 'Shirts and suits in protective covers on a garment rail',
+  width: 780,
+  height: 515,
 });
 
 /** SEO landing: ironing / steam press Islamabad */
@@ -31,12 +31,12 @@ export const MARKUP = `
   <section class="page-hero">
     <div class="container">
       ${breadcrumbHtml('Ironing & steam press')}
-      <span class="eyebrow" style="margin-bottom:14px">Steam press Islamabad</span>
+      <span class="eyebrow">Steam press Islamabad</span>
       <h1>Ironing &amp; steam press with free pickup in Islamabad</h1>
       <p class="lede">
         Already washed at home but facing a backlog of shirts and kameez? Book ironing-only pickup. We finish office wear, uniforms and traditional sets on commercial steam presses, then return them on hangers. Walk in at New Way, F-10 (${NW.hoursShort} daily), or book pickup.
       </p>
-      <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
+      <div class="actions">
         <a class="btn btn-primary" href="${PRIMARY_WHATSAPP_HREF}" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
         <a class="btn btn-ghost" ${BOOKING_ATTRS}>Book pickup</a>
       </div>
@@ -45,20 +45,20 @@ export const MARKUP = `
 
   <section class="section">
     <div class="container">
-      <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap:48px; align-items:center;">
+      <div class="split">
         <div>
           <span class="eyebrow">Press only — or with a full order</span>
-          <h2 style="margin-top:14px">Industrial steam, hand-finished collars</h2>
-          <p style="margin-top:18px; font-size:16.5px; line-height:1.7;">
+          <h2>Industrial steam, hand-finished collars</h2>
+          <p>
             Ironing pickup is for clothes that are already clean. You wash at home, or you send a mixed order where only some pieces need a crease. Garments go across roller presses set for the cotton, linen and blended fabrics common in Islamabad wardrobes. Collars, cuffs, plackets and dupatta edges are finished by hand so embroidery is not flattened and a shirt point does not curl.
           </p>
-          <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
+          <p>
             This is not a travel steamer waved over a wrinkle. Commercial boilers hold steam that sets a trouser crease and takes the rumple out of a kameez after a wash. School uniforms, office trousers, shalwar sets and many abayas take the same path. Bridal with dense beadwork is quoted separately so we do not crush work that should be blocked, not rolled.
           </p>
-          <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
+          <p>
             Send a photo or a count of pieces to <a href="/new-way-dry-cleaners-f10">New Way F-10</a> for a press-only price. Wash &amp; press prices are in the table on this page. If the same pickup includes a dirty basket, add <a href="/laundry-service-islamabad">wash and fold</a>. If a jacket should never see a washer, add <a href="/dry-cleaning-islamabad">dry cleaning</a> and tell the rider which pile is which.
           </p>
-          <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
+          <p>
             Please send ironing-only pieces dry. Damp cotton from a home rail will not take a stable crease on the press, and we would rather wait than scorch a shirt you already washed with care.
           </p>
         </div>
@@ -111,11 +111,11 @@ export const MARKUP = `
         <li>Sarees that need finishing after a careful home wash</li>
         <li>Bed sheets and pillow covers when you want a flatter fold</li>
       </ul>
-      <p style="margin-top:28px; font-size:16.5px; line-height:1.7; max-width:68ch;">
+      <p>
         A suit that still has city dust in the cloth needs solvent first — see <a href="/dry-cleaning-islamabad">dry cleaning for suits, sarees and bridal</a> — then press is part of that finishing, not a separate miracle. Finding the nearer counter is on <a href="/dry-cleaners-near-me-islamabad">dry cleaners near me</a> and <a href="/laundry-near-me-islamabad">laundry near me</a>. Care labels and when to skip the washer are in
         <a href="/blog/dry-cleaning-vs-washing">dry cleaning vs washing</a>.
       </p>
-      <div class="svc-visual-card" style="margin-top:32px; max-width:640px;">${dryImg}</div>
+      <div class="svc-visual-card media-narrow">${dryImg}</div>
     </div>
   </section>
 

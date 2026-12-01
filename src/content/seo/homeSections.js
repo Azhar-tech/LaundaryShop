@@ -24,7 +24,7 @@ export const PRICE_TEASER_HTML = `
           <span class="eyebrow">Standard rates</span>
           <h2>Dry cleaning and laundry prices, published up front</h2>
         </div>
-        <p class="lede" style="max-width:46ch">
+        <p class="lede">
           <strong>Prices updated ${PRICES_UPDATED_LABEL}.</strong> Free pickup &amp; delivery.
         </p>
       </div>

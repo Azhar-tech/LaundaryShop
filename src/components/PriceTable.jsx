@@ -78,7 +78,7 @@ export function PriceSection({
             <h2 id="prices-heading">{heading}</h2>
           </div>
           {intro ? (
-            <p className="lede" style={{ maxWidth: '46ch' }}>
+            <p className="lede">
               {intro}
             </p>
           ) : null}

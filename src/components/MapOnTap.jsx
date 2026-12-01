@@ -8,15 +8,15 @@ import { useState } from 'react';
  *   <div class="map-frame" data-map-embed="URL" data-map-title="…" data-map-address="…"></div>
  * and PageContent swaps it for this component.
  */
-export function MapOnTap({ embed, title, address, className = 'map-frame', style }) {
+export function MapOnTap({ embed, title, address, className = 'map-frame' }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={className} style={style}>
+    <div className={className}>
       {open ? (
         <iframe title={title} src={embed} referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       ) : (
-        <button type="button" className="map-tap" onClick={() => setOpen(true)} aria-label={`Show map: ${title}`}>
+        <button type="button" className="map-tap" onClick={() => setOpen(true)}>
           <svg className="map-tap-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
             <circle cx="12" cy="9.5" r="2.5" />

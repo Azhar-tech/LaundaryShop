@@ -20,7 +20,8 @@ function BarLink({ href, label, ariaLabel, kind, external }) {
   );
 }
 
-export function StickyContactBar() {
+/** @param {{ hidden?: boolean }} props hidden while the homepage hero button is on screen */
+export function StickyContactBar({ hidden = false }) {
   const { pathname } = useLocation();
   if (pathname === '/404' || !KNOWN_PATHS.has(pathname)) return null;
 
@@ -32,7 +33,8 @@ export function StickyContactBar() {
       <BarLink
         href={pathname === PW_PATH ? getWhatsAppUrl(PW) : getBookingUrl()}
         label={pathname === PW_PATH ? 'WhatsApp' : 'Book on WhatsApp'}
-        ariaLabel={`WhatsApp ${shop.name}`}
+        // Starts with the visible label, so voice control users can say what they see.
+        ariaLabel={pathname === PW_PATH ? `WhatsApp ${PW.name}` : `Book on WhatsApp: ${NW.name}`}
         kind="wa"
         external
       />
@@ -40,7 +42,7 @@ export function StickyContactBar() {
   );
 
   return (
-    <nav className="sticky-contact-bar" aria-label="Quick contact">
+    <nav className={`sticky-contact-bar${hidden ? ' is-hidden' : ''}`} aria-label="Quick contact">
       {links}
     </nav>
   );

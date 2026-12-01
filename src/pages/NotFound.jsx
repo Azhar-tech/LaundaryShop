@@ -7,14 +7,15 @@ export default function NotFound() {
       <PageSeo path="/404" robots="noindex" />
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" style={{ marginBottom: 14 }}>
+          <span className="eyebrow">
             404
           </span>
           <h1>Page not found</h1>
           <p className="lede">
             The link may be old or typed incorrectly. Head back to the homepage, or message a shop to book pickup.
           </p>
-          <div style={{ display: 'flex', gap: 10, marginTop: 24, flexWrap: 'wrap' }}>
+          <h2 className="visually-hidden">Where to go next</h2>
+          <div className="actions">
             <Link className="btn btn-primary" to="/">
               Home
             </Link>

@@ -18,11 +18,4 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
-  {
-    files: ['src/tweak/tweaksPanel.jsx'],
-    rules: {
-      'react-hooks/refs': 'off',
-      'react-refresh/only-export-components': 'off',
-    },
-  },
 ])

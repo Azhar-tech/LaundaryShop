@@ -26,17 +26,17 @@ const CONTACT_LD = getWebPageJsonLd({
 const MARKUP = `
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow" style="margin-bottom:14px">Get in touch</span>
+      <span class="eyebrow">Get in touch</span>
       <h1>Contact New Way Dry Cleaners</h1>
       <p class="lede">WhatsApp, call, or walk in at Idrees Market, F-10. Free pickup across our pickup areas with no minimum order.</p>
-      <p class="lede" style="margin-top:12px;font-size:16px;max-width:52ch"><a href="/#faq">Read quick answers</a> on the homepage, or message us directly below.</p>
+      <p class="lede"><a href="/#faq">Read quick answers</a> on the homepage, or message us directly below.</p>
     </div>
   </section>
 
   <section class="section" id="book">
     <div class="container">
       ${nwPanel}
-      <p class="lede" style="margin-top:32px;font-size:16px">${sisterShopLineHtml()}</p>
+      <p class="lede">${sisterShopLineHtml()}</p>
     </div>
   </section>
   ${buildContactGuideHtml()}

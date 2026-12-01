@@ -28,7 +28,7 @@ export function buildPickupSectionHtml({ id = 'pickup' } = {}) {
           <span class="eyebrow">Pickup &amp; delivery</span>
           <h2 id="${id}-heading">${esc(PICKUP_HOWTO_NAME)}</h2>
         </div>
-        <p class="lede" style="max-width:42ch">${esc(PICKUP_HOWTO_INTRO)}</p>
+        <p class="lede">${esc(PICKUP_HOWTO_INTRO)}</p>
       </div>
       <div class="steps steps-5">
         ${steps}

@@ -21,14 +21,14 @@ export function ReviewsSection({ id = 'reviews' }) {
   const rating = getGoogleRating(NW);
 
   return (
-    <section className="section" id={id} aria-labelledby={`${id}-heading`} style={{ background: 'var(--blue-50)' }}>
+    <section className="section section-alt" id={id} aria-labelledby={`${id}-heading`}>
       <div className="container">
         <div className="section-head">
           <div className="h-left">
             <span className="eyebrow">Google reviews</span>
             <h2 id={`${id}-heading`}>{`What customers say about ${NW.name}`}</h2>
             {rating ? (
-              <p className="lede" style={{ margin: 0 }}>
+              <p className="lede">
                 <a href={NW.gbpUrl} target="_blank" rel="noopener noreferrer">
                   <strong>{googleRatingText(NW)}</strong>
                 </a>
@@ -47,7 +47,7 @@ export function ReviewsSection({ id = 'reviews' }) {
               <div className="stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
                 {Array.from({ length: review.rating }, () => '★').join(' ')}
               </div>
-              <blockquote style={{ margin: 0 }}>
+              <blockquote>
                 <q>{review.text}</q>
               </blockquote>
               <figcaption className="who">
