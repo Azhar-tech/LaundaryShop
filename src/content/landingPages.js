@@ -1,7 +1,7 @@
-import { formatItemPrice, formatPkr, getPriceItem } from './prices.js';
+import { formatPkr, getPriceItem } from './prices.js';
 
 const sofaFrom = formatPkr(getPriceItem('sofa', 'per-seat').price);
-const carpetFrom = formatItemPrice(getPriceItem('carpet', 'per-sq-ft'));
+const carpetRate = formatPkr(getPriceItem('carpet', 'per-sq-ft').price);
 const blanket = formatPkr(getPriceItem('blanket-quilt', 'blanket').price);
 
 /**
@@ -67,7 +67,7 @@ export const LANDING_PAGES = [
     path: '/carpet-cleaning-islamabad',
     label: 'Carpet cleaning Islamabad',
     anchor: 'carpet and rug washing in Islamabad',
-    summary: `Picked up, shampooed, sun-dried and delivered back, ${carpetFrom}.`,
+    summary: `Picked up, shampooed, sun-dried and delivered back, from ${carpetRate} per sq ft.`,
     related: ['/sofa-cleaning-islamabad', '/blanket-quilt-cleaning-islamabad'],
   },
   {

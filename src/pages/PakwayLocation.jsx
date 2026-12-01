@@ -41,13 +41,14 @@ export default function PakwayLocation() {
       <PageContent
         html={MARKUP}
         slots={{
-          // TODO(owner): confirm Pakway charges exactly the New Way prices. No Offer/price schema
-          // is emitted for Pakway until then (see localBusinessJsonLd.js).
+          // Owner confirmed Pakway charges the New Way prices. Price schema stays New Way only
+          // (see localBusinessJsonLd.js) unless the owner asks for it on this page too.
           prices: (
             <PriceSection
               heading="Pakway prices — same prices as New Way"
               intro="Same prices as New Way. Sofas, carpets and special pieces are confirmed on WhatsApp after a photo."
-              captionSuffix={`${loc.name} (G-15), PKR`}
+              captionSuffix={`${loc.name} (G-15) standard rates, PKR`}
+              quoteShop={loc}
               note="Same prices as New Way."
             />
           ),

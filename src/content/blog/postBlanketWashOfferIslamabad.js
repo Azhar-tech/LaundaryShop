@@ -36,7 +36,7 @@ export const post = {
     'Rs 800 per blanket wash — bring or book five together and the 5th blanket is completely free (Rs 3,200 for five). Valid at both our Islamabad shops.',
   priceCategories: ['winter-wear', 'bedding'],
   priceHeading: 'Winter wear and bedding prices in Islamabad',
-  priceIntro: 'Official New Way prices from the F-10 shop for blankets, bedding and winter clothes.',
+  priceIntro: 'Standard rates from our F-10 shop for blankets, bedding and winter clothes.',
   html: `
   <section class="page-hero">
     <div class="container">

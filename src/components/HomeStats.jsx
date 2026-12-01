@@ -72,7 +72,7 @@ export function HomeStats() {
           <div className="stat-num">
             <CountUp value={min} from={400} format={formatPkr} />
           </div>
-          <p>Lowest price on the New Way list →</p>
+          <p>Lowest standard rate on the New Way list →</p>
         </Link>
       </div>
     </section>

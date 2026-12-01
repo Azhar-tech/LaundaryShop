@@ -53,7 +53,7 @@ export default function NewWayLocation() {
           prices: (
             <PriceSection
               heading="New Way F-10 price list"
-              intro="The official price list for this shop. Sofa and carpet prices are confirmed on WhatsApp after a photo."
+              intro="Standard rates for this shop. Sofa and carpet prices are confirmed on WhatsApp after a photo."
             />
           ),
         }}

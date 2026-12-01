@@ -36,7 +36,7 @@ export const post = {
     'Carrying heavy bags to a laundromat works for some — but pickup wash-and-fold saves time and often treats fabrics more gently. Here is how to choose in Islamabad.',
   priceCategories: ['shalwar-kameez', 'shirts-pants', 'bedding'],
   priceHeading: 'Wash and fold prices in Islamabad',
-  priceIntro: 'Official New Way prices from the F-10 shop for everyday clothes and bedding.',
+  priceIntro: 'Standard rates from our F-10 shop for everyday clothes and bedding.',
   html: `
   <section class="page-hero">
     <div class="container">
@@ -77,7 +77,7 @@ export const post = {
 
       <h2>Cost and “hidden” time</h2>
       <p>
-        Laundromat fees look cheap per load until you count petrol, parking, and an hour of your evening. We price by the piece, and the prices are published, so you can add up an order before you book. At LaundryCare.pk pickup and delivery are <strong>free</strong> in covered areas with <strong>no minimum order</strong>, so occasional users are not penalised.
+        Laundromat fees look cheap per load until you count petrol, parking, and an hour of your evening. We price by the piece, and standard rates are published, so you can estimate an order before you book. At LaundryCare.pk pickup and delivery are <strong>free</strong> in covered areas with <strong>no minimum order</strong>, so occasional users are not penalised.
       </p>
     </div>
   </section>

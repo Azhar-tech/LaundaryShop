@@ -7,6 +7,7 @@ import path from 'node:path';
  *   - 0345 4810410 is not on the GBP listing
  *   - the sister shop is "Pakway" (one word), never "Pak Way"
  *   - "Book pickup" opens WhatsApp; the old /contact#book link had no form behind it
+ *   - prices are "standard rates"; the site never talks about bargaining over them
  *
  * Usage: node scripts/assert-business-details.mjs        (source: src, public, index.html, vercel.json)
  *        node scripts/assert-business-details.mjs dist   (built HTML, sitemap and llms.txt)
@@ -21,6 +22,7 @@ const CHECKS = [
   { name: 'removed number 0345 4810410', re: new RegExp(['(?:\\+?92|0)\\s*-?3', '45[\\s-]*481[\\s-]*0410'].join('')) },
   { name: '"Pak Way" (must be "Pakway")', re: new RegExp(['Pak', '[\\s\\u00a0]+', 'Way'].join(''), 'i') },
   { name: 'dead /contact#book booking link', re: new RegExp(['/contact', '#book'].join('')) },
+  { name: 'wording the owner banned for prices ("negoti...")', re: new RegExp(['nego', 'ti(a|ab)'].join(''), 'i') },
 ];
 
 const TARGETS =

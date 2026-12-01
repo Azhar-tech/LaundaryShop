@@ -42,7 +42,7 @@ export default function LaundryNearMeIslamabad() {
             <PriceSection
               categoryIds={PRICE_CATEGORY_IDS.laundryNearMe}
               heading="Laundry prices near you in Islamabad"
-              intro="Official prices from our F-10 shop for everyday clothes and bedding."
+              intro="Standard rates from our F-10 shop for everyday clothes and bedding."
               linkToFullList
             />
           ),

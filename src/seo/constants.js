@@ -209,6 +209,18 @@ export function getBookingUrl() {
   return getWhatsAppUrl(LOCATIONS.newWay, BOOKING_MESSAGE);
 }
 
+/** Note shown once below every price block (see components/PriceNote.jsx). */
+export const PRICE_NOTE =
+  "Prices shown are our standard rates. The final price can vary with fabric, size, condition and quantity, and regular customers, bulk orders and businesses may get special rates. We'll confirm your final price on WhatsApp before we start.";
+
+export const QUOTE_CTA = 'Need a special or bulk rate? Get a quote on WhatsApp';
+export const QUOTE_MESSAGE = "Hi, I'd like a quote for a special/bulk rate.";
+
+/** WhatsApp link for a special or bulk rate quote. New Way unless another shop is passed. */
+export function getQuoteUrl(loc = LOCATIONS.newWay) {
+  return getWhatsAppUrl(loc, QUOTE_MESSAGE);
+}
+
 /** Plain wa.me chat URL (no prefilled text) for schema sameAs. */
 export function getWhatsAppProfileUrl(loc) {
   return `https://wa.me/${loc.phone.replace(/\D/g, '')}`;

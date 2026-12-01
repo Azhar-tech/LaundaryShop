@@ -37,7 +37,7 @@ export default function Services() {
         html={MARKUP}
         slots={{
           prices: (
-            <PriceSection intro="Official New Way Dry Cleaners prices. Sofa and carpet rates are starting prices, confirmed on WhatsApp after a photo." />
+            <PriceSection intro="New Way Dry Cleaners standard rates. Sofa and carpet rates are starting prices, confirmed on WhatsApp after a photo." />
           ),
         }}
       />

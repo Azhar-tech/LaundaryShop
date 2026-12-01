@@ -42,7 +42,7 @@ export default function LaundryServiceIslamabad() {
             <PriceSection
               categoryIds={PRICE_CATEGORY_IDS.laundry}
               heading="Wash and fold laundry prices in Islamabad"
-              intro="Official prices from our F-10 shop for everyday clothes and bedding."
+              intro="Standard rates from our F-10 shop for everyday clothes and bedding."
               linkToFullList
             />
           ),

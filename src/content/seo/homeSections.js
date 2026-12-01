@@ -21,17 +21,18 @@ export const PRICE_TEASER_HTML = `
     <div class="container">
       <div class="section-head">
         <div class="h-left">
-          <span class="eyebrow">Prices</span>
+          <span class="eyebrow">Standard rates</span>
           <h2>Dry cleaning and laundry prices, published up front</h2>
         </div>
         <p class="lede" style="max-width:46ch">
           <strong>Prices updated ${PRICES_UPDATED_LABEL}.</strong> Free pickup &amp; delivery.
         </p>
       </div>
-      <p class="price-intro">Prices at ${NW.name} in F-10</p>
+      <p class="price-intro">Standard rates at ${NW.name} in F-10</p>
       <ul class="price-menu">
         ${TEASER_ITEMS.map(([label, categoryId, itemId]) => `<li><span>${label}</span><i aria-hidden="true"></i><b>${price(categoryId, itemId)}</b></li>`).join('\n        ')}
       </ul>
+      <div data-price-note></div>
       <p class="price-foot">
         See the <a href="/services#prices">full dry cleaning and laundry price list for Islamabad</a>.
       </p>
