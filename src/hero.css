@@ -88,6 +88,15 @@
   stroke-dasharray: 1 1; animation: hx-draw 1.4s cubic-bezier(.65, 0, .35, 1) 2s backwards;
 }
 
+.hx-facts {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none;
+  animation: hx-rise 1s var(--ease-out) 1.1s backwards;
+}
+.hx-facts li {
+  padding: 6px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; line-height: 1.3;
+  color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22);
+  backdrop-filter: blur(6px);
+}
 .hx-text { margin-top: 18px; max-width: 54ch; font-size: 16px; line-height: 1.65; color: rgba(255, 255, 255, .78); animation: hx-rise 1s var(--ease-out) 1.45s backwards; }
 .hx-text strong { color: #fff; font-weight: 700; }
 
@@ -265,7 +274,9 @@
   .hx-inner { padding-top: 26px; padding-bottom: 72px; }
   .hx-badge { display: none; }
   .hx-kicker { max-width: 100%; gap: 9px; padding: 7px 12px; font-size: 10px; letter-spacing: .09em; }
-  .home .hx h1 { font-size: clamp(36px, 11.4vw, 56px); }
+  .home .hx h1 { font-size: clamp(32px, 10vw, 52px); }
+  .hx-facts { margin-top: 14px; gap: 6px; }
+  .hx-facts li { font-size: 12.5px; padding: 5px 10px; }
   .hx-cta { flex-direction: column; align-items: stretch; }
   .btn.hx-primary { justify-content: center; }
   .hx-link { align-self: flex-start; }

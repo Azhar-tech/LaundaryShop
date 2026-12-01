@@ -17,7 +17,7 @@ export function getServicePageJsonLd({
   name,
   description,
   faqs,
-  providerIds = ['newWay', 'pakway'],
+  providerIds = ['newWay'],
 }) {
   const pageUrl = `${SITE_URL}${path}`;
   const breadcrumb = {
@@ -37,14 +37,14 @@ export function getServicePageJsonLd({
     url: pageUrl,
     areaServed: [
       { '@type': 'City', name: 'Islamabad' },
-      { '@type': 'AdministrativeArea', name: 'Rawalpindi' },
+      ...LOCATIONS.newWay.pickupAreaList.map((area) => ({ '@type': 'Place', name: `${area}, Islamabad` })),
     ],
     provider: providerIds.map((id) => {
       const loc = LOCATIONS[id];
       return {
-        '@type': 'LocalBusiness',
+        '@type': 'DryCleaningOrLaundry',
         '@id': `${getLocationPageUrl(loc)}#localbusiness`,
-        name: loc.name,
+        name: loc.gbpName,
       };
     }),
   };

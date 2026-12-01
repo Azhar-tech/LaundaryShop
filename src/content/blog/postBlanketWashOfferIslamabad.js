@@ -26,9 +26,9 @@ export const post = {
   title: 'Blanket wash offer — Rs 800 each, 5th blanket free in Islamabad',
   seoTitle: 'Blanket Wash Offer Islamabad | LaundryCare.pk',
   description:
-    'Wash blankets for Rs 800 each at LaundryCare.pk. Book five blankets in one order and the 5th wash is free — Rs 3,200 total. New Way F10 & Pak Way G15.',
+    'Wash blankets for Rs 800 each at LaundryCare.pk. Book five blankets in one order and the 5th wash is free — Rs 3,200 total. New Way F-10, Islamabad.',
   keywords:
-    'blanket wash Islamabad, laundry offer Islamabad, wash blankets Rs 800, New Way F10, Pak Way G15, LaundryCare.pk',
+    'blanket wash Islamabad, laundry offer Islamabad, wash blankets Rs 800, New Way F10, Pakway G15, LaundryCare.pk',
   publishedAt: PUBLISHED,
   updatedAt: CONTENT_UPDATED,
   readMinutes: READ_MINUTES,
@@ -94,7 +94,7 @@ export const post = {
 
       <h2>Available at both shops</h2>
       <p>
-        This offer runs at <a href="/new-way-dry-cleaners-f10">New Way Dry Cleaners, F10 Idrees Market</a> (${NW.phoneDisplay}) and <a href="/pak-way-dry-cleaners-g15">Pak Way Dry Cleaners, G15 Century Mall Plaza</a> (${PW.phoneDisplay}). Same quality wash at either location, so pick the shop closer to your door or your route to work. The other prices on this page are New Way (F-10) prices; Pak Way prices may differ, call to confirm.
+        This offer runs at <a href="/new-way-dry-cleaners-f10">New Way Dry Cleaners, F10 Idrees Market</a> (${NW.phoneDisplay}) and at our sister shop <a href="/pak-way-dry-cleaners-g15">${PW.name}, G-15 Markaz</a> (${PW.phoneDisplay}). Same quality wash at either location, so pick the shop closer to your door or your route to work. The other prices on this page are from the New Way price list.
       </p>
 
       <h2>Simple terms</h2>
@@ -129,7 +129,7 @@ export const post = {
 
       <h2>Questions people ask before booking</h2>
       <p>
-        <strong>Is pickup really free?</strong> Yes. Pickup and delivery are free in covered areas, with no minimum order. New Way riders cover ${NW.pickupAreas}, and Pak Way riders cover ${PW.pickupAreas}.
+        <strong>Is pickup really free?</strong> Yes. Pickup and delivery are free in covered areas, with no minimum order. New Way riders cover ${NW.pickupAreas}, and ${PW.name} riders cover ${PW.pickupAreas}.
       </p>
       <p>
         <strong>How long does it take?</strong> Most orders come back within about 24 hours. If you need them back by a particular night, ask about the window when you book.

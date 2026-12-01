@@ -21,6 +21,8 @@ const { REVIEWS } = await imp('src/content/reviews.js');
 
 const { CONTENT_UPDATED, LOCATIONS } = c;
 const NW = LOCATIONS.newWay;
+const PW = LOCATIONS.pakway;
+const NEW_PAGES = ['/sofa-cleaning-islamabad', '/carpet-cleaning-islamabad', '/blanket-quilt-cleaning-islamabad', '/pickup-areas'];
 
 function fileFor(route) {
   if (route === '/') return path.join(distDir, 'index.html');
@@ -99,8 +101,18 @@ const PRICE_PAGES = {
   '/ironing-service-islamabad': prices.PRICE_CATEGORY_IDS.ironing.length,
   '/laundry-near-me-islamabad': prices.PRICE_CATEGORY_IDS.laundryNearMe.length,
   '/dry-cleaners-near-me-islamabad': prices.PRICE_CATEGORY_IDS.dryCleanersNearMe.length,
+  '/sofa-cleaning-islamabad': prices.PRICE_CATEGORY_IDS.sofa.length,
+  '/carpet-cleaning-islamabad': prices.PRICE_CATEGORY_IDS.carpet.length,
+  '/blanket-quilt-cleaning-islamabad': prices.PRICE_CATEGORY_IDS.blanketQuilt.length,
+  '/pickup-areas': 2,
+  // Pakway shows the New Way list ("Same prices as New Way"), with no Offer markup.
+  [`/${PW.slug}`]: prices.PRICE_CATEGORIES.length,
 };
 const PAGE_CATEGORY_IDS = {
+  '/sofa-cleaning-islamabad': prices.PRICE_CATEGORY_IDS.sofa,
+  '/carpet-cleaning-islamabad': prices.PRICE_CATEGORY_IDS.carpet,
+  '/blanket-quilt-cleaning-islamabad': prices.PRICE_CATEGORY_IDS.blanketQuilt,
+  '/pickup-areas': ['shalwar-kameez', 'shirts-pants'],
   '/dry-cleaning-islamabad': prices.PRICE_CATEGORY_IDS.dryCleaning,
   '/laundry-service-islamabad': prices.PRICE_CATEGORY_IDS.laundry,
   '/ironing-service-islamabad': prices.PRICE_CATEGORY_IDS.ironing,
@@ -116,6 +128,7 @@ const LAST_UPDATED_PAGES = [
   '/dry-cleaners-near-me-islamabad',
   `/${NW.slug}`,
   `/${LOCATIONS.pakway.slug}`,
+  ...NEW_PAGES,
 ];
 const HOWTO_PAGES = ['/', '/services'];
 const EXPANDED_POSTS = [
@@ -128,15 +141,21 @@ const MIN_WORDS = {
   '/contact': 500,
   '/services': 900,
   ...Object.fromEntries(EXPANDED_POSTS.map((r) => [r, 1000])),
+  // New pages: 600–900 words of real content (the count includes FAQs, steps and price rows).
+  ...Object.fromEntries(NEW_PAGES.map((r) => [r, 600])),
 };
 const REQUIRED_TYPES = {
   '/blog': ['CollectionPage', 'ItemList'],
-  '/': ['Organization', 'FAQPage', 'HowTo'],
+  '/': ['Organization', 'DryCleaningOrLaundry', 'FAQPage', 'HowTo'],
   '/about': ['AboutPage', 'Organization'],
   '/contact': ['ContactPage'],
   '/services': ['ItemList', 'HowTo', 'Offer'],
-  [`/${NW.slug}`]: ['LocalBusiness', 'FAQPage', 'WebPage'],
-  [`/${LOCATIONS.pakway.slug}`]: ['LocalBusiness', 'WebPage'],
+  [`/${NW.slug}`]: ['DryCleaningOrLaundry', 'FAQPage', 'WebPage', 'BreadcrumbList'],
+  [`/${LOCATIONS.pakway.slug}`]: ['DryCleaningOrLaundry', 'FAQPage', 'WebPage', 'BreadcrumbList'],
+  '/sofa-cleaning-islamabad': ['Service', 'FAQPage', 'WebPage', 'BreadcrumbList'],
+  '/carpet-cleaning-islamabad': ['Service', 'FAQPage', 'WebPage', 'BreadcrumbList'],
+  '/blanket-quilt-cleaning-islamabad': ['Service', 'FAQPage', 'WebPage', 'BreadcrumbList'],
+  '/pickup-areas': ['FAQPage', 'WebPage', 'BreadcrumbList'],
   '/laundry-service-islamabad': ['Service', 'FAQPage', 'WebPage'],
   '/dry-cleaning-islamabad': ['Service', 'FAQPage', 'WebPage'],
   '/ironing-service-islamabad': ['Service', 'FAQPage', 'WebPage'],
@@ -176,17 +195,22 @@ for (const route of getPrerenderPaths()) {
     }
     for (const category of prices.getPriceCategories(PAGE_CATEGORY_IDS[route])) {
       for (const item of category.items) {
-        if (!text.includes(`${item.name} ${prices.formatPkr(item.price)}`)) {
-          fail(`${route} missing price row "${item.name} ${prices.formatPkr(item.price)}"`);
+        if (!text.includes(`${item.name} ${prices.formatItemPrice(item)}`)) {
+          fail(`${route} missing price row "${item.name} ${prices.formatItemPrice(item)}"`);
         }
       }
     }
   }
 
-  // Pak Way must never carry Offer markup, and the F-10 / Pak Way copy must never claim identical prices.
-  if (route === `/${LOCATIONS.pakway.slug}`) {
-    if (findAll(blocks, 'Offer').some((o) => o.price !== undefined)) fail(`${route} emits a priced Offer`);
-    if (/<table\b/.test(html)) fail(`${route} shows a price table`);
+  // Pakway: same price list shown with a note, but no Offer / price markup until the owner confirms.
+  if (route === `/${PW.slug}`) {
+    if (findAll(blocks, 'Offer').length) fail(`${route} emits Offer markup`);
+    if (blocks.some((b) => JSON.stringify(b).includes('"priceRange"'))) fail(`${route} emits priceRange`);
+    if (!text.includes('Same prices as New Way')) fail(`${route} missing "Same prices as New Way"`);
+  }
+  // Pakway JSON-LD lives on its own page only.
+  if (route !== `/${PW.slug}` && blocks.some((b) => JSON.stringify(b).includes(`/${PW.slug}#localbusiness`))) {
+    fail(`${route} emits Pakway LocalBusiness markup`);
   }
 
   if (FAQ_PRICE_PAGES.includes(route)) {
@@ -235,22 +259,16 @@ for (const route of getPrerenderPaths()) {
     if (!/Rs\. \d/.test(text)) fail(`${route} shows no price from the price list`);
   }
 
-  // Reviews: shown on home and F-10 (below the FAQ); Review markup on F-10 only.
+  // Reviews: visible on home and F-10 (below the FAQ). No review markup anywhere.
   if (route === '/' || route === `/${NW.slug}`) {
     if (REVIEWS.length) {
       if (!text.includes(`What customers say about ${NW.name}`)) fail(`${route} missing reviews heading`);
-      const rating = c.getGoogleRating(NW);
-      if (!text.includes(`${rating.ratingValue} ★ from ${rating.reviewCount} Google reviews`)) fail(`${route} missing overall rating line`);
+      if (!text.includes(c.googleRatingText(NW))) fail(`${route} missing "${c.googleRatingText(NW)}"`);
       for (const r of REVIEWS) if (!text.includes(r.text)) fail(`${route} review not visible: ${r.author}`);
       if (html.indexOf('id="reviews"') < html.indexOf('id="faq')) fail(`${route} reviews are above the FAQ`);
     }
   }
-  if (route === `/${NW.slug}` && REVIEWS.length) {
-    const reviewNodes = findAll(blocks, 'Review');
-    if (reviewNodes.length !== REVIEWS.length) fail(`${route} has ${reviewNodes.length} Review nodes, want ${REVIEWS.length}`);
-  } else if (types.has('Review')) {
-    fail(`${route} emits Review markup`);
-  }
+  if (['Review', 'AggregateRating', 'Rating'].some((t) => types.has(t))) fail(`${route} emits review/rating markup`);
 
   // Internal links.
   const mainHtml = html.slice(html.indexOf('</header>'), html.indexOf('<footer'));
@@ -259,7 +277,7 @@ for (const route of getPrerenderPaths()) {
 
   if (route !== '/404') {
     const footerLinks = internalHrefs(footerHtml);
-    for (const target of ['/services', ...LANDING_PATHS]) {
+    for (const target of ['/services', '/pickup-areas', ...LANDING_PATHS]) {
       if (!footerLinks.has(target)) fail(`${route} footer does not link to ${target}`);
     }
   }
@@ -270,7 +288,7 @@ for (const route of getPrerenderPaths()) {
   }
   const landing = LANDING_PAGES.find((p) => p.path === route);
   if (landing) {
-    for (const target of [...landing.related, `/${NW.slug}`]) {
+    for (const target of [...landing.related, `/${NW.slug}`, '/pickup-areas']) {
       if (!mainLinks.has(target)) fail(`${route} does not link to related page ${target}`);
     }
   }

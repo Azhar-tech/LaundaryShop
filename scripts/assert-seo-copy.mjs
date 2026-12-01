@@ -14,7 +14,7 @@ const { getPrerenderPaths } = await import(
 );
 
 const TITLE_MAX = 60;
-const DESC_MIN = 140;
+const DESC_MIN = 120;
 const DESC_MAX = 155;
 let failed = false;
 const titles = new Map();

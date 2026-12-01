@@ -1,20 +1,21 @@
 import {
   areasHtml,
+  BOOKING_ATTRS,
   breadcrumbHtml,
   landingImg,
-  PRIMARY_WHATSAPP_HREF,
   processSectionHtml,
   quoteCtaHtml,
   relatedLinksHtml,
 } from '../../seo/landingHtml.js';
 import { LOCATIONS } from '../../seo/constants.js';
+import { formatPkr, getPriceItem } from '../prices.js';
 
 const NW = LOCATIONS.newWay;
-const PW = LOCATIONS.pakway;
+const price = (categoryId, itemId) => formatPkr(getPriceItem(categoryId, itemId).price);
 
 const dryImg = landingImg({
   src: '/dryCleaning.webp',
-  alt: 'Suits and formal wear on the dry-cleaning rail in Islamabad',
+  alt: 'Suits and formal wear on the dry-cleaning rail at New Way, F-10 Islamabad',
   width: 1600,
   height: 1056,
 });
@@ -27,22 +28,26 @@ const pressImg = landingImg({
   lazy: true,
 });
 
-/** SEO landing: dry cleaning Islamabad */
+const P = 'style="margin-top:14px; font-size:16.5px; line-height:1.7;"';
+
+/** SEO landing: dry cleaning Islamabad (the main page for that search). */
 export const MARKUP = `
   <section class="page-hero">
     <div class="container">
       ${breadcrumbHtml('Dry cleaning')}
       <span class="eyebrow" style="margin-bottom:14px">Dry cleaning Islamabad</span>
-      <h1>Dry cleaning for suits, sarees and bridal wear</h1>
+      <h1>Dry cleaning in Islamabad — suits, coats, bridal wear and kameez</h1>
       <p class="lede">
-        Suits, sarees, coats and bridal pieces are hand-checked, solvent-cleaned and pressed — not machine-washed. Drop in at New Way F-10 or Pak Way G-15, or book free pickup. Standard turnaround is about 24 hours; same-day is available when you ask.
+        ${NW.gbpName} has dry cleaned for F-10 and the sectors around it since ${NW.sinceYear}. Shirts from ${price('shirts-pants', 'shirt')}, shalwar kameez from ${price('shalwar-kameez', 'wash-press')} to ${price('shalwar-kameez', 'dry-clean')}, a pant coat ${price('winter-wear', 'pant-coat')}. Free pickup, ready in about 24 hours, and same-day if we have it before 5pm.
       </p>
       <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
-        <a class="btn btn-primary" href="${PRIMARY_WHATSAPP_HREF}" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
-        <a class="btn btn-ghost" href="/services#dry-cleaning">See the item list</a>
+        <a class="btn btn-primary" ${BOOKING_ATTRS}>Book pickup</a>
+        <a class="btn btn-ghost" href="#prices">See dry cleaning prices</a>
       </div>
     </div>
   </section>
+
+  <!--slot:prices-->
 
   <section class="section">
     <div class="container">
@@ -54,18 +59,59 @@ export const MARKUP = `
           <p style="margin-top:18px; font-size:16.5px; line-height:1.7;">
             Dry cleaning is for garments water would shrink, fade or distort. A tailored two-piece, a silk saree, a wool overcoat, a sherwani, a lehenga with beadwork — those pieces are inspected when they arrive. Stains are treated by hand before the solvent cycle. Trims, linings and hidden seams are checked so a sequin trail or a fused canvas is not a surprise after the drum stops.
           </p>
-          <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
+          <p ${P}>
             The cycle is not a home washer with “dry clean” on the panel. Solvent lifts oil and city dust without soaking fibres the way detergent and water do. After cleaning, pieces go to commercial presses: trousers get a crease, jackets get shape, sarees and dupattas are finished so pleats sit. Everything leaves on a hanger in a protective cover — not folded into a damp bag.
           </p>
-          <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
-            If a label is unclear, WhatsApp a close-up to <a href="/new-way-dry-cleaners-f10">New Way</a> or <a href="/pak-way-dry-cleaners-g15">Pak Way</a> before the rider comes. We will say solvent, wash, or “bring it in so we can look”. Quotes are on WhatsApp from photos or a garment count. We do not invent a price table on this page.
+          <p ${P}>
+            If a label is unclear, WhatsApp a close-up to <a href="/new-way-dry-cleaners-f10">New Way</a> before the rider comes. We will say solvent, wash, or “bring it in so we can look”.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" style="background: var(--blue-50);">
+  <section class="section" style="background: var(--blue-50);" id="coats-suits">
+    <div class="container blog-prose">
+      <h2>Coats and suits</h2>
+      <p>
+        A two-piece suit or pant coat is ${price('winter-wear', 'pant-coat')}. Suits come back pressed on a hanger with the lapels rolled, not flattened, and trousers creased on the line they were cut for. Wool and cashmere overcoats are cleaned in solvent and steamed, so they keep their shape through the winter. A sweater or jersey is ${price('winter-wear', 'jersey-sweater')}.
+      </p>
+      <p>
+        Most office suits do not need solvent after every wear. Airing them and a press between cleans is often enough; shine on the seat, a food mark or a season of dust is when they need the full clean. We wrote this up in <a href="/blog/how-often-dry-clean-suits-islamabad">how often to dry clean suits in Islamabad</a>. If you only need a crease, ask for <a href="/ironing-service-islamabad">steam press only</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="bridal">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap:48px; align-items:center;">
+        <div class="blog-prose">
+          <h2>Bridal and fancy wear</h2>
+          <p>
+            Lehengas, sharara sets, embroidered kameez, sherwanis and sarees with zari or stone work are checked piece by piece before cleaning. Loose beads and sequins are noted on your receipt so you know what came in. Heavy stains on light fabric are tested on a hidden seam first.
+          </p>
+          <p>
+            Bridal and heavily embellished pieces are priced on WhatsApp after a photo, because the work depends on the layers, the trims and the stains. They are not same-day: tell us the date of the function when you book and we will give you an honest window, not a rushed one.
+          </p>
+        </div>
+        <div class="svc-visual-card">${pressImg}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--blue-50);" id="same-day">
+    <div class="container blog-prose">
+      <h2>Same-day dry cleaning — book before 5pm</h2>
+      <p>
+        Standard turnaround is about 24 hours. If we have your shirts, suits or everyday kameez before 5pm, most of them can come back the same evening. Send a WhatsApp before you book so we can confirm for your items, because bridal pieces, coats with heavy stains and very large orders need the full day.
+      </p>
+      <p>
+        Walk in at ${NW.areaLabel}, open ${NW.hoursShort} every day, or <a ${BOOKING_ATTRS}>book a pickup on WhatsApp</a> and tell the rider it is a same-day order.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <div class="section-head">
         <div class="h-left">
@@ -81,8 +127,7 @@ export const MARKUP = `
         <li>Sherwanis and formal sets that should not go through a washer</li>
       </ul>
       <p style="margin-top:28px; font-size:16.5px; line-height:1.7; max-width:68ch;">
-        Households often mix a dry-clean pile with a wash basket. Book both on the same pickup: wash-and-fold is described on <a href="/laundry-service-islamabad">laundry service Islamabad</a>. Looking for the nearest counter rather than the method? <a href="/dry-cleaners-near-me-islamabad">Dry cleaners near me</a> lists both shops, hours and maps. How often a suit actually needs solvent — not every wear — is in
-        <a href="/blog/how-often-dry-clean-suits-islamabad">how often to dry clean suits in Islamabad</a>.
+        Households often mix a dry-clean pile with a wash basket. Book both on the same pickup: wash-and-fold is described on <a href="/laundry-service-islamabad">laundry service Islamabad</a>. Looking for the nearest counter rather than the method? <a href="/dry-cleaners-near-me-islamabad">Dry cleaners near me</a> has the map and hours. Cotton tees and bed sheets belong in wash and fold; structured wool, silk and beadwork do not — the side-by-side is in <a href="/blog/dry-cleaning-vs-washing">dry cleaning vs washing</a>.
       </p>
     </div>
   </section>
@@ -90,15 +135,15 @@ export const MARKUP = `
   ${processSectionHtml({
     eyebrow: 'How it works',
     heading: 'WhatsApp, pickup, clean, return on hangers',
-    lede: `Walk-ins welcome at both shops — New Way ${NW.hoursShort}, Pak Way ${PW.hoursShort}. Pickup is free in covered areas with no minimum order.`,
+    lede: `Walk-ins welcome at New Way, ${NW.hoursShort} daily. Pickup is free in our pickup areas, with no minimum order.`,
     steps: [
       {
         title: 'WhatsApp a photo',
-        text: 'Send fabric close-ups to New Way or Pak Way. We flag solvent versus wash before a rider is booked.',
+        text: 'Send fabric close-ups to New Way. We flag solvent versus wash before a rider is booked.',
       },
       {
         title: 'Pickup or drop-off',
-        text: 'Walk in at F-10 Idrees Market or G-15 Century Mall Plaza, or leave pieces for a rider in a 30-minute slot.',
+        text: 'Walk in at Idrees Market, F-10, or leave pieces for a rider in the time window you choose.',
       },
       {
         title: 'Clean &amp; press',
@@ -106,35 +151,15 @@ export const MARKUP = `
       },
       {
         title: 'Return',
-        text: 'On hangers in covers, usually about 24 hours later. Same-day is for many everyday dry-clean items if you ask early.',
+        text: 'On hangers in covers, usually about 24 hours later, or the same day if we have it before 5pm.',
       },
     ],
   })}
 
   ${areasHtml({
     heading: 'Where dry-clean pickup runs',
-    intro: 'Same shops as laundry. New Way covers F sectors, E-11, G-9, G-10, Bahria and DHA. Pak Way covers G-13 to G-16 and nearby sectors.',
+    intro: 'Free pickup and delivery from New Way, F-10, with no minimum order.',
   })}
-
-  <section class="section">
-    <div class="container">
-      <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap:48px; align-items:center;">
-        <div>
-          <h2>When washing is the wrong tool</h2>
-          <p style="margin-top:16px; font-size:16.5px; line-height:1.7;">
-            Cotton tees and bed sheets belong in <a href="/laundry-service-islamabad">wash and fold</a>. Structured wool, silk and beadwork do not. If you already washed a garment at home and only need a crease, that is <a href="/ironing-service-islamabad">steam press</a>, not a solvent cycle. The side-by-side is written up in
-            <a href="/blog/dry-cleaning-vs-washing">dry cleaning vs washing</a> — useful before you bag a whole wardrobe as “dry clean”.
-          </p>
-          <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
-            Bridal pieces need a realistic clock. Beadwork, multiple layers and stain work on a lehenga are not a same-day shirt. Tell us the function date when you book. We would rather quote a longer window than return a rushed piece.
-          </p>
-        </div>
-        <div class="svc-visual-card">${pressImg}</div>
-      </div>
-    </div>
-  </section>
-
-  <!--slot:prices-->
 
   __FAQ__
 
@@ -142,6 +167,6 @@ export const MARKUP = `
 
   ${quoteCtaHtml({
     heading: 'Not sure whether to dry-clean?',
-    text: `WhatsApp a fabric close-up. We will say solvent, wash, or bring it in. New Way ${NW.phoneDisplay} · Pak Way ${PW.phoneDisplay}.`,
+    text: `WhatsApp a fabric close-up to ${NW.phoneDisplay}. We will say solvent, wash, or bring it in.`,
   })}
 `;

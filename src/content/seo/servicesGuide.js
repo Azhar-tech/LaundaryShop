@@ -1,9 +1,9 @@
+import { sisterShopLineHtml } from '../../seo/landingHtml.js';
 import { LOCATIONS } from '../../seo/constants.js';
 import { LANDING_PAGES } from '../landingPages.js';
 import { PRICES_UPDATED_LABEL, formatPkr, getPriceItem } from '../prices.js';
 
 const NW = LOCATIONS.newWay;
-const PW = LOCATIONS.pakway;
 
 const price = (categoryId, itemId) => formatPkr(getPriceItem(categoryId, itemId).price);
 
@@ -17,7 +17,7 @@ export function buildServicesGuideHtml() {
     <div class="container blog-prose">
       <h2>How to use this price list</h2>
       <p>
-        The table above is the official ${NW.name} price list for the F-10 shop, in Pakistani rupees, updated ${PRICES_UPDATED_LABEL}. Pickup and delivery are free. Find your garment, add up the rows, and that is what an order costs. ${PW.name} prices may differ, call to confirm. Sofa and carpet jobs are not in the table because they are quoted separately from a photo on WhatsApp.
+        The table above is the official ${NW.name} price list for the F-10 shop, in Pakistani rupees, updated ${PRICES_UPDATED_LABEL}. Pickup and delivery are free. Find your garment, add up the rows, and that is what an order costs. Sofa cleaning and carpet washing show starting prices; the final price is confirmed on WhatsApp after a photo.
       </p>
 
       <h2>Dry cleaning</h2>
@@ -37,12 +37,12 @@ export function buildServicesGuideHtml() {
 
       <h2>Sofa and carpet cleaning</h2>
       <p>
-        Sofa cleaning is done with hot-water extraction, and carpets are collected and deep-cleaned at our facility. Because the price depends on what you send us, send a photo on WhatsApp and we quote it. These services sit alongside the items in the table and use the same free pickup.
+        Sofa cleaning is done with hot-water extraction, and carpets are collected and deep-cleaned at our facility. Starting prices are in the table above; send a photo on WhatsApp to confirm. Details: <a href="/sofa-cleaning-islamabad">sofa cleaning at home</a> and <a href="/carpet-cleaning-islamabad">carpet washing</a>. These services sit alongside the items in the table and use the same free pickup.
       </p>
 
       <h2>Free pickup and delivery</h2>
       <p>
-        ${NW.name} riders cover ${NW.pickupAreas}. ${PW.name} riders cover ${PW.pickupAreas}. There is no minimum order in those areas. To see which counter is closest to you, visit our pages for <a href="${LANDING_PAGES[3].path}">${LANDING_PAGES[3].anchor}</a> and <a href="${LANDING_PAGES[4].path}">${LANDING_PAGES[4].anchor}</a>, or go straight to the shop pages for <a href="/${NW.slug}">${NW.name} in F-10</a> and <a href="/${PW.slug}">${PW.name} in G-15</a>.
+        ${NW.name} riders cover ${NW.pickupAreas}. There is no minimum order in those areas. The full list is on the <a href="/pickup-areas">pickup areas page</a>. To find the shop, see <a href="/laundry-near-me-islamabad">laundry near me in Islamabad</a>, <a href="/dry-cleaners-near-me-islamabad">dry cleaners near me in Islamabad</a>, or the <a href="/${NW.slug}">${NW.name} F-10 shop page</a>. ${sisterShopLineHtml()}
       </p>
     </div>
   </section>

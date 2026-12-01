@@ -18,8 +18,7 @@ import {
 } from '../seo/constants.js';
 
 const loc = LOCATIONS.newWay;
-const other = LOCATIONS.pakway;
-const MARKUP = buildLocationMarkup(loc, other, {
+const MARKUP = buildLocationMarkup(loc, {
   directions: getLocationMapsDirectionsUrl(loc),
   embed: getLocationMapsEmbedUrl(loc),
   whatsapp: getWhatsAppUrl(loc),
@@ -54,7 +53,7 @@ export default function NewWayLocation() {
           prices: (
             <PriceSection
               heading="New Way F-10 price list"
-              intro="The official price list for this shop. Sofa, carpet and special pieces are quoted on WhatsApp."
+              intro="The official price list for this shop. Sofa and carpet prices are confirmed on WhatsApp after a photo."
             />
           ),
         }}

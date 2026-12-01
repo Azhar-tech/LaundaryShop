@@ -5,16 +5,16 @@
 
 export const PICKUP_HOWTO_NAME = 'How pickup & delivery works';
 export const PICKUP_HOWTO_INTRO =
-  'Free pickup and delivery from New Way and Pak Way, with no minimum order in covered areas.';
+  'Free pickup and delivery from New Way in F-10, with no minimum order in our pickup areas.';
 
 export const PICKUP_STEPS = [
   {
     name: 'Tell us',
-    text: 'Book on WhatsApp or call your nearest shop, New Way in F-10 or Pak Way in G-15. Send your area, a time window and a photo of the load.',
+    text: 'Book on WhatsApp or call New Way in F-10. Send your area, a time window and a photo of the load.',
   },
   {
     name: 'We pick up',
-    text: 'Choose a 30-minute slot. Our rider arrives in a uniform with a receipt. Pickup is free in covered areas.',
+    text: 'Choose a 30-minute slot. Our rider arrives in a uniform with a receipt. Pickup is free in our pickup areas.',
   },
   {
     name: 'We sort and check',

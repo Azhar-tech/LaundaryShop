@@ -1,5 +1,6 @@
 import {
   areasHtml,
+  BOOKING_ATTRS,
   breadcrumbHtml,
   landingImg,
   processSectionHtml,
@@ -10,7 +11,6 @@ import {
 import { LOCATIONS } from '../../seo/constants.js';
 
 const NW = LOCATIONS.newWay;
-const PW = LOCATIONS.pakway;
 
 const pressImg = landingImg({
   src: '/SteamPress.webp',
@@ -34,11 +34,11 @@ export const MARKUP = `
       <span class="eyebrow" style="margin-bottom:14px">Steam press Islamabad</span>
       <h1>Ironing &amp; steam press with free pickup in Islamabad</h1>
       <p class="lede">
-        Already washed at home but facing a backlog of shirts and kameez? Book ironing-only pickup. We finish office wear, uniforms and traditional sets on commercial steam presses, then return them on hangers. Walk in at F-10 (${NW.hoursShort}) or G-15 (${PW.hoursShort}).
+        Already washed at home but facing a backlog of shirts and kameez? Book ironing-only pickup. We finish office wear, uniforms and traditional sets on commercial steam presses, then return them on hangers. Walk in at New Way, F-10 (${NW.hoursShort} daily), or book pickup.
       </p>
       <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
         <a class="btn btn-primary" href="${PRIMARY_WHATSAPP_HREF}" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
-        <a class="btn btn-ghost" href="/contact#book">Book pickup</a>
+        <a class="btn btn-ghost" ${BOOKING_ATTRS}>Book pickup</a>
       </div>
     </div>
   </section>
@@ -56,7 +56,7 @@ export const MARKUP = `
             This is not a travel steamer waved over a wrinkle. Commercial boilers hold steam that sets a trouser crease and takes the rumple out of a kameez after a wash. School uniforms, office trousers, shalwar sets and many abayas take the same path. Bridal with dense beadwork is quoted separately so we do not crush work that should be blocked, not rolled.
           </p>
           <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
-            Send a photo to <a href="/new-way-dry-cleaners-f10">New Way F-10</a> or <a href="/pak-way-dry-cleaners-g15">Pak Way G-15</a> for a quote. There is no itemised tariff on this page. If the same pickup includes a dirty basket, add <a href="/laundry-service-islamabad">wash and fold</a>. If a jacket should never see a washer, add <a href="/dry-cleaning-islamabad">dry cleaning</a> and tell the rider which pile is which.
+            Send a photo or a count of pieces to <a href="/new-way-dry-cleaners-f10">New Way F-10</a> for a press-only price. Wash &amp; press prices are in the table on this page. If the same pickup includes a dirty basket, add <a href="/laundry-service-islamabad">wash and fold</a>. If a jacket should never see a washer, add <a href="/dry-cleaning-islamabad">dry cleaning</a> and tell the rider which pile is which.
           </p>
           <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
             Please send ironing-only pieces dry. Damp cotton from a home rail will not take a stable crease on the press, and we would rather wait than scorch a shirt you already washed with care.
@@ -74,7 +74,7 @@ export const MARKUP = `
     steps: [
       {
         title: 'WhatsApp the shop',
-        text: `${NW.phoneDisplay} (New Way) or ${PW.phoneDisplay} (Pak Way). Count of shirts or sets is enough for a quote.`,
+        text: `WhatsApp New Way on ${NW.phoneDisplay}. A count of shirts or sets is enough for a quote.`,
       },
       {
         title: 'We pick up',
@@ -93,7 +93,7 @@ export const MARKUP = `
 
   ${areasHtml({
     heading: 'Ironing pickup areas',
-    intro: 'Press-only rides the same routes as wash and dry-clean. Check the shop that already covers your sector.',
+    intro: 'Press-only rides the same routes as wash and dry-clean, with no minimum order.',
   })}
 
   <section class="section">
@@ -127,6 +127,6 @@ export const MARKUP = `
 
   ${quoteCtaHtml({
     heading: 'Send a shirt count. Get a press quote.',
-    text: `Ironing-only or mixed with laundry — say which. New Way ${NW.hoursShort} · Pak Way ${PW.hoursShort}. New Way ${NW.phoneDisplay} · Pak Way ${PW.phoneDisplay}.`,
+    text: `Ironing-only or mixed with laundry — say which. New Way is open ${NW.hoursShort} daily · ${NW.phoneDisplay}.`,
   })}
 `;

@@ -1,4 +1,4 @@
-import { LOCATIONS, getGoogleRating } from '../seo/constants.js';
+import { LOCATIONS, getGoogleRating, googleRatingText } from '../seo/constants.js';
 import { REVIEWS, REVIEWS_URL } from '../content/reviews.js';
 
 const NW = LOCATIONS.newWay;
@@ -14,7 +14,7 @@ function initials(name) {
 
 /**
  * Real Google reviews for New Way, from src/content/reviews.js. Renders nothing when REVIEWS is empty.
- * The overall score comes from the aggregateRating constant. The button is hidden while REVIEWS_URL is empty.
+ * The overall score is LOCATIONS.newWay.googleRating, shown as text only (never schema). The button is hidden while REVIEWS_URL is empty.
  */
 export function ReviewsSection({ id = 'reviews' }) {
   if (!REVIEWS.length) return null;
@@ -29,7 +29,9 @@ export function ReviewsSection({ id = 'reviews' }) {
             <h2 id={`${id}-heading`}>{`What customers say about ${NW.name}`}</h2>
             {rating ? (
               <p className="lede" style={{ margin: 0 }}>
-                <strong>{`${rating.ratingValue} ★ from ${rating.reviewCount} Google reviews`}</strong>
+                <a href={NW.gbpUrl} target="_blank" rel="noopener noreferrer">
+                  <strong>{googleRatingText(NW)}</strong>
+                </a>
               </p>
             ) : null}
           </div>

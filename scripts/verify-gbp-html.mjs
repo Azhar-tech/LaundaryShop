@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
 
-const { LOCATIONS, SOCIAL_LINKS } = await import(
+const { LOCATIONS, SOCIAL_LINKS, getBookingUrl, googleRatingText } = await import(
   pathToFileURL(path.join(root, 'src/seo/constants.js')).href
 );
 
@@ -42,55 +42,58 @@ function mustNotInclude(html, route, snippets) {
 
 const forbiddenLegacy = ['2001', '33.693', '73.0135'];
 
+// Text React writes into HTML: & becomes &amp; and ' becomes &#x27;.
+const enc = (s) => String(s).replace(/&/g, '&amp;').replace(/'/g, '&#x27;');
+const ratingText = googleRatingText(NW);
+const booking = enc(getBookingUrl());
+const sisterLine = 'Live in G-13 to G-16? Our sister shop';
+
 const nwPage = read('/new-way-dry-cleaners-f10');
 mustInclude(nwPage, '/new-way-dry-cleaners-f10', [
   String(NW.sinceYear),
   String(NW.latitude),
   String(NW.longitude),
+  NW.gbpName,
+  NW.fullAddress,
   NW.phoneDisplay,
-  NW.phoneSecondaryDisplay,
   NW.phone,
-  NW.phoneSecondary,
   NW.opens,
   NW.closes,
   NW.foundingDate,
   NW.hoursShort,
-  `${NW.aggregateRating.ratingValue}`,
-  `${NW.aggregateRating.reviewCount} Google reviews`,
+  ratingText,
   SOCIAL_LINKS.facebook,
 ]);
-mustNotInclude(nwPage, '/new-way-dry-cleaners-f10', forbiddenLegacy);
+mustNotInclude(nwPage, '/new-way-dry-cleaners-f10', [...forbiddenLegacy, PW.phoneDisplay]);
 
 const pwPage = read('/pak-way-dry-cleaners-g15');
 mustInclude(pwPage, '/pak-way-dry-cleaners-g15', [
+  'Pakway Dry Cleaners – G-15 Markaz, Islamabad',
+  PW.fullAddress,
   PW.phoneDisplay,
   PW.phone,
   PW.opens,
   PW.closes,
   PW.hoursShort,
-  `${PW.aggregateRating.ratingValue}`,
-  `${PW.aggregateRating.reviewCount} Google reviews`,
+  'Same prices as New Way',
 ]);
-mustNotInclude(pwPage, '/pak-way-dry-cleaners-g15', [
-  ...forbiddenLegacy,
-  'hasMap',
-]);
+mustNotInclude(pwPage, '/pak-way-dry-cleaners-g15', [...forbiddenLegacy, 'hasMap', '"priceRange"']);
 
+// Homepage, header and contact: New Way only, Pakway as the one-line sister-shop link.
 const home = read('/');
-mustInclude(home, '/', [NW.hoursShort, PW.hoursShort, NW.phoneDisplay, PW.phoneDisplay]);
-mustNotInclude(home, '/', forbiddenLegacy);
+mustInclude(home, '/', [NW.hoursShort, NW.phoneDisplay, ratingText, booking, sisterLine]);
+mustNotInclude(home, '/', [...forbiddenLegacy, PW.phoneDisplay, 'choose your shop']);
 
 const about = read('/about');
-mustInclude(about, '/about', [
-  String(NW.sinceYear),
-  `${NW.aggregateRating.ratingValue}`,
-  `${NW.aggregateRating.reviewCount} Google reviews`,
-]);
-mustNotInclude(about, '/about', forbiddenLegacy);
+mustInclude(about, '/about', [String(NW.sinceYear), ratingText]);
+mustNotInclude(about, '/about', [...forbiddenLegacy, PW.phoneDisplay]);
 
 const contact = read('/contact');
-mustInclude(contact, '/contact', [NW.phoneDisplay, NW.phoneSecondaryDisplay, PW.phoneDisplay]);
-mustNotInclude(contact, '/contact', forbiddenLegacy);
+mustInclude(contact, '/contact', [NW.phoneDisplay, NW.fullAddress, sisterLine]);
+mustNotInclude(contact, '/contact', [...forbiddenLegacy, PW.phoneDisplay]);
+
+const areas = read('/pickup-areas');
+mustInclude(areas, '/pickup-areas', [sisterLine, ...NW.pickupAreaList, ...PW.pickupAreaList]);
 
 function walkHtmlFiles(dir, acc = []) {
   for (const name of fs.readdirSync(dir)) {
@@ -105,7 +108,7 @@ function walkHtmlFiles(dir, acc = []) {
 function allowedPhoneDigits() {
   const set = new Set();
   for (const loc of Object.values(LOCATIONS)) {
-    for (const raw of [loc.phone, loc.phoneSecondary, loc.phoneDisplay, loc.phoneSecondaryDisplay]) {
+    for (const raw of [loc.phone, loc.phoneDisplay]) {
       const d = String(raw || '').replace(/\D/g, '');
       if (!d) continue;
       set.add(d);
@@ -138,6 +141,17 @@ for (const file of walkHtmlFiles(distDir)) {
 
 if (linkFailed) {
   throw new Error('verify-gbp-html: tel:/wa.me link used a number not in constants.js');
+}
+
+for (const file of walkHtmlFiles(distDir)) {
+  const html = fs.readFileSync(file, 'utf8');
+  const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+  if (!header.includes(booking)) {
+    throw new Error(`${path.relative(root, file)}: header Book pickup does not open WhatsApp`);
+  }
+  if (header.includes(PW.phoneDisplay) || header.includes(PW.phone)) {
+    throw new Error(`${path.relative(root, file)}: header shows a Pakway number`);
+  }
 }
 
 const notFoundHtml = read('/404');

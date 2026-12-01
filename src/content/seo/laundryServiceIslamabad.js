@@ -1,5 +1,6 @@
 import {
   areasHtml,
+  BOOKING_ATTRS,
   breadcrumbHtml,
   landingImg,
   PRIMARY_WHATSAPP_HREF,
@@ -10,7 +11,6 @@ import {
 import { LOCATIONS } from '../../seo/constants.js';
 
 const NW = LOCATIONS.newWay;
-const PW = LOCATIONS.pakway;
 
 const washImg = landingImg({
   src: '/WashandFold.webp',
@@ -35,11 +35,11 @@ export const MARKUP = `
       <span class="eyebrow" style="margin-bottom:14px">Laundry Islamabad</span>
       <h1>Wash &amp; fold laundry with free pickup in Islamabad</h1>
       <p class="lede">
-        Everyday laundry is sorted by colour, washed, dried and folded, then returned ready to put away. Book free pickup on WhatsApp — New Way F-10 or Pak Way G-15 — with no minimum order. Standard turnaround is about 24 hours; same-day is available when you ask.
+        Everyday laundry is sorted by colour, washed, dried and folded, then returned ready to put away. Book free pickup on WhatsApp with New Way, F-10, with no minimum order. Standard turnaround is about 24 hours; book before 5pm and many loads come back the same day.
       </p>
       <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
         <a class="btn btn-primary" href="${PRIMARY_WHATSAPP_HREF}" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
-        <a class="btn btn-ghost" href="/contact#book">Book pickup</a>
+        <a class="btn btn-ghost" ${BOOKING_ATTRS}>Book pickup</a>
       </div>
     </div>
   </section>
@@ -54,10 +54,10 @@ export const MARKUP = `
             Wash and fold is the service for the clothes you wear every week: tees, jeans, kurtas, shalwar sets, school uniforms, towels and bed sheets. We do not throw a mixed bag into one cycle. Colour and fabric are separated so whites stay brighter and darks do not bleed. Loads that need a gentler temperature — baby clothes, delicates you still want washed rather than solvent-cleaned — are split out before the machines start.
           </p>
           <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
-            You never have to sit with a coin machine. Message <a href="/new-way-dry-cleaners-f10">New Way in F-10</a> or <a href="/pak-way-dry-cleaners-g15">Pak Way in G-15</a>, leave a bag for the rider, and get stacks back that go straight into a cupboard. If some pieces in the same pickup should not see water — a wool blazer, a beaded kameez — tell the rider. Those go to <a href="/dry-cleaning-islamabad">dry cleaning</a> instead of the washers.
+            You never have to sit with a coin machine. Message <a href="/new-way-dry-cleaners-f10">New Way in F-10</a>, leave a bag for the rider, and get stacks back that go straight into a cupboard. If some pieces in the same pickup should not see water — a wool blazer, a beaded kameez — tell the rider. Those go to <a href="/dry-cleaning-islamabad">dry cleaning</a> instead of the washers.
           </p>
           <p style="margin-top:14px; font-size:16.5px; line-height:1.7;">
-            Office shirts in the basket can be finished on the steam press in the same turnaround. That is our <a href="/ironing-service-islamabad">ironing service</a>, not a surprise add-on sprung at the door. Say “press these” when you book. Rates are quoted on WhatsApp from a photo or a count of pieces — there is no public price list.
+            Office shirts in the basket can be finished on the steam press in the same turnaround. That is our <a href="/ironing-service-islamabad">ironing service</a>, not a surprise add-on sprung at the door. Say “press these” when you book. Per-piece prices are in the table on this page.
           </p>
         </div>
         <div class="svc-visual-card">${washImg}</div>
@@ -72,7 +72,7 @@ export const MARKUP = `
     steps: [
       {
         title: 'WhatsApp a shop',
-        text: `New Way ${NW.phoneDisplay} or Pak Way ${PW.phoneDisplay}. Send your sector, a window, and a photo if you want a quote first.`,
+        text: `WhatsApp New Way on ${NW.phoneDisplay}. Send your sector, a window, and a photo if you want a quote first.`,
       },
       {
         title: 'We pick up',
@@ -90,8 +90,8 @@ export const MARKUP = `
   })}
 
   ${areasHtml({
-    heading: 'Pickup for wash and fold across both shops',
-    intro: 'Riders run from each counter. Confirm your pin when you book — coverage is the published pickup areas, not every street in the twin cities.',
+    heading: 'Pickup for wash and fold',
+    intro: 'Confirm your pin when you book — coverage is the published pickup areas, not every street in the city.',
   })}
 
   <section class="section">
@@ -133,6 +133,6 @@ export const MARKUP = `
 
   ${quoteCtaHtml({
     heading: 'Send a photo. Get a wash-and-fold quote.',
-    text: `Book before 5pm for same-day pickup on many everyday loads. No minimum order. New Way ${NW.phoneDisplay} · Pak Way ${PW.phoneDisplay}.`,
+    text: `Book before 5pm for same-day pickup on many everyday loads. No minimum order. WhatsApp New Way on ${NW.phoneDisplay}.`,
   })}
 `;

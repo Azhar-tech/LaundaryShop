@@ -1,14 +1,23 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { LOCATIONS, SOCIAL_LINKS, getLocationPagePath, getWhatsAppUrl } from './seo/constants.js';
+import {
+  LOCATIONS,
+  SOCIAL_LINKS,
+  getBookingUrl,
+  getGoogleRating,
+  getLocationPagePath,
+  getWhatsAppUrl,
+  googleRatingText,
+} from './seo/constants.js';
 import { useAnalytics } from './analytics.js';
 import { StickyContactBar } from './StickyContactBar.jsx';
 import { ScrollProgress } from './motion/ScrollProgress.jsx';
 import { CursorFollower } from './motion/CursorFollower.jsx';
-import { LANDING_PAGES } from './content/landingPages.js';
+import { LANDING_PAGES, PICKUP_AREAS_PATH } from './content/landingPages.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
+const BOOKING_URL = getBookingUrl();
 
 const DevSiteTweaks = import.meta.env.DEV
   ? lazy(() => import('./tweak/SiteTweaks.jsx'))
@@ -19,7 +28,7 @@ function LogoMark() {
     <span className="logo-mark" aria-hidden="true">
       <img
         src="/logo.webp"
-        alt="LaundryCare.pk — New Way & Pak Way Dry Cleaners, Islamabad"
+        alt="LaundryCare.pk — New Way Dry Cleaners and Steam Press, F-10 Islamabad"
         width="440"
         height="104"
         decoding="async"
@@ -61,17 +70,29 @@ function NavDropdown({ label, items }) {
 }
 
 const SHOP_NAV_ITEMS = [
-  { to: '/new-way-dry-cleaners-f10', label: 'New Way — F10' },
-  { to: getLocationPagePath(PW), label: 'Pak Way — G15' },
+  { to: getLocationPagePath(NW), label: 'New Way — F-10' },
+  { to: PICKUP_AREAS_PATH, label: 'Pickup areas' },
 ];
 
 const ISLAMABAD_NAV_ITEMS = [
-  { to: '/laundry-near-me-islamabad', label: 'Laundry near me' },
-  { to: '/dry-cleaners-near-me-islamabad', label: 'Dry cleaners near me' },
-  { to: '/laundry-service-islamabad', label: 'Laundry pickup' },
   { to: '/dry-cleaning-islamabad', label: 'Dry cleaning' },
+  { to: '/laundry-service-islamabad', label: 'Laundry pickup' },
   { to: '/ironing-service-islamabad', label: 'Ironing / steam press' },
+  { to: '/sofa-cleaning-islamabad', label: 'Sofa cleaning' },
+  { to: '/carpet-cleaning-islamabad', label: 'Carpet cleaning' },
+  { to: '/blanket-quilt-cleaning-islamabad', label: 'Blanket & quilt cleaning' },
+  { to: '/dry-cleaners-near-me-islamabad', label: 'Dry cleaners near me' },
+  { to: '/laundry-near-me-islamabad', label: 'Laundry near me' },
 ];
+
+/** External booking link (WhatsApp to New Way) that keeps the existing button styling. */
+function BookingLink({ className, children }) {
+  return (
+    <a className={className} href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
 
 function NavLinkItem({ to, label, end, drawer = false }) {
   return (
@@ -139,14 +160,14 @@ export function Layout() {
             <LogoMark />
             <span className="logo-text">
               <span className="a">LaundryCare.pk</span>
-              <span className="b">New Way &amp; Pak Way</span>
+              <span className="b">New Way Dry Cleaners</span>
             </span>
           </Link>
 
           <nav className="nav-links" aria-label="Primary">
             <NavLinkItem to="/" label="Home" end />
             <NavLinkItem to="/services" label="Services" />
-            <NavDropdown label="Our shops" items={[...SHOP_NAV_ITEMS, ...ISLAMABAD_NAV_ITEMS]} />
+            <NavDropdown label="Our shop" items={[...SHOP_NAV_ITEMS, ...ISLAMABAD_NAV_ITEMS]} />
             <NavLinkItem to="/about" label="About" />
             <NavLinkItem to="/blog" label="Blog" />
             <NavLinkItem to="/contact" label="Contact" />
@@ -186,12 +207,12 @@ export function Layout() {
               </svg>
               {NW.phoneDisplay}
             </a>
-            <Link className="btn btn-primary nav-book-btn" to="/contact#book">
+            <BookingLink className="btn btn-primary nav-book-btn">
               Book pickup
               <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
-            </Link>
+            </BookingLink>
           </div>
           </div>
         </div>
@@ -227,24 +248,15 @@ export function Layout() {
                 <NavLinkItem to="/about" label="About" drawer />
                 <NavLinkItem to="/blog" label="Blog" drawer />
                 <NavLinkItem to="/contact" label="Contact" drawer />
-                <NavLinkItem to="/new-way-dry-cleaners-f10" label="New Way — F10" drawer />
-                <NavLinkItem to={getLocationPagePath(PW)} label="Pak Way — G15" drawer />
-                <NavLinkItem to="/laundry-near-me-islamabad" label="Laundry near me" drawer />
-                <NavLinkItem to="/dry-cleaners-near-me-islamabad" label="Dry cleaners near me" drawer />
-                <NavLinkItem to="/laundry-service-islamabad" label="Laundry — Islamabad" drawer />
-                <NavLinkItem to="/dry-cleaning-islamabad" label="Dry cleaning — Islamabad" drawer />
-                <NavLinkItem to="/ironing-service-islamabad" label="Ironing — Islamabad" drawer />
+                {[...SHOP_NAV_ITEMS, ...ISLAMABAD_NAV_ITEMS].map(({ to, label }) => (
+                  <NavLinkItem key={to} to={to} label={label} drawer />
+                ))}
               </nav>
               <div className="nav-drawer-cta">
                 <a className="btn btn-ghost btn-block" href={`tel:${NW.phone}`}>
                   Call New Way {NW.phoneDisplay}
                 </a>
-                <a className="btn btn-ghost btn-block" href={`tel:${PW.phone}`}>
-                  Call Pak Way {PW.phoneDisplay}
-                </a>
-                <Link className="btn btn-primary btn-block" to="/contact#book">
-                  Book pickup
-                </Link>
+                <BookingLink className="btn btn-primary btn-block">Book pickup</BookingLink>
               </div>
             </div>
           </div>
@@ -261,11 +273,11 @@ export function Layout() {
                 <LogoMark />
                 <span className="logo-text">
                   <span className="a">LaundryCare.pk</span>
-                  <span className="b">New Way &amp; Pak Way</span>
+                  <span className="b">New Way Dry Cleaners</span>
                 </span>
               </Link>
               <p className="blurb" style={{ marginTop: '18px' }}>
-                Dry cleaning, washing &amp; steam press at two Islamabad locations — F-10 Idrees Market and G-15 Century Mall Plaza.
+                {`Dry cleaning, laundry & steam press at ${NW.areaLabel}, Islamabad, since ${NW.sinceYear}. Free pickup, no minimum order.`}
               </p>
               <div className="foot-social" style={{ marginTop: '18px' }}>
                 <a href={getWhatsAppUrl(NW)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp New Way">
@@ -305,16 +317,16 @@ export function Layout() {
               </ul>
             </div>
             <div>
-              <h4>Our shops</h4>
+              <h4>Our shop</h4>
               <ul>
                 <li>
-                  <Link to="/new-way-dry-cleaners-f10">New Way — F10</Link>
+                  <Link to={getLocationPagePath(NW)}>New Way — F-10</Link>
                 </li>
                 <li>
-                  <Link to={getLocationPagePath(PW)}>Pak Way — G15</Link>
+                  <Link to={PICKUP_AREAS_PATH}>Pickup areas</Link>
                 </li>
                 <li>
-                  <Link to="/contact#book">Book pickup</Link>
+                  <BookingLink>Book pickup</BookingLink>
                 </li>
               </ul>
             </div>
@@ -340,13 +352,10 @@ export function Layout() {
                   <Link to="/blog/how-often-dry-clean-suits-islamabad">How often to dry clean suits</Link>
                 </li>
                 <li>
-                  <Link to="/blog/laundry-pickup-areas-islamabad-f10-g15">Pickup areas F10 &amp; G15</Link>
+                  <Link to="/blog/laundry-pickup-areas-islamabad-f10-g15">Pickup areas guide</Link>
                 </li>
                 <li>
                   <Link to="/contact">Contact</Link>
-                </li>
-                <li>
-                  <Link to="/contact#book">Book pickup</Link>
                 </li>
                 <li>
                   <Link to="/services">Pricing</Link>
@@ -354,28 +363,38 @@ export function Layout() {
               </ul>
             </div>
             <div>
-              <h4>New Way — F10</h4>
+              <h4>{NW.gbpName}</h4>
               <ul>
                 <li>{NW.fullAddress}</li>
                 <li>
                   <a href={`tel:${NW.phone}`}>{NW.phoneDisplay}</a>
+                  {' · '}
+                  <a href={getWhatsAppUrl(NW)} target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>
                 </li>
                 <li>{NW.hoursLabel}</li>
+                {getGoogleRating(NW) ? (
+                  <li>
+                    <a href={NW.gbpUrl} target="_blank" rel="noopener noreferrer">
+                      {googleRatingText(NW)}
+                    </a>
+                  </li>
+                ) : null}
               </ul>
             </div>
             <div>
-              <h4>Pak Way — G15</h4>
+              <h4>G-13 to G-16</h4>
               <ul>
-                <li>{PW.fullAddress}</li>
                 <li>
-                  <a href={`tel:${PW.phone}`}>{PW.phoneDisplay}</a>
+                  Live in G-13 to G-16? Our sister shop <Link to={getLocationPagePath(PW)}>{PW.name}</Link> in{' '}
+                  {PW.areaLabel} serves you.
                 </li>
-                <li>{PW.hoursLabel}</li>
               </ul>
             </div>
           </div>
           <div className="foot-bot">
-            <span>© {new Date().getFullYear()} LaundryCare.pk — New Way &amp; Pak Way Dry Cleaners.</span>
+            <span>© {new Date().getFullYear()} LaundryCare.pk — {NW.gbpName}, Islamabad.</span>
             <span>We use anonymous analytics to improve this site.</span>
           </div>
         </div>

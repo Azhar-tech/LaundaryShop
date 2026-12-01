@@ -33,7 +33,7 @@ export const BLOG_INDEX_MARKUP = `
       <span class="eyebrow" style="margin-bottom:14px">Blog</span>
       <h1>Laundry &amp; dry cleaning tips for Islamabad</h1>
       <p class="lede" style="max-width:52ch">
-        Practical guides on pickup laundry, dry cleaning, and caring for everyday and formal wear — from the team at LaundryCare.pk (New Way &amp; Pak Way).
+        Practical guides on pickup laundry, dry cleaning, and caring for everyday and formal wear — from the team at New Way Dry Cleaners, F-10.
       </p>
     </div>
   </section>

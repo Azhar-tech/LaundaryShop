@@ -5,7 +5,7 @@ export const SITE_URL = 'https://www.laundrycare.pk';
  * ISO date the page copy was last reviewed. Bump by hand when page content changes.
  * Drives the visible "Last updated" line, dateModified in JSON-LD and sitemap lastmod.
  */
-export const CONTENT_UPDATED = '2026-11-19';
+export const CONTENT_UPDATED = '2026-12-01';
 
 export {
   PRICES_UPDATED,
@@ -60,9 +60,13 @@ function hoursCopy(opens, closes) {
 }
 
 const NEW_WAY_HOURS = hoursCopy('08:00', '23:00');
-// TODO: confirm against GBP
-const PAK_WAY_HOURS = hoursCopy('08:00', '21:00');
+const PAKWAY_HOURS = hoursCopy('08:00', '21:00');
 
+/**
+ * Business details. Google Business Profile is the source of truth: name, address, phone and
+ * hours here must match each GBP listing word for word. Every page, the footer, llms.txt and the
+ * JSON-LD read from this object, so fix details here and nowhere else.
+ */
 export const LOCATIONS = {
   newWay: {
     id: 'newWay',
@@ -73,21 +77,17 @@ export const LOCATIONS = {
     primaryCategory: 'Dry cleaner',
     secondaryCategory: 'Laundry',
     phone: '+923235557878',
-    phoneDisplay: '0323 555 7878',
-    phoneSecondary: '+923454810410',
-    phoneSecondaryDisplay: '0345 481 0410',
-    whatsappText: 'Hi New Way, I would like to book a pickup.',
+    phoneDisplay: '0323 5557878',
+    whatsappText: 'Hi New Way, I would like a quote.',
     plusCode: 'MXVX+VV3',
-    // TODO: confirm the exact street-address wording so name/address/phone match GBP exactly.
-    // GBP listing currently shows "11A F10-2, Islamabad".
-    streetAddress: 'F10/2 Idrees Market, Street 8, F-10',
-    gbpStreetAddress: '11A F10-2, Islamabad',
+    streetAddress: 'Street 11A, F-10/2, Idrees Market, F-10',
     areaLabel: 'F-10 Idrees Market',
-    addressLine1: 'F10/2 Idrees Market, Street 8',
-    addressLine2: 'F-10 Islamabad, Pakistan (MXVX+VV3)',
-    fullAddress: 'F10/2 Idrees Market, Street 8, F-10, Islamabad, Pakistan (MXVX+VV3)',
+    addressLine1: 'Street 11A, F-10/2, Idrees Market',
+    addressLine2: 'F-10, Islamabad 44000',
+    fullAddress: 'Street 11A, F-10/2, Idrees Market, F-10, Islamabad 44000',
     latitude: 33.6949006,
     longitude: 72.9994665,
+    hasGeo: true,
     gbpUrl:
       'https://www.google.com/maps/place/New+Way+Dry+Cleaners+and+Steam+Press/@33.6949006,72.9994665,17z/data=!4m6!3m5!1s0x38dfbf5434d68ef5:0xc87be616ccd3ac10!8m2!3d33.6949006!4d72.9994665!16s%2Fg%2F11t71shhxb',
     sinceYear: 1990,
@@ -95,46 +95,46 @@ export const LOCATIONS = {
     opens: '08:00',
     closes: '23:00',
     ...NEW_WAY_HOURS,
-    aggregateRating: { ratingValue: '5.0', reviewCount: '6' },
-    pickupAreas: 'F sectors, E-11, G-9, G-10, Bahria & DHA',
+    /** Shown as text with a link to Google. Never emitted as aggregateRating in JSON-LD. */
+    googleRating: { ratingValue: '5.0', reviewCount: '7' },
+    pickupAreaList: ['F-6', 'F-7', 'F-8', 'F-9', 'F-10', 'F-11', 'E-11', 'G-9', 'G-10', 'Bahria Town', 'DHA'],
+    pickupAreas: 'F-6, F-7, F-8, F-9, F-10, F-11, E-11, G-9, G-10, Bahria Town and DHA',
     ...SHARED_ADDRESS,
   },
   pakway: {
     id: 'pakway',
     slug: 'pak-way-dry-cleaners-g15',
-    name: 'Pak Way Dry Cleaners',
+    name: 'Pakway Dry Cleaners',
     gbpName: 'Pakway Dry Cleaners',
     alternateName: 'LaundryCare.pk',
     primaryCategory: 'Dry cleaner',
     secondaryCategory: 'Laundry',
-    // TODO: confirm against GBP
     phone: '+923495963359',
-    phoneDisplay: '0349 596 3359',
-    phoneSecondary: '',
-    phoneSecondaryDisplay: '',
-    whatsappText: 'Hi Pak Way, I would like to book a pickup.',
-    plusCode: '', // TODO: paste Pak Way plus code when confirmed
-    streetAddress: 'Shop 16, Basement Century Mall Plaza, G15 Markaz',
-    areaLabel: 'G15 Markaz',
-    addressLine1: 'Shop 16, Basement Century Mall Plaza',
-    addressLine2: 'G15 Markaz, Islamabad, Pakistan',
-    fullAddress: 'Shop 16, Basement Century Mall Plaza, G15 Markaz, Islamabad, Pakistan',
-    // TODO: confirm against GBP
-    latitude: 33.6338,
-    longitude: 72.8765,
-    // TODO: paste the real Google Maps share link; do not use a hand-built hasMap URL
+    phoneDisplay: '0349 5963359',
+    whatsappText: 'Hi Pakway, I would like to book a pickup. My area is: ',
+    plusCode: '', // TODO(owner): paste the Pakway plus code from Google Maps
+    streetAddress: 'Shop No. 16, Basement, Century Mall Plaza, G-15 Markaz',
+    areaLabel: 'G-15 Markaz',
+    addressLine1: 'Shop No. 16, Basement, Century Mall Plaza',
+    addressLine2: 'G-15 Markaz, Islamabad',
+    fullAddress: 'Shop No. 16, Basement, Century Mall Plaza, G-15 Markaz, Islamabad',
+    // TODO(owner): confirm the exact pin from Google Maps. Until then the map and directions
+    // search by address and the JSON-LD leaves out geo.
+    latitude: null,
+    longitude: null,
+    hasGeo: false,
+    // TODO(owner): paste the Pakway Google Maps share link
     gbpUrl: '',
-    // TODO: confirm against GBP
     sinceYear: null,
     foundingDate: '',
-    // TODO: confirm against GBP
     opens: '08:00',
     closes: '21:00',
-    ...PAK_WAY_HOURS,
-    // TODO: confirm against GBP
-    aggregateRating: { ratingValue: '4.0', reviewCount: '5' },
-    pickupAreas: 'G-13, G-14, G-15, G-16 and nearby sectors',
+    ...PAKWAY_HOURS,
+    googleRating: null,
+    pickupAreaList: ['G-13', 'G-14', 'G-15', 'G-16'],
+    pickupAreas: 'G-13, G-14, G-15 and G-16',
     ...SHARED_ADDRESS,
+    postalCode: '', // not on the GBP listing; left out rather than guessed
   },
 };
 
@@ -148,11 +148,17 @@ export function hoursToWords(loc) {
   return loc.hoursShort.replace('–', ' to ');
 }
 
-/** Visible Google score, or null when it must not appear in copy or schema. */
+/** Visible Google score (text only, never schema), or null when there is none to show. */
 export function getGoogleRating(loc) {
-  const rating = loc.aggregateRating;
+  const rating = loc.googleRating;
   if (!rating?.ratingValue || !rating?.reviewCount) return null;
   return rating;
+}
+
+/** "5.0 on Google, 7 reviews" — the one wording used everywhere the score appears. */
+export function googleRatingText(loc) {
+  const rating = getGoogleRating(loc);
+  return rating ? `${rating.ratingValue} on Google, ${rating.reviewCount} reviews` : '';
 }
 
 /** @param {import('./constants.js').LOCATIONS.newWay} loc */
@@ -167,24 +173,40 @@ export function getLocationPageUrl(loc) {
 
 /** @param {import('./constants.js').LOCATIONS.newWay} loc */
 export function getLocationMapsDirectionsUrl(loc) {
-  return `https://www.google.com/maps/dir/?api=1&destination=${loc.latitude},${loc.longitude}`;
+  const destination = loc.hasGeo
+    ? `${loc.latitude},${loc.longitude}`
+    : encodeURIComponent(`${loc.gbpName}, ${loc.fullAddress}`);
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+}
+
+function mapsQuery(loc) {
+  return loc.hasGeo
+    ? `${loc.latitude},${loc.longitude}`
+    : encodeURIComponent(`${loc.gbpName}, ${loc.fullAddress}`);
 }
 
 /** @param {import('./constants.js').LOCATIONS.newWay} loc */
 export function getLocationMapsSearchUrl(loc) {
-  const gbp = loc.gbpUrl || `https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}`;
-  return gbp.startsWith('http') ? gbp : `https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}`;
+  return loc.gbpUrl || `https://www.google.com/maps/search/?api=1&query=${mapsQuery(loc)}`;
 }
 
 /** @param {import('./constants.js').LOCATIONS.newWay} loc */
 export function getLocationMapsEmbedUrl(loc) {
-  return `https://maps.google.com/maps?q=${loc.latitude},${loc.longitude}&z=17&output=embed`;
+  return `https://maps.google.com/maps?q=${mapsQuery(loc)}&z=17&output=embed`;
 }
 
 /** @param {import('./constants.js').LOCATIONS.newWay} loc */
 export function getWhatsAppUrl(loc, text = loc.whatsappText) {
   const digits = loc.phone.replace(/\D/g, '');
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
+/** Prefilled message on every "Book pickup" button. */
+export const BOOKING_MESSAGE = "Hi, I'd like to book a pickup. My area is: ";
+
+/** Every "Book pickup" button opens WhatsApp to New Way with BOOKING_MESSAGE. */
+export function getBookingUrl() {
+  return getWhatsAppUrl(LOCATIONS.newWay, BOOKING_MESSAGE);
 }
 
 /** Plain wa.me chat URL (no prefilled text) for schema sameAs. */

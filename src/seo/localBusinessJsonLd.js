@@ -4,12 +4,10 @@ import {
   SITE_NAME,
   SITE_URL,
   SOCIAL_LINKS,
-  getGoogleRating,
   getLocationPageUrl,
   getWhatsAppProfileUrl,
 } from './constants.js';
 import { PRICE_SHOP_ID, getPriceRangeLabel } from '../content/prices.js';
-import { REVIEWS } from '../content/reviews.js';
 
 const DAYS_ALL = [
   'Monday',
@@ -25,9 +23,15 @@ const CORE_SERVICES = [
   { name: 'Dry Cleaning', url: `${SITE_URL}/dry-cleaning-islamabad` },
   { name: 'Wash & Fold', url: `${SITE_URL}/laundry-service-islamabad` },
   { name: 'Steam Press & Ironing', url: `${SITE_URL}/ironing-service-islamabad` },
-  { name: 'Sofa Cleaning', url: `${SITE_URL}/services#sofa` },
-  { name: 'Carpet Cleaning', url: `${SITE_URL}/services#carpet` },
+  { name: 'Sofa Cleaning', url: `${SITE_URL}/sofa-cleaning-islamabad` },
+  { name: 'Carpet Cleaning', url: `${SITE_URL}/carpet-cleaning-islamabad` },
+  { name: 'Blanket & Quilt Cleaning', url: `${SITE_URL}/blanket-quilt-cleaning-islamabad` },
 ];
+
+/** "Mo-Su 08:00-23:00" */
+function openingHoursText(loc) {
+  return `Mo-Su ${loc.opens}-${loc.closes}`;
+}
 
 function getSameAsUrls(loc) {
   const urls = [loc.gbpUrl];
@@ -38,46 +42,40 @@ function getSameAsUrls(loc) {
   return filled.length ? filled : undefined;
 }
 
-/** @param {'newWay' | 'pakway'} locationId */
+/**
+ * DryCleaningOrLaundry node for one shop, built only from LOCATIONS (the GBP details).
+ * Never carries review or aggregateRating markup: Google treats self-published reviews and
+ * ratings as self-serving. Reviews and the score are visible page text only.
+ * Pakway gets no Offer, price or priceRange until its prices are confirmed.
+ *
+ * @param {'newWay' | 'pakway'} locationId
+ */
 export function getLocationJsonLd(locationId) {
   const loc = LOCATIONS[locationId];
   const pageUrl = getLocationPageUrl(loc);
+  const isPriceShop = loc.id === PRICE_SHOP_ID;
+
+  const address = {
+    '@type': 'PostalAddress',
+    streetAddress: loc.streetAddress,
+    addressLocality: loc.addressLocality,
+    addressRegion: loc.addressRegion,
+    addressCountry: loc.addressCountry,
+  };
+  if (loc.postalCode) address.postalCode = loc.postalCode;
 
   const node = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    additionalType: [
-      'https://schema.org/DryCleaningOrLaundry',
-      'https://schema.org/LaundryService',
-    ],
+    '@type': 'DryCleaningOrLaundry',
     '@id': `${pageUrl}#localbusiness`,
-    name: loc.gbpName || loc.name,
-    alternateName: loc.alternateName,
-    description: `${loc.gbpName || loc.name} — ${loc.primaryCategory.toLowerCase()} and ${loc.secondaryCategory.toLowerCase()} at ${loc.areaLabel}, Islamabad. Book on WhatsApp or walk in daily ${loc.hoursShort}.`,
+    name: loc.gbpName,
+    description: `${loc.gbpName}: dry cleaning, laundry and steam press at ${loc.areaLabel}, Islamabad, with free pickup in ${loc.pickupAreas}. Open daily ${loc.hoursShort}.`,
     url: pageUrl,
     image: LOGO_URL,
     logo: LOGO_URL,
     telephone: loc.phone,
-    // Only New Way has a confirmed price list; its range comes from that list.
-    priceRange: loc.id === PRICE_SHOP_ID ? getPriceRangeLabel() : '$$',
-    parentOrganization: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: loc.streetAddress,
-      addressLocality: loc.addressLocality,
-      addressRegion: loc.addressRegion,
-      postalCode: loc.postalCode,
-      addressCountry: loc.addressCountry,
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: loc.latitude,
-      longitude: loc.longitude,
-    },
+    address,
+    openingHours: openingHoursText(loc),
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -88,136 +86,83 @@ export function getLocationJsonLd(locationId) {
     ],
     areaServed: [
       { '@type': 'City', name: 'Islamabad' },
-      { '@type': 'AdministrativeArea', name: 'Rawalpindi' },
+      ...loc.pickupAreaList.map((area) => ({ '@type': 'Place', name: `${area}, Islamabad` })),
     ],
-    hasOfferCatalog: {
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: loc.phone,
+        contactType: 'customer service',
+        areaServed: 'PK',
+        availableLanguage: ['en', 'ur'],
+      },
+    ],
+  };
+
+  if (loc.hasGeo) {
+    node.geo = { '@type': 'GeoCoordinates', latitude: loc.latitude, longitude: loc.longitude };
+  }
+  if (isPriceShop) {
+    node.priceRange = getPriceRangeLabel();
+    node.parentOrganization = { '@id': `${SITE_URL}/#organization` };
+    node.hasOfferCatalog = {
       '@type': 'OfferCatalog',
       name: 'Laundry & dry cleaning services',
       itemListElement: CORE_SERVICES.map((service, index) => ({
         '@type': 'Offer',
         position: index + 1,
-        itemOffered: {
-          '@type': 'Service',
-          name: service.name,
-          url: service.url,
-        },
+        itemOffered: { '@type': 'Service', name: service.name, url: service.url },
       })),
-    },
-  };
-
+    };
+  }
   if (loc.foundingDate) node.foundingDate = loc.foundingDate;
   else if (loc.sinceYear) node.foundingDate = String(loc.sinceYear);
-
-  const contactPoints = [
-    {
-      '@type': 'ContactPoint',
-      telephone: loc.phone,
-      contactType: 'customer service',
-      areaServed: 'PK',
-      availableLanguage: ['en', 'ur'],
-    },
-  ];
-  if (loc.phoneSecondary) {
-    contactPoints.push({
-      '@type': 'ContactPoint',
-      telephone: loc.phoneSecondary,
-      contactType: 'customer service',
-      areaServed: 'PK',
-      availableLanguage: ['en', 'ur'],
-    });
-  }
-  node.contactPoint = contactPoints;
 
   const sameAs = getSameAsUrls(loc);
   if (sameAs) node.sameAs = sameAs;
   if (loc.gbpUrl) node.hasMap = loc.gbpUrl;
-  const googleRating = getGoogleRating(loc);
-  if (googleRating) {
-    node.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: googleRating.ratingValue,
-      reviewCount: googleRating.reviewCount,
-      bestRating: '5',
-      worstRating: '1',
-    };
-  }
-
-  // Review markup mirrors the reviews shown on the F-10 page. New Way only.
-  if (loc.id === PRICE_SHOP_ID && REVIEWS.length) {
-    node.review = REVIEWS.map((review) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: review.author },
-      reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 1 },
-      reviewBody: review.text,
-    }));
-  }
 
   return node;
 }
 
-/**
- * sameAs for the umbrella brand: Google Maps/GBP listings, Facebook and WhatsApp chat links
- * always come from constants.js. Instagram, Bing and Apple appear only once their URL is filled in.
- */
+/** sameAs for the brand: New Way's Google listing, Facebook, WhatsApp, and any filled-in profiles. */
 function getOrganizationSameAs() {
-  const locations = Object.values(LOCATIONS);
+  const nw = LOCATIONS.newWay;
   const urls = [
-    ...locations.map((loc) => loc.gbpUrl),
+    nw.gbpUrl,
     SOCIAL_LINKS.facebook,
     SOCIAL_LINKS.instagram,
     SOCIAL_LINKS.bing,
     SOCIAL_LINKS.apple,
-    ...locations.map((loc) => getWhatsAppProfileUrl(loc)),
+    getWhatsAppProfileUrl(nw),
   ];
   return [...new Set(urls.filter(Boolean))];
 }
 
-/** Organization node shared by the homepage graph and the About page (same @id). */
+/** Organization node shared by the homepage graph and the About page (same @id). New Way only. */
 export function getOrganizationNode() {
-  const locations = Object.values(LOCATIONS);
+  const nw = LOCATIONS.newWay;
   const organization = {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
     logo: LOGO_URL,
-    subOrganization: locations.map((loc) => ({
-      '@type': 'LocalBusiness',
-      name: loc.name,
-      url: getLocationPageUrl(loc),
-      telephone: loc.phone,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: loc.streetAddress,
-        addressLocality: loc.addressLocality,
-        addressCountry: loc.addressCountry,
-      },
-    })),
+    telephone: nw.phone,
+    subOrganization: { '@id': `${getLocationPageUrl(nw)}#localbusiness` },
   };
   const sameAs = getOrganizationSameAs();
   if (sameAs.length) organization.sameAs = sameAs;
   return organization;
 }
 
-/** Organization + both locations for homepage. */
+/** Homepage graph: the brand plus New Way's DryCleaningOrLaundry node (same @id as the shop page). */
 export function getOrganizationJsonLd() {
-  const locations = Object.values(LOCATIONS);
-
+  const shop = getLocationJsonLd('newWay');
+  delete shop['@context'];
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      getOrganizationNode(),
-      ...locations.map((loc) => {
-        const summary = getLocationJsonLd(loc.id);
-        // Keep AggregateRating on the shop page, where the Google score is shown.
-        delete summary.aggregateRating;
-        delete summary.review;
-        return {
-          ...summary,
-          '@id': `${getLocationPageUrl(loc)}#localbusiness-summary`,
-        };
-      }),
-    ],
+    '@graph': [getOrganizationNode(), shop],
   };
 }
 

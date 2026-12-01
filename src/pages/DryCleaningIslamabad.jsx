@@ -42,7 +42,7 @@ export default function DryCleaningIslamabad() {
             <PriceSection
               categoryIds={PRICE_CATEGORY_IDS.dryCleaning}
               heading="Dry cleaning prices in Islamabad"
-              intro="Official prices from our F-10 shop for the pieces people dry clean most."
+              intro="The full New Way price list for clothes and bedding. Bridal and heavily embellished pieces are priced on WhatsApp after a photo."
               linkToFullList
             />
           ),

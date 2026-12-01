@@ -30,49 +30,26 @@ function decodeEntities(raw) {
     .replace(/&gt;/g, '>');
 }
 
-function collectTypes(node, acc = []) {
-  if (!node || typeof node !== 'object') return acc;
-  if (Array.isArray(node)) {
-    node.forEach((item) => collectTypes(item, acc));
-    return acc;
-  }
-  if (node['@type']) {
-    const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
-    acc.push(...types);
-  }
-  if (node['@graph']) collectTypes(node['@graph'], acc);
-  return acc;
-}
+const BANNED_TYPES = ['Review', 'AggregateRating', 'Rating'];
+const BANNED_KEYS = ['review', 'reviews', 'aggregateRating', 'reviewRating', 'reviewBody'];
 
-function collectAggregateRatings(node, acc = []) {
+/**
+ * Self-published review / rating markup anywhere in a JSON-LD block. Google treats it as
+ * self-serving, so reviews and the Google score are visible text only.
+ */
+function findReviewMarkup(node, acc = new Set()) {
   if (!node || typeof node !== 'object') return acc;
   if (Array.isArray(node)) {
-    node.forEach((item) => collectAggregateRatings(item, acc));
+    node.forEach((item) => findReviewMarkup(item, acc));
     return acc;
   }
-  const types = node['@type']
-    ? Array.isArray(node['@type'])
-      ? node['@type']
-      : [node['@type']]
-    : [];
-  if (types.includes('AggregateRating') || node.aggregateRating) {
-    const rating = types.includes('AggregateRating') ? node : node.aggregateRating;
-    if (rating?.ratingValue && rating?.reviewCount) acc.push(rating);
+  for (const type of [].concat(node['@type'] || [])) {
+    if (BANNED_TYPES.includes(type)) acc.add(`@type ${type}`);
   }
-  for (const value of Object.values(node)) {
-    if (value && typeof value === 'object') collectAggregateRatings(value, acc);
+  for (const [key, value] of Object.entries(node)) {
+    if (BANNED_KEYS.includes(key)) acc.add(`property "${key}"`);
+    findReviewMarkup(value, acc);
   }
-  return acc;
-}
-
-function findReviews(node, acc = []) {
-  if (!node || typeof node !== 'object') return acc;
-  if (Array.isArray(node)) {
-    node.forEach((n) => findReviews(n, acc));
-    return acc;
-  }
-  if (node['@type'] === 'Review') acc.push(node);
-  Object.values(node).forEach((v) => findReviews(v, acc));
   return acc;
 }
 
@@ -86,7 +63,6 @@ for (const file of files) {
   let match;
   const re = new RegExp(LD_RE.source, 'gi');
   const seenIds = new Set();
-  let pageRatings = 0;
   const headEnd = html.indexOf('</head>');
   while ((match = re.exec(html))) {
     blocks += 1;
@@ -113,40 +89,11 @@ for (const file of files) {
       failed = true;
       continue;
     }
-    const types = collectTypes(parsed);
-    if (types.includes('Review')) {
-      // Review markup is allowed only on the New Way shop page, and only for reviews shown on it.
-      if (!/new-way-dry-cleaners-f10/.test(rel)) {
-        console.error(`FAIL ${rel} emits Review schema`);
-        failed = true;
-      } else {
-        for (const review of findReviews(parsed)) {
-          if (!html.includes(review.reviewBody)) {
-            console.error(`FAIL ${rel} Review text not visible: ${review.reviewBody.slice(0, 40)}`);
-            failed = true;
-          }
-          if (!html.includes(review.author?.name)) {
-            console.error(`FAIL ${rel} Review author not visible: ${review.author?.name}`);
-            failed = true;
-          }
-        }
-      }
+    const banned = findReviewMarkup(parsed);
+    if (banned.size) {
+      console.error(`FAIL ${rel} emits review/rating markup (${[...banned].join(', ')}); it must never be emitted`);
+      failed = true;
     }
-    // The collector reaches a rating both via its parent and directly; count each object once.
-    for (const rating of new Set(collectAggregateRatings(parsed))) {
-      pageRatings += 1;
-      const visible = `${rating.reviewCount} Google reviews`;
-      if (!html.includes(String(rating.ratingValue)) || !html.includes(visible)) {
-        console.error(
-          `FAIL ${rel} AggregateRating ${rating.ratingValue}/${rating.reviewCount} is not shown as "${visible}"`,
-        );
-        failed = true;
-      }
-    }
-  }
-  if (pageRatings > 1) {
-    console.error(`FAIL ${rel} has ${pageRatings} aggregateRating blocks; expected at most 1`);
-    failed = true;
   }
 }
 

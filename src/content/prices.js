@@ -1,15 +1,23 @@
 /**
  * Official New Way Dry Cleaners price list (F-10 shop), in PKR.
  *
- * Single source for the price tables, the Service/Offer JSON-LD, the price FAQ,
- * the priceRange and llms.txt. Edit prices here and bump PRICES_UPDATED.
+ * THE ONE FILE TO EDIT PRICES IN. It feeds every price table on the site, the Service/Offer
+ * JSON-LD on /services, the price FAQ, the priceRange and llms.txt. Change a number here,
+ * bump PRICES_UPDATED, and run `npm run build`.
  *
- * Pak Way (G-15) prices are NOT confirmed. Never present this list as Pak Way's,
- * and never emit Offer markup for Pak Way.
+ * Item fields:
+ *   price      number in PKR (omit when the price is only given on WhatsApp)
+ *   from       true shows "from Rs. X" (a starting price, not a fixed one)
+ *   unit       shown after the price, e.g. "per seat"
+ *   priceLabel text shown instead of a number, e.g. "Price on WhatsApp"
+ *
+ * Pakway (G-15) shows this same list with a "Same prices as New Way" note.
+ * TODO(owner): confirm Pakway charges these prices. Until then no Offer/price
+ * markup is emitted for Pakway.
  */
 
 /** ISO date the list was last confirmed. Bump this by hand whenever a price changes. */
-export const PRICES_UPDATED = '2026-11-19';
+export const PRICES_UPDATED = '2026-12-01';
 
 export const PRICE_CURRENCY = 'PKR';
 
@@ -17,9 +25,11 @@ export const PRICE_CURRENCY = 'PKR';
 export const PRICE_SHOP_ID = 'newWay';
 
 /**
- * @typedef {{ id: string, name: string, price: number }} PriceItem
- * @typedef {{ id: string, name: string, items: PriceItem[] }} PriceCategory
+ * @typedef {{ id: string, name: string, price?: number, from?: boolean, unit?: string, priceLabel?: string }} PriceItem
+ * @typedef {{ id: string, name: string, note?: string, items: PriceItem[] }} PriceCategory
  */
+
+export const PRICE_ON_WHATSAPP = 'Price on WhatsApp';
 
 /** @type {PriceCategory[]} */
 export const PRICE_CATEGORIES = [
@@ -63,15 +73,66 @@ export const PRICE_CATEGORIES = [
       { id: 'hoodie-dry-clean', name: 'Hoodie Dry Clean', price: 300 },
     ],
   },
+  {
+    id: 'steam-press',
+    name: 'Steam Press',
+    items: [
+      // TODO(owner): set the press-only price per piece, then replace priceLabel with price.
+      { id: 'press-only', name: 'Press only (already washed)', priceLabel: PRICE_ON_WHATSAPP },
+    ],
+  },
+  {
+    id: 'sofa',
+    name: 'Sofa Cleaning (at your home)',
+    note: 'Final price after a photo on WhatsApp. Stain-heavy or leather sofas are quoted separately.',
+    items: [
+      { id: 'per-seat', name: 'Sofa cleaning, per seat (minimum 4 seats)', price: 350, from: true, unit: 'per seat' },
+      { id: 'five-seater', name: '5-seater set', price: 1750 },
+      { id: 'seven-seater', name: '7-seater set', price: 2450 },
+      { id: 'dewan', name: 'Dewan', price: 1200 },
+      { id: 'sofa-cum-bed', name: 'Sofa-cum-bed', price: 1450 },
+    ],
+  },
+  {
+    id: 'carpet',
+    name: 'Carpet & Rug Washing',
+    note: 'Wool, silk and hand-knotted rugs are quoted after inspection.',
+    items: [
+      { id: 'per-sq-ft', name: 'Carpet / rug washing', price: 25, from: true, unit: 'per sq ft' },
+    ],
+  },
 ];
+
+/**
+ * Bedding that is not on the main list. Shown on the blanket & quilt page only, so the
+ * blanket row is not listed twice on /services.
+ */
+export const EXTRA_PRICE_CATEGORIES = [
+  {
+    id: 'blanket-quilt',
+    name: 'Blankets & Quilts',
+    note: 'Blanket offer: Rs. 800 each, and the 5th blanket is free.',
+    items: [
+      { id: 'blanket', name: 'Blanket (5th one free)', price: 800 },
+      // TODO(owner): set the razai / quilt price, then replace priceLabel with price.
+      { id: 'razai', name: 'Razai / quilt', priceLabel: PRICE_ON_WHATSAPP },
+    ],
+  },
+];
+
+/** Worked example on the carpet page, computed from the per-sq-ft rate. */
+export const CARPET_EXAMPLE = { widthFt: 10, lengthFt: 12 };
 
 /** Landing pages show only the categories that match their service. */
 export const PRICE_CATEGORY_IDS = {
-  dryCleaning: ['shalwar-kameez', 'shirts-pants', 'winter-wear'],
+  dryCleaning: ['shalwar-kameez', 'shirts-pants', 'winter-wear', 'bedding'],
   laundry: ['shalwar-kameez', 'shirts-pants', 'bedding'],
-  ironing: ['shalwar-kameez', 'shirts-pants'],
+  ironing: ['steam-press', 'shalwar-kameez', 'shirts-pants'],
   laundryNearMe: ['shirts-pants', 'bedding'],
   dryCleanersNearMe: ['shalwar-kameez', 'winter-wear'],
+  sofa: ['sofa'],
+  carpet: ['carpet'],
+  blanketQuilt: ['blanket-quilt'],
 };
 
 const MONTHS = [
@@ -105,14 +166,22 @@ export const PRICES_UPDATED_LABEL = formatMonthYear(PRICES_UPDATED);
 
 /** @param {number} amount */
 export function formatPkr(amount) {
-  return `Rs. ${amount}`;
+  return `Rs. ${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
 }
 
-/** @param {string[]} [ids] omit for every category */
+/** Text shown in the price cell, e.g. "Rs. 200", "from Rs. 350 per seat" or "Price on WhatsApp". */
+export function formatItemPrice(item) {
+  if (item.price === undefined) return item.priceLabel;
+  return [item.from ? 'from' : '', formatPkr(item.price), item.unit || ''].filter(Boolean).join(' ');
+}
+
+const ALL_CATEGORIES = [...PRICE_CATEGORIES, ...EXTRA_PRICE_CATEGORIES];
+
+/** @param {string[]} [ids] omit for every category on the main list */
 export function getPriceCategories(ids) {
   if (!ids) return PRICE_CATEGORIES;
   return ids.map((id) => {
-    const category = PRICE_CATEGORIES.find((c) => c.id === id);
+    const category = ALL_CATEGORIES.find((c) => c.id === id);
     if (!category) throw new Error(`Unknown price category "${id}"`);
     return category;
   });
@@ -120,15 +189,20 @@ export function getPriceCategories(ids) {
 
 /** @returns {PriceItem} */
 export function getPriceItem(categoryId, itemId) {
-  const category = PRICE_CATEGORIES.find((c) => c.id === categoryId);
+  const category = ALL_CATEGORIES.find((c) => c.id === categoryId);
   const item = category?.items.find((i) => i.id === itemId);
   if (!item) throw new Error(`Unknown price item "${categoryId}/${itemId}"`);
   return item;
 }
 
-/** Lowest and highest price on the list. */
+/** Fixed per-piece prices (no "from", no unit, no WhatsApp-only rows). */
+export function isFixedPrice(item) {
+  return typeof item.price === 'number' && !item.from && !item.unit;
+}
+
+/** Lowest and highest fixed price on the list. */
 export function getPriceRange() {
-  const prices = PRICE_CATEGORIES.flatMap((c) => c.items.map((i) => i.price));
+  const prices = PRICE_CATEGORIES.flatMap((c) => c.items.filter(isFixedPrice).map((i) => i.price));
   return { min: Math.min(...prices), max: Math.max(...prices) };
 }
 

@@ -97,7 +97,7 @@ const extra = process.env.PRERENDER_EXTRA_PATHS
 const routes = [...getPrerenderPaths(), '/404', ...extra];
 
 for (const routePath of routes) {
-  const { html, helmet } = render(routePath);
+  const { html, helmet } = await render(routePath);
   const page = applyHelmet(template, html, helmet);
   const dest = outFileForPath(routePath);
   fs.mkdirSync(path.dirname(dest), { recursive: true });

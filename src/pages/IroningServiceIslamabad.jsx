@@ -42,8 +42,7 @@ export default function IroningServiceIslamabad() {
             <PriceSection
               categoryIds={PRICE_CATEGORY_IDS.ironing}
               heading="Ironing and steam press prices in Islamabad"
-              intro="Official prices from our F-10 shop for shalwar kameez, shirts and pants."
-              note="This list has no separate press-only line. Wash & Press includes pressing, and press-only jobs are quoted on WhatsApp."
+              intro="Official New Way prices. Wash & Press includes pressing; press-only (clothes you already washed) is priced on WhatsApp for now."
               linkToFullList
             />
           ),
