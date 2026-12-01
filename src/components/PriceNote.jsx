@@ -11,10 +11,10 @@ import { LOCATIONS, PRICE_NOTE, QUOTE_CTA, getQuoteUrl } from '../seo/constants.
 export function PriceNote({ shop = LOCATIONS.newWay }) {
   return (
     <div className="price-info">
-      <p>{PRICE_NOTE}</p>
+      <p>{PRICE_NOTE}</p>{' '}
       <a className="price-info-cta" href={getQuoteUrl(shop)} target="_blank" rel="noopener noreferrer">
         {QUOTE_CTA}
-        <span aria-hidden="true"> →</span>
+        <span aria-hidden="true">{' →'}</span>
       </a>
     </div>
   );

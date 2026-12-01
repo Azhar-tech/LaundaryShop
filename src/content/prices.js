@@ -11,9 +11,8 @@
  *   unit       shown after the price, e.g. "per seat"
  *   priceLabel text shown instead of a number, e.g. "Price on WhatsApp"
  *
- * Pakway (G-15) shows this same list with a "Same prices as New Way" note.
- * TODO(owner): confirm Pakway charges these prices. Until then no Offer/price
- * markup is emitted for Pakway.
+ * Pakway (G-15) charges the same prices (confirmed by the owner, 1 December 2026) and shows
+ * this list with a "Same prices as New Way" note. No Offer/price markup is emitted for Pakway.
  */
 
 /** ISO date the list was last confirmed. Bump this by hand whenever a price changes. */

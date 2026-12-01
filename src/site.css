@@ -1602,7 +1602,14 @@ figure.testi blockquote { margin: 0; }
   display: inline-block; margin-top: 8px; padding: 6px 0; font-size: 14.5px; font-weight: 700; line-height: 1.5;
   color: var(--blue-700); text-decoration: underline; text-underline-offset: 4px;
 }
-@media (max-width: 480px) { .price-info { padding: 14px 16px; } }
+/* Phones: compact box, with the quote link running on from the text. */
+@media (max-width: 600px) {
+  .price-info { margin-top: 16px; padding: 6px 10px; font-size: 14px; line-height: 1.35; }
+  .price-info p,
+  .price-info-cta { display: inline; font-size: inherit; line-height: inherit; }
+  /* Vertical padding on an inline link widens the tap area without adding height. */
+  .price-info-cta { margin: 0; padding: 4px 0; }
+}
 
 /* ---- SEO / conversion additions (Dec 2026). Existing tokens only, no new design. ---- */
 .svc-card .svc-more {

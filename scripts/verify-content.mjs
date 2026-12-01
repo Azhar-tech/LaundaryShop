@@ -218,7 +218,7 @@ for (const route of getPrerenderPaths()) {
     fail(`${route} shows a price note without prices`);
   }
 
-  // Pakway: same price list shown with a note, but no Offer / price markup until the owner confirms.
+  // Pakway: same price list shown with a note, but no Offer / price markup (New Way only).
   if (route === `/${PW.slug}`) {
     if (findAll(blocks, 'Offer').length) fail(`${route} emits Offer markup`);
     if (blocks.some((b) => JSON.stringify(b).includes('"priceRange"'))) fail(`${route} emits priceRange`);

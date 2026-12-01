@@ -46,7 +46,7 @@ function getSameAsUrls(loc) {
  * DryCleaningOrLaundry node for one shop, built only from LOCATIONS (the GBP details).
  * Never carries review or aggregateRating markup: Google treats self-published reviews and
  * ratings as self-serving. Reviews and the score are visible page text only.
- * Pakway gets no Offer, price or priceRange until its prices are confirmed.
+ * Offer, price and priceRange markup is New Way only; Pakway gets none.
  *
  * @param {'newWay' | 'pakway'} locationId
  */
