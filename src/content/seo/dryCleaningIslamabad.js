@@ -15,9 +15,9 @@ const price = (categoryId, itemId) => formatPkr(getPriceItem(categoryId, itemId)
 
 const dryImg = landingImg({
   src: '/dryCleaning.webp',
-  alt: 'Suits and formal wear on the dry-cleaning rail at New Way, F-10 Islamabad',
-  width: 1600,
-  height: 1056,
+  alt: 'Shirts and suits in protective covers on a garment rail',
+  width: 780,
+  height: 515,
 });
 
 const pressImg = landingImg({

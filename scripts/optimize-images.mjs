@@ -36,7 +36,7 @@ async function writeLogo() {
 }
 
 async function writeOg() {
-  const src = path.join(pub, 'dryCleaning.webp');
+  const src = path.join(pub, 'SteamPress.webp');
   const { buf, quality } = await fitUnder(
     (q) =>
       sharp(src)

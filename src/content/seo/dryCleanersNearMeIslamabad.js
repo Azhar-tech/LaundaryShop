@@ -15,9 +15,9 @@ const PW = LOCATIONS.pakway;
 
 const dryImg = landingImg({
   src: '/dryCleaning.webp',
-  alt: 'Dry cleaning rail at New Way, F-10 Islamabad — suits and formal wear',
-  width: 1600,
-  height: 1056,
+  alt: 'Shirts and suits in protective covers on a garment rail',
+  width: 780,
+  height: 515,
 });
 
 const pressImg = landingImg({

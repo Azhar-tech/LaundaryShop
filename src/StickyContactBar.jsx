@@ -33,7 +33,8 @@ export function StickyContactBar({ hidden = false }) {
       <BarLink
         href={pathname === PW_PATH ? getWhatsAppUrl(PW) : getBookingUrl()}
         label={pathname === PW_PATH ? 'WhatsApp' : 'Book on WhatsApp'}
-        ariaLabel={`WhatsApp ${shop.name}`}
+        // Starts with the visible label, so voice control users can say what they see.
+        ariaLabel={pathname === PW_PATH ? `WhatsApp ${PW.name}` : `Book on WhatsApp: ${NW.name}`}
         kind="wa"
         external
       />

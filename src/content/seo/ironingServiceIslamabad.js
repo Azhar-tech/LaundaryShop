@@ -21,9 +21,9 @@ const pressImg = landingImg({
 
 const dryImg = landingImg({
   src: '/dryCleaning.webp',
-  alt: 'Pressed garments on hangers after steam finishing',
-  width: 1600,
-  height: 1056,
+  alt: 'Shirts and suits in protective covers on a garment rail',
+  width: 780,
+  height: 515,
 });
 
 /** SEO landing: ironing / steam press Islamabad */

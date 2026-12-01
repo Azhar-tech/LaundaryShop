@@ -288,7 +288,7 @@ export function Layout() {
               </div>
             </div>
             <div>
-              <h4>Services</h4>
+              <h3>Services</h3>
               <ul>
                 <li>
                   <Link to="/services">All services &amp; prices</Link>
@@ -301,7 +301,7 @@ export function Layout() {
               </ul>
             </div>
             <div>
-              <h4>Our shop</h4>
+              <h3>Our shop</h3>
               <ul>
                 <li>
                   <Link to={getLocationPagePath(NW)}>New Way — F-10</Link>
@@ -315,7 +315,7 @@ export function Layout() {
               </ul>
             </div>
             <div>
-              <h4>Company</h4>
+              <h3>Company</h3>
               <ul>
                 <li>
                   <Link to="/about">About us</Link>
@@ -347,7 +347,7 @@ export function Layout() {
               </ul>
             </div>
             <div>
-              <h4>{NW.gbpName}</h4>
+              <h3>{NW.gbpName}</h3>
               <ul>
                 <li>{NW.fullAddress}</li>
                 <li>
@@ -368,7 +368,7 @@ export function Layout() {
               </ul>
             </div>
             <div>
-              <h4>G-13 to G-16</h4>
+              <h3>G-13 to G-16</h3>
               <ul>
                 <li>
                   Live in G-13 to G-16? Our sister shop <Link to={getLocationPagePath(PW)}>{PW.name}</Link> in{' '}

@@ -16,9 +16,9 @@ const PW = LOCATIONS.pakway;
 
 const shopImg = landingImg({
   src: '/WashandFold.webp',
-  alt: 'Wash-and-fold laundry from New Way, F-10 Islamabad',
-  width: 1600,
-  height: 1057,
+  alt: 'Folded linen stacked on shelves beside a rail of pressed garments',
+  width: 760,
+  height: 502,
 });
 
 const sofaImg = landingImg({

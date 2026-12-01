@@ -15,9 +15,9 @@ const BLANKET = getPriceItem('blanket-quilt', 'blanket').price;
 
 const washImg = landingImg({
   src: '/WashandFold.webp',
-  alt: 'Washed and folded bedding ready for delivery from New Way, Islamabad',
-  width: 1600,
-  height: 1057,
+  alt: 'Folded linen stacked on shelves beside a rail of pressed garments',
+  width: 760,
+  height: 502,
 });
 
 /** /blanket-quilt-cleaning-islamabad */
