@@ -1,10 +1,9 @@
 import { useLocation } from 'react-router-dom';
-import { LOCATIONS, getLocationPagePath, getWhatsAppUrl } from './seo/constants.js';
+import { LOCATIONS, getBookingUrl, getLocationPagePath, getWhatsAppUrl } from './seo/constants.js';
 import { getPrerenderPaths } from './seo/prerenderRoutes.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
-const NW_PATH = getLocationPagePath(NW);
 const PW_PATH = getLocationPagePath(PW);
 const KNOWN_PATHS = new Set(getPrerenderPaths());
 
@@ -25,63 +24,20 @@ export function StickyContactBar() {
   const { pathname } = useLocation();
   if (pathname === '/404' || !KNOWN_PATHS.has(pathname)) return null;
 
-  let links;
-  if (pathname === NW_PATH) {
-    links = (
-      <>
-        <BarLink
-          href={`tel:${NW.phone}`}
-          label="Call"
-          ariaLabel={`Call ${NW.name} ${NW.phoneDisplay}`}
-          kind="call"
-        />
-        <BarLink
-          href={getWhatsAppUrl(NW)}
-          label="WhatsApp"
-          ariaLabel={`WhatsApp ${NW.name}`}
-          kind="wa"
-          external
-        />
-      </>
-    );
-  } else if (pathname === PW_PATH) {
-    links = (
-      <>
-        <BarLink
-          href={`tel:${PW.phone}`}
-          label="Call"
-          ariaLabel={`Call ${PW.name} ${PW.phoneDisplay}`}
-          kind="call"
-        />
-        <BarLink
-          href={getWhatsAppUrl(PW)}
-          label="WhatsApp"
-          ariaLabel={`WhatsApp ${PW.name}`}
-          kind="wa"
-          external
-        />
-      </>
-    );
-  } else {
-    links = (
-      <>
-        <BarLink
-          href={getWhatsAppUrl(NW)}
-          label="WhatsApp New Way"
-          ariaLabel={`WhatsApp ${NW.name}`}
-          kind="wa"
-          external
-        />
-        <BarLink
-          href={getWhatsAppUrl(PW)}
-          label="WhatsApp Pak Way"
-          ariaLabel={`WhatsApp ${PW.name}`}
-          kind="wa"
-          external
-        />
-      </>
-    );
-  }
+  // New Way everywhere; Pakway's own number only on its own page.
+  const shop = pathname === PW_PATH ? PW : NW;
+  const links = (
+    <>
+      <BarLink href={`tel:${shop.phone}`} label="Call" ariaLabel={`Call ${shop.name} ${shop.phoneDisplay}`} kind="call" />
+      <BarLink
+        href={pathname === PW_PATH ? getWhatsAppUrl(PW) : getBookingUrl()}
+        label={pathname === PW_PATH ? 'WhatsApp' : 'Book on WhatsApp'}
+        ariaLabel={`WhatsApp ${shop.name}`}
+        kind="wa"
+        external
+      />
+    </>
+  );
 
   return (
     <nav className="sticky-contact-bar" aria-label="Quick contact">

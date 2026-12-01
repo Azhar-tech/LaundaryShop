@@ -1,4 +1,4 @@
-import { LOCATIONS, getWhatsAppUrl } from '../../seo/constants.js';
+import { LOCATIONS, getBookingUrl, getWhatsAppUrl } from '../../seo/constants.js';
 import { getLandingPage } from '../landingPages.js';
 import { formatLongDate } from '../prices.js';
 
@@ -6,16 +6,18 @@ const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
 
 /** Shared end-of-post CTA for blog articles. */
-export function blogBookCtaHtml({ highlight = 'both' } = {}) {
+export function blogBookCtaHtml({ highlight = 'newWay' } = {}) {
   const nwWa = getWhatsAppUrl(NW);
   const pwWa = getWhatsAppUrl(PW);
+  const book = `href="${getBookingUrl()}" target="_blank" rel="noopener"`;
 
-  const shopLines =
-    highlight === 'newWay'
-      ? `<p style="margin-top:14px;font-size:15px;">WhatsApp <a href="${nwWa}" target="_blank" rel="noopener">${NW.phoneDisplay}</a> (New Way F10) or <a href="/contact#book">book pickup online</a>.</p>`
-      : highlight === 'pakway'
-        ? `<p style="margin-top:14px;font-size:15px;">WhatsApp <a href="${pwWa}" target="_blank" rel="noopener">${PW.phoneDisplay}</a> (Pak Way G15) or <a href="/contact#book">book pickup online</a>.</p>`
-        : `<p style="margin-top:14px;font-size:15px;">Message <a href="${nwWa}" target="_blank" rel="noopener">New Way ${NW.phoneDisplay}</a> or <a href="${pwWa}" target="_blank" rel="noopener">Pak Way ${PW.phoneDisplay}</a> — or <a href="/contact#book">pick your shop on our contact page</a>.</p>`;
+  // New Way always leads; 'both' adds the one-line Pakway mention for G-13 to G-16 readers.
+  const shopLines = [
+    `<p style="margin-top:14px;font-size:15px;">WhatsApp <a href="${nwWa}" target="_blank" rel="noopener">${NW.phoneDisplay}</a> (New Way F-10) or <a ${book}>book pickup on WhatsApp</a>.</p>`,
+    highlight === 'both'
+      ? `<p style="margin-top:8px;font-size:15px;">Live in G-13 to G-16? WhatsApp our sister shop <a href="${pwWa}" target="_blank" rel="noopener">${PW.name}</a> on ${PW.phoneDisplay}.</p>`
+      : '',
+  ].join('');
 
   return `
   <section class="section" style="padding-top:0;">
@@ -23,11 +25,11 @@ export function blogBookCtaHtml({ highlight = 'both' } = {}) {
       <div class="cta" style="margin-top:32px;">
         <div>
           <h2 style="margin-top:6px">Ready to book pickup?</h2>
-          <p style="margin-top:14px">Free collection across covered Islamabad &amp; Rawalpindi areas — no minimum order.</p>
+          <p style="margin-top:14px">Free collection across our <a href="/pickup-areas">Islamabad pickup areas</a> — no minimum order.</p>
           ${shopLines}
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="/contact#book">Book pickup</a>
+          <a class="btn btn-primary btn-lg" ${book}>Book pickup</a>
           <a class="btn btn-ghost btn-lg" href="/services">See services</a>
         </div>
       </div>

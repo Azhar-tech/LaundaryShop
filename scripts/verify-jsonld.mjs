@@ -56,8 +56,7 @@ function collectAggregateRatings(node, acc = []) {
       : [node['@type']]
     : [];
   if (types.includes('AggregateRating') || node.aggregateRating) {
-    const rating = types.includes('AggregateRating') ? node : node.aggregateRating;
-    if (rating?.ratingValue && rating?.reviewCount) acc.push(rating);
+    acc.push(types.includes('AggregateRating') ? node : node.aggregateRating);
   }
   for (const value of Object.values(node)) {
     if (value && typeof value === 'object') collectAggregateRatings(value, acc);
@@ -132,20 +131,13 @@ for (const file of files) {
         }
       }
     }
-    // The collector reaches a rating both via its parent and directly; count each object once.
-    for (const rating of new Set(collectAggregateRatings(parsed))) {
-      pageRatings += 1;
-      const visible = `${rating.reviewCount} Google reviews`;
-      if (!html.includes(String(rating.ratingValue)) || !html.includes(visible)) {
-        console.error(
-          `FAIL ${rel} AggregateRating ${rating.ratingValue}/${rating.reviewCount} is not shown as "${visible}"`,
-        );
-        failed = true;
-      }
-    }
+    // No aggregateRating anywhere: Google treats self-published ratings as self-serving.
+    // The Google score is shown as text only ("5.0 on Google, 7 reviews").
+    pageRatings += new Set(collectAggregateRatings(parsed)).size;
+    if (/"aggregateRating"|"AggregateRating"/.test(raw)) pageRatings += 1;
   }
-  if (pageRatings > 1) {
-    console.error(`FAIL ${rel} has ${pageRatings} aggregateRating blocks; expected at most 1`);
+  if (pageRatings > 0) {
+    console.error(`FAIL ${rel} has aggregateRating in JSON-LD; it must never be emitted`);
     failed = true;
   }
 }

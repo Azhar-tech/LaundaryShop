@@ -3,7 +3,7 @@
  * homepage and the F-10 page and mirrored as Review JSON-LD on the F-10 page.
  *
  * Each entry: { author, rating (1-5), text, relativeDate, source: 'Google' }.
- * The overall score ("5.0 from 6 Google reviews") comes from LOCATIONS.newWay.aggregateRating.
+ * The overall score ("5.0 on Google, 7 reviews") comes from LOCATIONS.newWay.googleRating.
  */
 
 /** Google "Write a review" link for the New Way profile. The button stays hidden while empty. */

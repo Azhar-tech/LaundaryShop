@@ -2,26 +2,25 @@ import { Link } from 'react-router-dom';
 import { LOCATIONS } from '../seo/constants.js';
 import {
   PRICES_UPDATED_LABEL,
-  formatPkr,
+  formatItemPrice,
   getPriceCategories,
 } from '../content/prices.js';
 
 const NW = LOCATIONS.newWay;
-const PW = LOCATIONS.pakway;
 
 /**
  * One semantic table for one category: caption, column headers with scope,
  * and a row header per item. The two-column layout fits phones without scrolling.
  *
- * @param {{ category: import('../content/prices.js').PriceCategory }} props
+ * @param {{ category: import('../content/prices.js').PriceCategory, captionSuffix?: string }} props
  */
-export function PriceTable({ category }) {
+export function PriceTable({ category, captionSuffix = `${NW.name} (F-10), PKR` }) {
   return (
     <div className="price-card">
       <table className="price-table">
         <caption>
           {category.name}
-          <span className="price-table-sub"> — {NW.name} (F-10), PKR</span>
+          <span className="price-table-sub">{` — ${captionSuffix}`}</span>
         </caption>
         <thead>
           <tr>
@@ -35,18 +34,18 @@ export function PriceTable({ category }) {
           {category.items.map((item) => (
             <tr key={item.id}>
               <th scope="row">{item.name}</th>
-              <td className="price-table-amount">{formatPkr(item.price)}</td>
+              <td className="price-table-amount">{formatItemPrice(item)}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      {category.note ? <p className="price-note">{category.note}</p> : null}
     </div>
   );
 }
 
 /**
- * Price tables plus the shared "updated / free pickup" line and the Pak Way caveat.
- * Omit `categoryIds` for the full list.
+ * Price tables plus the shared "updated / free pickup" line. Omit `categoryIds` for the full list.
  *
  * @param {object} props
  * @param {string[]} [props.categoryIds]
@@ -54,6 +53,7 @@ export function PriceTable({ category }) {
  * @param {string} [props.intro]
  * @param {boolean} [props.linkToFullList] show a link to the full list on /services
  * @param {string} [props.note] extra sentence shown under the tables
+ * @param {string} [props.captionSuffix] shop named in each table caption
  */
 export function PriceSection({
   categoryIds,
@@ -61,6 +61,7 @@ export function PriceSection({
   intro,
   linkToFullList = false,
   note,
+  captionSuffix,
 }) {
   const categories = getPriceCategories(categoryIds);
 
@@ -83,20 +84,18 @@ export function PriceSection({
         </p>
         <div className="price-grid">
           {categories.map((category) => (
-            <PriceTable key={category.id} category={category} />
+            <PriceTable key={category.id} category={category} captionSuffix={captionSuffix} />
           ))}
         </div>
-        <p className="price-note">
-          {note ? `${note} ` : null}
-          {`These are ${NW.name} (F-10) prices. Pak Way prices may differ, call to confirm: `}
-          <a href={`tel:${PW.phone}`}>{PW.phoneDisplay}</a>.
-          {linkToFullList ? (
-            <>
-              {' '}
-              <Link to="/services#prices">See the full price list for every item</Link>.
-            </>
-          ) : null}
-        </p>
+        {note || linkToFullList ? (
+          <p className="price-note">
+            {note ? `${note} ` : null}
+            {linkToFullList ? (
+              <Link to="/services#prices">See the full price list for every item</Link>
+            ) : null}
+            {linkToFullList ? '.' : null}
+          </p>
+        ) : null}
       </div>
     </section>
   );

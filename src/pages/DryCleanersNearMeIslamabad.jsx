@@ -42,7 +42,7 @@ export default function DryCleanersNearMeIslamabad() {
             <PriceSection
               categoryIds={PRICE_CATEGORY_IDS.dryCleanersNearMe}
               heading="Dry cleaning prices near you in Islamabad"
-              intro="Official prices from our F-10 shop for kameez, suits and winter wear."
+              intro="Official New Way prices for kameez, suits and winter wear."
               linkToFullList
             />
           ),

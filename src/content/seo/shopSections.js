@@ -4,9 +4,9 @@ import {
   getLocationMapsEmbedUrl,
   getWhatsAppUrl,
 } from '../../seo/constants.js';
+import { mapOnTapHtml } from '../../seo/landingHtml.js';
 
 const nw = LOCATIONS.newWay;
-const pw = LOCATIONS.pakway;
 
 function shopCard(loc) {
   return `
@@ -26,19 +26,27 @@ const DUAL_SHOPS_SECTION = `
     <div class="container">
       <div class="section-head">
         <div class="h-left">
-          <span class="eyebrow">Our shops</span>
-          <h2>Visit New Way or Pak Way</h2>
+          <span class="eyebrow">Our shop</span>
+          <h2>Visit New Way in F-10</h2>
         </div>
-        <p class="lede" style="max-width:42ch">Walk in at New Way ${nw.hoursShort} or Pak Way ${pw.hoursShort}, or WhatsApp either shop for free pickup.</p>
+        <p class="lede" style="max-width:42ch">Walk in at Idrees Market, open ${nw.hoursShort} every day, or WhatsApp us for free pickup.</p>
       </div>
       <div class="shop-picker-grid">
         ${shopCard(nw)}
-        ${shopCard(pw)}
+        <a href="/pickup-areas" class="shop-picker-card">
+          <span class="shop-picker-eyebrow">Free pickup</span>
+          <h2 class="shop-picker-name">Pickup areas</h2>
+          <p class="shop-picker-addr">${nw.pickupAreas}</p>
+          <p class="shop-picker-phone">No minimum order</p>
+          <span class="shop-picker-cta">See all areas
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
       </div>
     </div>
   </section>`;
 
-export { DUAL_SHOPS_SECTION, nw as NW, pw as PW };
+export { DUAL_SHOPS_SECTION, nw as NW };
 
 export function buildContactShopPanel(loc, panelId) {
   const wa = getWhatsAppUrl(loc);
@@ -50,7 +58,7 @@ export function buildContactShopPanel(loc, panelId) {
     <div class="contact-shop-header">
       <span class="eyebrow">${loc.areaLabel}</span>
       <h2 style="margin-top:8px">${loc.name}</h2>
-      <p class="lede" style="margin-top:10px;font-size:15px">${loc.addressLine1} · ${loc.hoursShort} · <a href="tel:${loc.phone}">${loc.phoneDisplay}</a>${loc.phoneSecondary ? ` · <a href="tel:${loc.phoneSecondary}">${loc.phoneSecondaryDisplay}</a>` : ''}</p>
+      <p class="lede" style="margin-top:10px;font-size:15px">${loc.addressLine1} · ${loc.hoursShort} · <a href="tel:${loc.phone}">${loc.phoneDisplay}</a></p>
     </div>
     <div class="contact-split" style="margin-top:24px">
       <a href="${wa}" target="_blank" rel="noopener" class="contact-wa-card">
@@ -68,9 +76,6 @@ export function buildContactShopPanel(loc, panelId) {
         <a href="tel:${loc.phone}" class="contact-mini-card">
           <strong>Call</strong> ${loc.phoneDisplay}
         </a>
-        ${loc.phoneSecondary ? `<a href="tel:${loc.phoneSecondary}" class="contact-mini-card">
-          <strong>Call</strong> ${loc.phoneSecondaryDisplay}
-        </a>` : ''}
         <a href="${directions}" target="_blank" rel="noopener" class="contact-mini-card">
           <strong>Directions</strong> ${loc.addressLine1}
         </a>
@@ -80,9 +85,7 @@ export function buildContactShopPanel(loc, panelId) {
       </div>
     </div>
     <div class="map-block" style="margin-top:32px">
-      <div class="map-frame" style="min-height:280px">
-        <iframe title="Map to ${loc.name}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${embed}"></iframe>
-      </div>
+      ${mapOnTapHtml({ embed, title: `Map to ${loc.gbpName}`, address: loc.fullAddress, style: 'min-height:280px' })}
     </div>
   </div>`;
 }

@@ -3,7 +3,6 @@ import { LANDING_PAGES } from '../landingPages.js';
 import { PRICES_UPDATED_LABEL, formatPkr, getPriceItem } from '../prices.js';
 
 const NW = LOCATIONS.newWay;
-const PW = LOCATIONS.pakway;
 
 const price = (categoryId, itemId) => formatPkr(getPriceItem(categoryId, itemId).price);
 
@@ -35,7 +34,6 @@ export const PRICE_TEASER_HTML = `
       </ul>
       <p class="price-foot">
         See the <a href="/services#prices">full dry cleaning and laundry price list for Islamabad</a>.
-        Pak Way prices may differ, call to confirm on <a href="tel:${PW.phone}">${PW.phoneDisplay}</a>.
       </p>
     </div>
   </section>`;
@@ -49,7 +47,7 @@ export const SERVICE_LINKS_HTML = `
       <div class="explore-intro">
         <h2>Which service do you need?</h2>
         <p>
-          Everything below is done at our own shops in F-10 and G-15, with free pickup and delivery. Start with the page that matches what you are sending, or see <a href="/services">all our laundry and dry cleaning services with prices</a>.
+          Everything below is done at our own shop in F-10, with free pickup and delivery. Start with the page that matches what you are sending, or see <a href="/services">all our laundry and dry cleaning services with prices</a>.
         </p>
       </div>
       <ul class="explore-list">

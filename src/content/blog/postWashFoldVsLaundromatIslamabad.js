@@ -91,7 +91,7 @@ export const post = {
         Here is an example of one household week at ${NW.name} in F-10, using the prices above: four shirts at ${rs(SHIRT)} each (${money(SHIRT * 4)}), two shalwar kameez wash and press at ${rs(KAMEEZ)} each (${money(KAMEEZ * 2)}), two pants washed at ${rs(PANT)} each (${money(PANT * 2)}), one single bed sheet (${rs(SHEET)}) and two pillow covers at ${rs(PILLOW)} each (${money(PILLOW * 2)}). The total is ${money(WEEK_TOTAL)}, collected and delivered free.
       </p>
       <p>
-        We cannot quote what a laundromat charges, because that changes from one machine hall to the next. What you can do is price your own week both ways: add up the machine fees, then add petrol, parking and the time you spend waiting. ${PW.name} prices may differ from the New Way list, call to confirm.
+        We cannot quote what a laundromat charges, because that changes from one machine hall to the next. What you can do is price your own week both ways: add up the machine fees, then add petrol, parking and the time you spend waiting.
       </p>
 
       <h2>How your clothes are handled</h2>
@@ -116,7 +116,7 @@ export const post = {
         <strong>Choose a laundromat</strong> if you have one urgent item, you are already near machines, and you enjoy doing it yourself. <strong>Choose wash-and-fold pickup</strong> for weekly family laundry, guest bedding, or when work hours make shop visits difficult.
       </p>
       <p>
-        Many customers use both: laundromat for a quick gym kit, pickup for the main household load. Our shops — <a href="/new-way-dry-cleaners-f10">New Way F10</a> and <a href="/pak-way-dry-cleaners-g15">Pak Way G15</a> — also accept walk-ins if you prefer to drop bags yourself.
+        Many customers use both: laundromat for a quick gym kit, pickup for the main household load. Our shops — <a href="/new-way-dry-cleaners-f10">New Way F10</a> and <a href="/pak-way-dry-cleaners-g15">Pakway G15</a> — also accept walk-ins if you prefer to drop bags yourself.
       </p>
 
       <h2>Setting up a routine</h2>
@@ -124,7 +124,7 @@ export const post = {
         Start by choosing a pickup day and a 30-minute slot that suits your week, then keep a laundry bag by the door so the load is ready when the rider arrives. Separate your steam-press items, such as office shirts and kameez, from the wash basket so that you can tell us which pile is which. If you want a quote for an unusual item, message the shop first with a photo.
       </p>
       <p>
-        New Way riders cover ${NW.pickupAreas}. Pak Way riders cover ${PW.pickupAreas}. If you are not sure which shop is closer to you, our <a href="/blog/laundry-pickup-areas-islamabad-f10-g15">pickup areas guide</a> sets out the split. For the full list of what we wash, press and clean, see <a href="/services">all services and prices</a>.
+        New Way riders cover ${NW.pickupAreas}. ${PW.name} riders cover ${PW.pickupAreas}. If you are not sure which shop is closer to you, our <a href="/blog/laundry-pickup-areas-islamabad-f10-g15">pickup areas guide</a> sets out the split. For the full list of what we wash, press and clean, see <a href="/services">all services and prices</a>.
       </p>
     </div>
   </section>

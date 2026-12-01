@@ -4,7 +4,7 @@ import { LOCATIONS } from './seo/constants.js';
 
 const SHOP_LABEL = {
   newWay: 'new_way',
-  pakway: 'pak_way',
+  pakway: 'pakway',
 };
 
 let scriptRequested = false;
@@ -23,13 +23,13 @@ function shopIndex() {
   const coords = [];
   for (const loc of Object.values(LOCATIONS)) {
     const shop = SHOP_LABEL[loc.id] || 'unknown';
-    for (const raw of [loc.phone, loc.phoneSecondary]) {
+    for (const raw of [loc.phone]) {
       const d = digits(raw);
       if (!d) continue;
       byDigits.set(d, shop);
       if (d.startsWith('92') && d.length > 2) byDigits.set(`0${d.slice(2)}`, shop);
     }
-    if (loc.latitude != null && loc.longitude != null) {
+    if (loc.hasGeo) {
       coords.push({ shop, lat: String(loc.latitude), lng: String(loc.longitude) });
     }
   }
@@ -49,7 +49,7 @@ export function shopFromHref(href, pathname = '') {
   if (mapsHit) return mapsHit.shop;
 
   if (pathname.includes('new-way-dry-cleaners-f10')) return 'new_way';
-  if (pathname.includes('pak-way-dry-cleaners-g15')) return 'pak_way';
+  if (pathname.includes('pak-way-dry-cleaners-g15')) return 'pakway';
   return 'unknown';
 }
 
@@ -127,25 +127,37 @@ function injectGtag(id) {
     send_page_view: false,
   });
 
+  // The landing page's view: useAnalytics ran before gtag existed, so it could not send it.
+  trackPageView(window.location.pathname);
+
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
   document.head.appendChild(script);
 }
 
+/**
+ * gtag.js waits for the first interaction (tap, scroll, key) or, failing that, 5 s after
+ * the load event, so it never competes with the first render on mobile.
+ */
+const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+const LOAD_FALLBACK_MS = 5000;
+
 function scheduleInject(id) {
+  let done = false;
   const run = () => {
-    if (typeof window.requestIdleCallback === 'function') {
-      window.requestIdleCallback(() => injectGtag(id), { timeout: 3500 });
-    } else {
-      window.setTimeout(() => injectGtag(id), 1);
-    }
+    if (done) return;
+    done = true;
+    INTERACTION_EVENTS.forEach((type) => window.removeEventListener(type, run, { passive: true }));
+    injectGtag(id);
   };
-  if (document.readyState === 'complete') run();
-  else window.addEventListener('load', run, { once: true });
+  INTERACTION_EVENTS.forEach((type) => window.addEventListener(type, run, { once: true, passive: true }));
+  const afterLoad = () => window.setTimeout(run, LOAD_FALLBACK_MS);
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, { once: true });
 }
 
-/** Load gtag.js after window load + idle. No-op during SSR or when the ID is unset. */
+/** Load gtag.js after first interaction or load + 5 s. No-op during SSR or when the ID is unset. */
 export function loadAnalytics() {
   if (typeof window === 'undefined') return;
   const id = measurementId();

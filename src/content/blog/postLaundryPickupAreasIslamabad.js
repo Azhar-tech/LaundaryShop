@@ -16,14 +16,14 @@ export const post = {
   title: 'Laundry pickup areas in Islamabad — F10, G15 & twin cities',
   seoTitle: 'Laundry Pickup Areas Islamabad | LaundryCare.pk',
   description:
-    'Which Islamabad and Rawalpindi neighbourhoods get free laundry pickup from LaundryCare.pk — New Way F10, Pak Way G15, Bahria, DHA, and nearby sectors.',
+    'Which Islamabad and Rawalpindi neighbourhoods get free laundry pickup from LaundryCare.pk — New Way F10, Pakway G15, Bahria Town, DHA and the F, E and G sectors.',
   keywords:
     'laundry pickup Islamabad, laundry delivery F10, G15 laundry, Bahria laundry pickup, LaundryCare.pk areas',
   publishedAt: '2026-03-05',
-  updatedAt: '2026-11-19',
+  updatedAt: '2026-12-01',
   readMinutes: 6,
   excerpt:
-    'Two shops, one umbrella brand — here is how we split pickup routes between New Way (F10) and Pak Way (G15), and how to book the shop nearest you.',
+    'Two shops, one umbrella brand — here is how we split pickup routes between New Way (F10) and Pakway (G15), and how to book the shop nearest you.',
   html: `
   <section class="page-hero">
     <div class="container">
@@ -32,7 +32,7 @@ export const post = {
       <h1>Laundry pickup areas in Islamabad — F10, G15 &amp; twin cities</h1>
       <p class="lede blog-meta">Published 5 March 2026 · Updated 19 November 2026 · ${6} min read</p>
       <p class="lede">
-        <strong>Laundry pickup in Islamabad</strong> should not mean guessing whether a rider will reach your sector. LaundryCare.pk runs two shops — <strong>New Way</strong> and <strong>Pak Way</strong> — with routes built around where each storefront already serves walk-in customers.
+        <strong>Laundry pickup in Islamabad</strong> should not mean guessing whether a rider will reach your sector. LaundryCare.pk runs two shops — <strong>New Way</strong> and <strong>${PW.name}</strong> — with routes built around where each storefront already serves walk-in customers.
       </p>
     </div>
   </section>
@@ -44,9 +44,9 @@ export const post = {
         From <a href="/new-way-dry-cleaners-f10">New Way at F10/2 Idrees Market</a>, free pickup typically covers F-6 through F-11, E-11, G-9, G-10, and many addresses toward Bahria Town and DHA Islamabad. Riders leave from a shop that processes everything on site — no sending your clothes to an unknown third party.
       </p>
 
-      <h2>Pak Way G15 — G sectors &amp; west growth corridor</h2>
+      <h2>Pakway G15 — G-13 to G-16</h2>
       <p>
-        <a href="/pak-way-dry-cleaners-g15">Pak Way Dry Cleaners</a> sits in Century Mall Plaza, G15 Markaz — ideal if you live in G-13, G-14, G-15, G-16, or nearby housing schemes west of the city. WhatsApp <strong>${PW.phoneDisplay}</strong> for G-sector slots; the team shares the same wash, dry-clean, and press standards as New Way.
+        <a href="/pak-way-dry-cleaners-g15">${PW.name}</a> sits in Century Mall Plaza, G-15 Markaz — ideal if you live in G-13, G-14, G-15, G-16, or nearby housing schemes west of the city. WhatsApp <strong>${PW.phoneDisplay}</strong> for G-sector slots; the team shares the same wash, dry-clean, and press standards as New Way.
       </p>
 
       <h2>Rawalpindi &amp; “twin city” bookings</h2>
@@ -71,7 +71,7 @@ export const post = {
         <li>It comes back free of charge, usually within about 24 hours, on hangers in protective covers or folded.</li>
       </ol>
       <p>
-        The same steps are set out on our <a href="/services#pickup">pickup and delivery section</a>, and the <a href="/contact#book">contact page</a> has both shops' WhatsApp links. We confirm your pickup time when you book, because slots depend on the route that day.
+        The same steps are set out on our <a href="/services#pickup">pickup and delivery section</a>, and the <a href="/contact">contact page</a> has the WhatsApp link. We confirm your pickup time when you book, because slots depend on the route that day.
       </p>
 
       <h2>What you can send with the rider</h2>
@@ -81,7 +81,7 @@ export const post = {
 
       <h2>What pickup costs</h2>
       <p>
-        Pickup and delivery are free in the covered areas, with no minimum order. You pay only for the cleaning. At ${NW.name} in F-10 a shirt is ${rs('shirts-pants', 'shirt')}, a shalwar kameez wash and press is ${rs('shalwar-kameez', 'wash-press')}, a single bed sheet is ${rs('bedding', 'bed-sheet-single')} and a pant coat is ${rs('winter-wear', 'pant-coat')}. The whole list is on our <a href="/services#prices">price page</a>. Pak Way prices may differ, call to confirm on ${PW.phoneDisplay}.
+        Pickup and delivery are free in the covered areas, with no minimum order. You pay only for the cleaning. At ${NW.name} in F-10 a shirt is ${rs('shirts-pants', 'shirt')}, a shalwar kameez wash and press is ${rs('shalwar-kameez', 'wash-press')}, a single bed sheet is ${rs('bedding', 'bed-sheet-single')} and a pant coat is ${rs('winter-wear', 'pant-coat')}. The whole list is on our <a href="/services#prices">price page</a>.
       </p>
 
       <h2>Tips for a smooth first pickup</h2>
@@ -98,7 +98,7 @@ export const post = {
         <li>Wash &amp; fold, dry cleaning, steam press — or a mixed bag</li>
         <li>Return delivery in the slot you choose</li>
         <li>No minimum order in covered zones</li>
-        <li>Walk-in option: New Way ${NW.hoursShort}, Pak Way ${PW.hoursShort}, daily at either shop</li>
+        <li>Walk-in option: New Way ${NW.hoursShort}, ${PW.name} ${PW.hoursShort}, daily</li>
       </ul>
       <p>
         For service details see our <a href="/laundry-service-islamabad">laundry service page</a> and <a href="/contact">contact &amp; maps</a>. Not sure which shop is closer? Use <a href="/laundry-near-me-islamabad">laundry near me</a> tips or message both numbers — we will point you to the right rider.

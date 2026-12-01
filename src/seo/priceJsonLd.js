@@ -11,14 +11,15 @@ const AREA_SERVED = { '@type': 'City', name: 'Islamabad' };
 /**
  * ItemList of Service entries, each with an Offer, for /services.
  * Prices belong to New Way (F-10) only, so every Service names New Way as the
- * provider by @id. Nothing here is emitted for Pak Way.
+ * provider by @id. Nothing here is emitted for Pakway.
  */
 export function getPriceItemListJsonLd() {
   const provider = { '@id': `${getLocationPageUrl(SHOP)}#localbusiness` };
   let position = 0;
 
+  // Rows priced "on WhatsApp" have no number, so they get no Offer. "From" prices are minimums.
   const itemListElement = PRICE_CATEGORIES.flatMap((category) =>
-    category.items.map((item) => {
+    category.items.filter((item) => typeof item.price === 'number').map((item) => {
       position += 1;
       const name = `${category.name} – ${item.name}`;
       return {
@@ -32,13 +33,25 @@ export function getPriceItemListJsonLd() {
           url: `${SITE_URL}/services#prices`,
           areaServed: AREA_SERVED,
           provider,
-          offers: {
-            '@type': 'Offer',
-            price: String(item.price),
-            priceCurrency: PRICE_CURRENCY,
-            areaServed: AREA_SERVED,
-            seller: provider,
-          },
+          offers: item.from
+            ? {
+                '@type': 'Offer',
+                priceCurrency: PRICE_CURRENCY,
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  minPrice: String(item.price),
+                  priceCurrency: PRICE_CURRENCY,
+                },
+                areaServed: AREA_SERVED,
+                seller: provider,
+              }
+            : {
+                '@type': 'Offer',
+                price: String(item.price),
+                priceCurrency: PRICE_CURRENCY,
+                areaServed: AREA_SERVED,
+                seller: provider,
+              },
         },
       };
     }),

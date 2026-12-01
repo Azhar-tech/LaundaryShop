@@ -5,7 +5,10 @@
  * facts only; leave a field empty rather than guess.
  */
 
-/** @type {{ name: string, role: string, bio: string }} */
+// TODO(owner): add the owner's photo. Save it as public/owner.webp (square, about 600×600)
+// and set `photo: '/owner.webp'` below; aboutPage.js shows it when it is set.
+
+/** @type {{ name: string, role: string, bio: string, photo?: string }} */
 export const OWNER = {
   // TODO(owner): full name as you want it shown, e.g. the person who runs New Way day to day
   name: '',

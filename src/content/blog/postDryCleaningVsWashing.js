@@ -9,7 +9,7 @@ export const post = {
   keywords:
     'dry cleaning vs washing, dry cleaning services in Islamabad, laundry service in Islamabad, professional clothes cleaning, clothes washing tips, garment care tips',
   publishedAt: '2026-10-29',
-  updatedAt: '2026-11-19',
+  updatedAt: '2026-12-01',
   readMinutes: 6,
   image: '/garment-care-steam-pressing-clothes.webp',
   imageAlt:
@@ -154,7 +154,7 @@ export const post = {
         <li><strong>Fabric-aware handling.</strong> Different garments are treated differently instead of one setting for everything.</li>
         <li><strong>Stain attention.</strong> Stains can be assessed and pre-treated before cleaning.</li>
         <li><strong>A neat finish.</strong> Pressing and careful packing help clothes arrive ready to wear.</li>
-        <li><strong>Convenience.</strong> Pickup and delivery means you do not need to travel. Learn more about the <a href="/blog/laundry-pickup-areas-islamabad-f10-g15">areas we cover</a> or <a href="/contact#book">book a pickup</a>.</li>
+        <li><strong>Convenience.</strong> Pickup and delivery means you do not need to travel. Learn more about the <a href="/blog/laundry-pickup-areas-islamabad-f10-g15">areas we cover</a> or <a href="/contact">book a pickup</a>.</li>
       </ul>
       <p>
         If you are still weighing up options, our article on <a href="/blog/wash-and-fold-vs-laundromat-islamabad">wash and fold vs laundromat</a> and our guide to <a href="/blog/how-often-dry-clean-suits-islamabad">how often to dry clean suits</a> may help.

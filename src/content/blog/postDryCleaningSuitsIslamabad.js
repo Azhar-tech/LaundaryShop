@@ -109,12 +109,12 @@ export const post = {
 
       <h2>How pickup works for suits</h2>
       <p>
-        Message the shop on WhatsApp with your sector and a time window, and choose a 30-minute slot. The rider collects your suits, each garment is hand-checked, spot-treated, solvent-cleaned and pressed, and it comes back on a hanger in a protective cover. Pickup and delivery are free in covered areas with no minimum order. ${PW.name} prices may differ from the New Way list, call to confirm.
+        Message the shop on WhatsApp with your sector and a time window, and choose a 30-minute slot. The rider collects your suits, each garment is hand-checked, spot-treated, solvent-cleaned and pressed, and it comes back on a hanger in a protective cover. Pickup and delivery are free in covered areas with no minimum order.
       </p>
 
       <h2>Where to dry clean in Islamabad</h2>
       <p>
-        <a href="/new-way-dry-cleaners-f10">New Way Dry Cleaners</a> at F10/2 Idrees Market has handled suits, bridal wear, and coats since ${NW.sinceYear}, with free pickup across F sectors, E-11, Bahria, and DHA. For G-13 to G-16, <a href="/dry-cleaners-near-me-islamabad">Pak Way G15</a> is often closer — same quality bar, different doorstep routes. See <a href="/services#prices">every price on our services page</a> before you book.
+        <a href="/new-way-dry-cleaners-f10">New Way Dry Cleaners</a> at Street 11A, F-10/2 Idrees Market has handled suits, bridal wear, and coats since ${NW.sinceYear}, with free pickup across ${NW.pickupAreas}. For G-13 to G-16, our sister shop <a href="/pak-way-dry-cleaners-g15">${PW.name}, G-15</a> is closer. See <a href="/services#prices">every price on our services page</a> before you book.
       </p>
     </div>
   </section>

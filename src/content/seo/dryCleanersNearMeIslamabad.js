@@ -7,14 +7,16 @@ import {
   quoteCtaHtml,
   relatedLinksHtml,
 } from '../../seo/landingHtml.js';
-import { LOCATIONS } from '../../seo/constants.js';
+import { LOCATIONS, getLocationMapsDirectionsUrl } from '../../seo/constants.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
 
+const CARD = 'padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);';
+
 const dryImg = landingImg({
   src: '/dryCleaning.webp',
-  alt: 'Dry cleaning rail at an Islamabad shop — suits and formal wear',
+  alt: 'Dry cleaning rail at New Way, F-10 Islamabad — suits and formal wear',
   width: 1600,
   height: 1056,
 });
@@ -27,7 +29,7 @@ const pressImg = landingImg({
   lazy: true,
 });
 
-/** SEO landing: dry cleaners near me Islamabad */
+/** SEO landing: dry cleaners near me Islamabad. Ranks well: keep URL, title, H1 and structure. */
 export const MARKUP = `
   <section class="page-hero">
     <div class="container">
@@ -35,7 +37,7 @@ export const MARKUP = `
       <span class="eyebrow" style="margin-bottom:14px">Near you · Islamabad</span>
       <h1>Dry cleaners near you — F-10 Idrees Market and G-15</h1>
       <p class="lede">
-        Two dry cleaners in Islamabad: <strong>New Way</strong> at F-10/2 Idrees Market (${NW.phoneDisplay}) and <strong>Pak Way</strong> at Century Mall Plaza, G-15 (${PW.phoneDisplay}). New Way ${NW.hoursShort}, Pak Way ${PW.hoursShort}. Walk in, or book free pickup if the shop is not on your route.
+        <strong>${NW.gbpName}</strong> is on Street 11A, F-10/2 Idrees Market (${NW.phoneDisplay}), open ${NW.hoursShort} every day since ${NW.sinceYear}. Walk in, or book free pickup if the shop is not on your route. In G-13 to G-16, our sister shop <a href="/${PW.slug}">${PW.name}</a> in G-15 Markaz is closer.
       </p>
       <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
         <a class="btn btn-primary" href="${PRIMARY_WHATSAPP_HREF}" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
@@ -48,29 +50,28 @@ export const MARKUP = `
     <div class="container">
       <div class="section-head">
         <div class="h-left">
-          <span class="eyebrow">Addresses, hours, phones</span>
-          <h2>Two shops — maps live on each location page</h2>
+          <span class="eyebrow">Address, hours, phone</span>
+          <h2>New Way F-10 — map, hours and phone</h2>
         </div>
         <p class="lede" style="max-width:46ch">No appointment to drop off. Pickup still needs a WhatsApp window so the rider is not guessing.</p>
       </div>
       <div class="seo-cards-grid">
-        <article style="padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">${NW.name}</h3>
+        <article style="${CARD}">
+          <h3 style="font-size: 18px; margin-bottom: 10px;">${NW.gbpName}</h3>
           <p style="margin: 0 0 8px; line-height: 1.65;">${NW.fullAddress}</p>
           <p style="margin: 0 0 8px; line-height: 1.65;">Open ${NW.hoursShort} daily · <a href="tel:${NW.phone}">${NW.phoneDisplay}</a></p>
           <p style="margin: 0 0 12px; line-height: 1.65;">Pickup: ${NW.pickupAreas}.</p>
           <p style="margin: 0;"><a href="/new-way-dry-cleaners-f10">Map, directions and shop details</a></p>
         </article>
-        <article style="padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">${PW.name}</h3>
-          <p style="margin: 0 0 8px; line-height: 1.65;">${PW.fullAddress}</p>
-          <p style="margin: 0 0 8px; line-height: 1.65;">Open ${PW.hoursShort} daily · <a href="tel:${PW.phone}">${PW.phoneDisplay}</a></p>
-          <p style="margin: 0 0 12px; line-height: 1.65;">Pickup: ${PW.pickupAreas}.</p>
-          <p style="margin: 0;"><a href="/pak-way-dry-cleaners-g15">Map, directions and shop details</a></p>
+        <article style="${CARD}">
+          <h3 style="font-size: 18px; margin-bottom: 10px;">Getting there</h3>
+          <p style="margin: 0 0 8px; line-height: 1.65;">Idrees Market sits in F-10/2. The shop is on Street 11A; the Google Maps pin is plus code ${NW.plusCode}.</p>
+          <p style="margin: 0 0 12px; line-height: 1.65;">Walk in any time between ${NW.hoursShort}; no appointment needed for drop-off.</p>
+          <p style="margin: 0;"><a href="${getLocationMapsDirectionsUrl(NW)}" target="_blank" rel="noopener">Get directions to New Way</a></p>
         </article>
       </div>
       <p style="margin-top:28px; font-size:16.5px; line-height:1.7; max-width:68ch;">
-        “Near me” on a phone usually means the closest counter that will take a suit without a weekday expedition. F-10 Idrees Market sits with the older New Way shop. G-15 Century Mall Plaza (basement shop 16) is Pak Way. Same care standard, different rider lists. How we actually clean — hand check, solvent, press — is the
+        “Near me” on a phone usually means the closest counter that will take a suit without a weekday expedition. For most of Islamabad that is New Way in F-10 Idrees Market — and if the market is not on your way, our rider comes to you. How we actually clean — hand check, solvent, press — is the
         <a href="/dry-cleaning-islamabad">dry cleaning Islamabad</a> page, not this finder.
       </p>
       <div class="svc-visual-card" style="margin-top:32px; max-width:720px;">${dryImg}</div>
@@ -82,7 +83,7 @@ export const MARKUP = `
       <div class="section-head">
         <div class="h-left">
           <span class="eyebrow">What to bring</span>
-          <h2>Garments both shops take every week</h2>
+          <h2>Garments we take every week</h2>
         </div>
       </div>
       <ul class="seo-checklist">
@@ -109,7 +110,7 @@ export const MARKUP = `
       },
       {
         title: 'Shop or rider',
-        text: 'Drop off at F-10 or G-15, or book free pickup in the published areas. No minimum order.',
+        text: 'Drop off at Idrees Market, F-10, or book free pickup in the published areas. No minimum order.',
       },
       {
         title: 'Dry clean',
@@ -117,7 +118,7 @@ export const MARKUP = `
       },
       {
         title: 'Collect or delivery',
-        text: 'On hangers in covers. Standard is about 24 hours for most suits; ask if you need faster.',
+        text: 'On hangers in covers. Standard is about 24 hours for most suits; same-day if we have them before 5pm.',
       },
     ],
   })}
@@ -133,9 +134,18 @@ export const MARKUP = `
       <p style="margin-top:16px; font-size:16.5px; line-height:1.7; max-width:68ch;">
         Searching for dry cleaners nearby does not mean every wear goes in the bag. Airing, a brush, and press-only cover a lot of office weeks. When solvent is the right call — shine on a lapel, a food stain, a season of dust — read
         <a href="/blog/how-often-dry-clean-suits-islamabad">how often to dry clean suits in Islamabad</a>
-        and <a href="/blog/dry-cleaning-vs-washing">dry cleaning vs washing</a>. Quotes are WhatsApp-only until a full public list is published.
+        and <a href="/blog/dry-cleaning-vs-washing">dry cleaning vs washing</a>. Per-piece prices are in the table below.
       </p>
       <div class="svc-visual-card" style="margin-top:32px; max-width:640px;">${pressImg}</div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--blue-50);">
+    <div class="container blog-prose">
+      <h2>In G-13 to G-16? Pakway Dry Cleaners, G-15 Markaz</h2>
+      <p>
+        Our sister shop <a href="/${PW.slug}">${PW.name}</a> is at ${PW.fullAddress}, open ${PW.hoursShort} daily, and picks up in ${PW.pickupAreas}. Call or WhatsApp <a href="tel:${PW.phone}">${PW.phoneDisplay}</a>.
+      </p>
     </div>
   </section>
 
@@ -146,7 +156,7 @@ export const MARKUP = `
   ${relatedLinksHtml('/dry-cleaners-near-me-islamabad')}
 
   ${quoteCtaHtml({
-    heading: 'Dry cleaners near you — F-10 or G-15',
-    text: `Walk in at New Way ${NW.hoursShort} or Pak Way ${PW.hoursShort}, or book pickup. New Way ${NW.phoneDisplay} · Pak Way ${PW.phoneDisplay}.`,
+    heading: 'Dry cleaners near you — New Way, F-10',
+    text: `Walk in at Idrees Market, open ${NW.hoursShort} daily, or book free pickup on ${NW.phoneDisplay}.`,
   })}
 `;

@@ -9,7 +9,7 @@ const c = await imp('src/seo/constants.js');
 const prices = await imp('src/content/prices.js');
 const { LANDING_PAGES } = await imp('src/content/landingPages.js');
 
-const { LOCATIONS, SITE_NAME, SITE_URL, SOCIAL_LINKS, getGoogleRating, getLocationPageUrl } = c;
+const { LOCATIONS, SITE_NAME, SITE_URL, SOCIAL_LINKS, getLocationPageUrl, googleRatingText } = c;
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
 
@@ -18,22 +18,21 @@ export function buildLlmsTxt() {
   const lines = [];
   const add = (...l) => lines.push(...l);
 
-  add(`# ${SITE_NAME} (${NW.name} and ${PW.name})`, '');
+  add(`# ${SITE_NAME} — ${NW.gbpName}`, '');
   add(
-    `> Dry cleaning, wash-and-fold laundry and steam press in Islamabad, Pakistan, with free pickup and delivery. Two shops: ${NW.name} in ${NW.areaLabel}${NW.sinceYear ? ` (serving customers since ${NW.sinceYear})` : ''} and ${PW.name} at ${PW.areaLabel}.`,
+    `> Dry cleaning, wash-and-fold laundry, steam press, sofa and carpet cleaning in Islamabad, Pakistan, with free pickup and delivery. ${NW.gbpName} is in ${NW.areaLabel}${NW.sinceYear ? `, serving customers since ${NW.sinceYear}` : ''}. Sister shop for G-13 to G-16: ${PW.name}, ${PW.areaLabel}.`,
     '',
   );
 
   add('## Locations', '');
   for (const loc of [NW, PW]) {
-    const rating = getGoogleRating(loc);
-    add(`### ${loc.name} (${loc.areaLabel})`);
+    const rating = googleRatingText(loc);
+    add(`### ${loc.gbpName} (${loc.areaLabel})${loc === PW ? ' — sister shop' : ''}`);
     add(`- Address: ${loc.fullAddress}`);
     add(`- Phone and WhatsApp: ${loc.phoneDisplay} (${loc.phone})`);
-    if (loc.phoneSecondary) add(`- Second phone: ${loc.phoneSecondaryDisplay} (${loc.phoneSecondary})`);
     add(`- Hours: ${loc.hoursLabel}`);
     if (loc.sinceYear) add(`- Since: ${loc.sinceYear}${loc.foundingDate ? ` (opened ${prices.formatLongDate(loc.foundingDate)})` : ''}`);
-    if (rating) add(`- Google rating: ${rating.ratingValue} from ${rating.reviewCount} Google reviews`);
+    if (rating) add(`- Google rating: ${rating}`);
     add(`- Free pickup and delivery areas: ${loc.pickupAreas}`);
     add(`- Shop page: ${getLocationPageUrl(loc)}`);
     add('');
@@ -41,15 +40,16 @@ export function buildLlmsTxt() {
 
   add('## Services', '');
   for (const page of LANDING_PAGES) add(`- [${page.label}](${SITE_URL}${page.path}): ${page.summary}`);
-  add(`- [All services and prices](${SITE_URL}/services): dry cleaning, wash and fold, steam press, sofa and carpet care.`);
+  add(`- [All services and prices](${SITE_URL}/services): dry cleaning, wash and fold, steam press, sofa and carpet cleaning.`);
+  add(`- [Pickup areas](${SITE_URL}/pickup-areas): every sector with free pickup.`);
   add('');
 
   add(`## Prices (${NW.name}, ${NW.areaLabel}, ${prices.PRICE_CURRENCY}, updated ${prices.PRICES_UPDATED_LABEL})`, '');
   for (const category of prices.PRICE_CATEGORIES) {
-    add(`- ${category.name}: ${category.items.map((i) => `${i.name} ${prices.formatPkr(i.price)}`).join('; ')}`);
+    add(`- ${category.name}: ${category.items.map((i) => `${i.name} ${prices.formatItemPrice(i)}`).join('; ')}`);
   }
   add('- Pickup and delivery are free.');
-  add(`- Pak Way prices may differ, call to confirm: ${PW.phoneDisplay}.`);
+  add(`- ${PW.name} uses the same price list.`);
   add(`- Full list: ${SITE_URL}/services#prices`);
   add('');
 
