@@ -120,6 +120,7 @@ h2 + h3 { margin-top: var(--s3); }
 a.shop-picker-card, a.stat-card, a.contact-mini-card, a.contact-wa-card { transition: border-color .15s; }
 a.shop-picker-card:hover, a.stat-card:hover, a.contact-mini-card:hover, a.contact-wa-card:hover { border-color: var(--blue); }
 .card h3 { margin-bottom: var(--s1); }
+.seo-cards-grid .card h2 { margin-bottom: var(--s1); font-size: 18px; line-height: 1.35; }
 
 /* ── Header and navigation ─────────────────────────────────── */
 .site-header {

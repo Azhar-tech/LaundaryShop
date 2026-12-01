@@ -8,7 +8,7 @@ function googleRatingCard(loc) {
   if (!getGoogleRating(loc)) return '';
   return `
         <article class="card">
-          <h3>Google rating</h3>
+          <h2>Google rating</h2>
           <p>
             <a href="${loc.gbpUrl}" target="_blank" rel="noopener">${googleRatingText(loc)}</a>
           </p>
@@ -92,15 +92,15 @@ export function buildLocationMarkup(loc, urls) {
     <div class="container">
       <div class="seo-cards-grid">
         <article class="card">
-          <h3>Address</h3>
+          <h2>Address</h2>
           <p>${loc.addressLine1}<br/>${loc.addressLine2}</p>
         </article>
         <article class="card">
-          <h3>Hours</h3>
+          <h2>Hours</h2>
           <p>${loc.hoursCard}<br/>Monday to Sunday</p>
         </article>
         <article class="card">
-          <h3>Pickup area</h3>
+          <h2>Pickup area</h2>
           <p>Free pickup &amp; delivery: ${loc.pickupAreas}. No minimum order. <a href="/pickup-areas">All pickup areas</a></p>
         </article>${googleRatingCard(loc)}
       </div>

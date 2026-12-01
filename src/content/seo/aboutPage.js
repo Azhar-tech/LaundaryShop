@@ -39,7 +39,7 @@ export function buildAboutMarkup() {
   const ratingCard = rating
     ? `
         <article class="card">
-          <h3>Google rating</h3>
+          <h2>Google rating</h2>
           <p><a href="${NW.gbpUrl}" target="_blank" rel="noopener">${googleRatingText(NW)}</a></p>
         </article>`
     : '';
@@ -60,11 +60,11 @@ export function buildAboutMarkup() {
     <div class="container">
       <div class="seo-cards-grid">
         <article class="card">
-          <h3>Since ${NW.sinceYear}</h3>
+          <h2>Since ${NW.sinceYear}</h2>
           <p>${NW.name} opened on ${formatLongDate(NW.foundingDate)} at ${NW.addressLine1}, ${NW.areaLabel}.</p>
         </article>
         <article class="card">
-          <h3>Open every day</h3>
+          <h2>Open every day</h2>
           <p><a href="/${NW.slug}">${NW.name}</a> in F-10 is open ${hoursToWords(NW)}, Monday to Sunday.</p>
         </article>${ratingCard}
       </div>

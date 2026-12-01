@@ -42,15 +42,15 @@ export const PAKWAY_MARKUP = `
     <div class="container">
       <div class="seo-cards-grid">
         <article class="card">
-          <h3>Address</h3>
+          <h2>Address</h2>
           <p>${PW.addressLine1}<br/>${PW.addressLine2}</p>
         </article>
         <article class="card">
-          <h3>Hours</h3>
+          <h2>Hours</h2>
           <p>${PW.hoursCard}<br/>Monday to Sunday</p>
         </article>
         <article class="card">
-          <h3>Phone &amp; WhatsApp</h3>
+          <h2>Phone &amp; WhatsApp</h2>
           <p><a href="tel:${PW.phone}">${PW.phoneDisplay}</a><br/><a href="${WA}" target="_blank" rel="noopener">Message on WhatsApp</a></p>
         </article>
       </div>
