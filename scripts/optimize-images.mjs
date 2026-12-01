@@ -35,22 +35,6 @@ async function writeLogo() {
   console.log(`logo.webp ${buf.length} bytes q${quality}`);
 }
 
-async function writeOg() {
-  const src = path.join(pub, 'SteamPress.webp');
-  const { buf, quality } = await fitUnder(
-    (q) =>
-      sharp(src)
-        .resize(1200, 630, { fit: 'cover', position: 'centre' })
-        .webp({ quality: q })
-        .toBuffer(),
-    150 * 1024,
-    72,
-  );
-  const dest = path.join(pub, 'og-default.webp');
-  fs.writeFileSync(dest, buf);
-  console.log(`og-default.webp ${buf.length} bytes q${quality} 1200x630`);
-}
-
 async function capPublicWebp(maxWidth = 1600) {
   const skip = new Set(['logo.webp', 'og-default.webp']);
   for (const name of fs.readdirSync(pub)) {
@@ -75,5 +59,4 @@ async function capPublicWebp(maxWidth = 1600) {
 }
 
 await writeLogo();
-await writeOg();
 await capPublicWebp();

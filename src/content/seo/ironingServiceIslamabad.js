@@ -14,16 +14,16 @@ const NW = LOCATIONS.newWay;
 
 const pressImg = landingImg({
   src: '/SteamPress.webp',
-  alt: 'Steam press and ironing of office shirts in Islamabad',
-  width: 1536,
-  height: 1024,
+  alt: 'Clothes being steam pressed at New Way Dry Cleaners, F-10 Islamabad',
+  width: 1008,
+  height: 657,
 });
 
 const dryImg = landingImg({
   src: '/dryCleaning.webp',
-  alt: 'Shirts and suits in protective covers on a garment rail',
-  width: 780,
-  height: 515,
+  alt: 'Embroidered outfits hanging in clear garment covers at New Way Dry Cleaners, F-10 Islamabad',
+  width: 603,
+  height: 452,
 });
 
 /** SEO landing: ironing / steam press Islamabad */

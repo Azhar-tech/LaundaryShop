@@ -16,9 +16,9 @@ const PW = LOCATIONS.pakway;
 
 const shopImg = landingImg({
   src: '/WashandFold.webp',
-  alt: 'Folded linen stacked on shelves beside a rail of pressed garments',
-  width: 760,
-  height: 502,
+  alt: 'Shirts on hangers and folded clothes on the shelves at New Way Dry Cleaners, F-10 Islamabad',
+  width: 1200,
+  height: 1167,
 });
 
 const sofaImg = landingImg({

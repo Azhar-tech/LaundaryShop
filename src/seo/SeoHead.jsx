@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { DEFAULT_LOCALE, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from './constants.js';
+import { DEFAULT_LOCALE, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_NAME, SITE_URL } from './constants.js';
 
 /**
  * @param {object} props
@@ -35,6 +35,7 @@ export function SeoHead({
       ? ogImage
       : `${SITE_URL}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`
     : DEFAULT_OG_IMAGE;
+  const imageAlt = ogImageAlt || (ogImage ? '' : DEFAULT_OG_IMAGE_ALT);
   const fullTitle = exactTitle || (title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`);
 
   return (
@@ -58,14 +59,14 @@ export function SeoHead({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={image} />
-      {ogImageAlt ? <meta property="og:image:alt" content={ogImageAlt} /> : null}
+      {imageAlt ? <meta property="og:image:alt" content={imageAlt} /> : null}
       <meta property="og:locale" content={DEFAULT_LOCALE.replace('_', '-')} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
-      {ogImageAlt ? <meta name="twitter:image:alt" content={ogImageAlt} /> : null}
+      {imageAlt ? <meta name="twitter:image:alt" content={imageAlt} /> : null}
     </Helmet>
   );
 }
