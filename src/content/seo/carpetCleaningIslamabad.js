@@ -13,7 +13,6 @@ import { CARPET_EXAMPLE, formatPkr, getPriceItem } from '../prices.js';
 const NW = LOCATIONS.newWay;
 const RATE = getPriceItem('carpet', 'per-sq-ft').price;
 const EX_SQFT = CARPET_EXAMPLE.widthFt * CARPET_EXAMPLE.lengthFt;
-const P = 'style="margin-top:14px; font-size:16.5px; line-height:1.7;"';
 
 /** "A 10 × 12 ft rug (120 sq ft) is about Rs. 3,000" — computed from the price list. */
 export const CARPET_EXAMPLE_TEXT = `A ${CARPET_EXAMPLE.widthFt} × ${CARPET_EXAMPLE.lengthFt} ft rug (${EX_SQFT} sq ft) is about ${formatPkr(EX_SQFT * RATE)}.`;
@@ -30,12 +29,12 @@ export const CARPET_MARKUP = `
   <section class="page-hero">
     <div class="container">
       ${breadcrumbHtml('Carpet cleaning')}
-      <span class="eyebrow" style="margin-bottom:14px">Carpet cleaning Islamabad</span>
+      <span class="eyebrow">Carpet cleaning Islamabad</span>
       <h1>Carpet cleaning and rug washing in Islamabad</h1>
       <p class="lede">
         We pick your carpet up, shampoo it at our F-10 shop, dry it in the sun and deliver it back. From ${formatPkr(RATE)} per sq ft. ${CARPET_EXAMPLE_TEXT} Pickup and delivery are free.
       </p>
-      <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
+      <div class="actions">
         <a class="btn btn-primary" ${BOOKING_ATTRS}>Book pickup</a>
         <a class="btn btn-ghost" href="#prices">See carpet prices</a>
       </div>
@@ -46,17 +45,17 @@ export const CARPET_MARKUP = `
 
   <section class="section">
     <div class="container">
-      <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap:48px; align-items:center;">
+      <div class="split">
         <div>
           <span class="eyebrow">Worked out by size</span>
-          <h2 style="margin-top:14px">How to work out the price</h2>
-          <p style="margin-top:18px; font-size:16.5px; line-height:1.7;">
+          <h2>How to work out the price</h2>
+          <p>
             Measure the length and the width in feet and multiply them. That is the area in square feet. Multiply by ${formatPkr(RATE)} and you have the starting price. ${CARPET_EXAMPLE_TEXT} A 6 × 9 ft rug (54 sq ft) works out at about ${formatPkr(54 * RATE)}.
           </p>
-          <p ${P}>
+          <p>
             Not sure of the size? Send a photo with a tape measure along one edge, or just tell the rider — we measure before we wash and confirm the price on WhatsApp.
           </p>
-          <p ${P}>
+          <p>
             Wool, silk and hand-knotted rugs are quoted after inspection. Their dyes and backing need checking first, and some need a gentler wash that takes more time.
           </p>
         </div>
@@ -85,7 +84,7 @@ export const CARPET_MARKUP = `
     ],
   })}
 
-  <section class="section" style="background: var(--blue-50);">
+  <section class="section section-alt">
     <div class="container blog-prose">
       <h2>Why we wash carpets at the shop, not on your floor</h2>
       <p>

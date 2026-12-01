@@ -8,11 +8,11 @@ import { useState } from 'react';
  *   <div class="map-frame" data-map-embed="URL" data-map-title="…" data-map-address="…"></div>
  * and PageContent swaps it for this component.
  */
-export function MapOnTap({ embed, title, address, className = 'map-frame', style }) {
+export function MapOnTap({ embed, title, address, className = 'map-frame' }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={className} style={style}>
+    <div className={className}>
       {open ? (
         <iframe title={title} src={embed} referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       ) : (

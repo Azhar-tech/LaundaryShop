@@ -20,7 +20,8 @@ function BarLink({ href, label, ariaLabel, kind, external }) {
   );
 }
 
-export function StickyContactBar() {
+/** @param {{ hidden?: boolean }} props hidden while the homepage hero button is on screen */
+export function StickyContactBar({ hidden = false }) {
   const { pathname } = useLocation();
   if (pathname === '/404' || !KNOWN_PATHS.has(pathname)) return null;
 
@@ -40,7 +41,7 @@ export function StickyContactBar() {
   );
 
   return (
-    <nav className="sticky-contact-bar" aria-label="Quick contact">
+    <nav className={`sticky-contact-bar${hidden ? ' is-hidden' : ''}`} aria-label="Quick contact">
       {links}
     </nav>
   );

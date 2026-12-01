@@ -28,7 +28,7 @@ export const post = {
   <section class="page-hero">
     <div class="container">
       <p class="blog-breadcrumb"><a href="/">Home</a> · <a href="/blog">Blog</a> · Pickup areas</p>
-      <span class="eyebrow" style="margin-bottom:14px">Service areas</span>
+      <span class="eyebrow">Service areas</span>
       <h1>Laundry pickup areas in Islamabad — F10, G15 &amp; twin cities</h1>
       ${blogMetaHtml({ publishedAt: '2026-03-05', updatedAt: '2026-12-01', readMinutes: 6 })}
       <p class="lede">

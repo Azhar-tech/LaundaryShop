@@ -17,9 +17,9 @@ export function buildRelatedPostsHtml(currentSlug, limit = 3) {
   const related = BLOG_POSTS.filter((p) => p.slug !== currentSlug).slice(0, limit);
   if (!related.length) return '';
   return `
-  <section class="section" style="padding-top:0;">
+  <section class="section section-flush">
     <div class="container">
-      <h2 style="margin-bottom:24px;font-size:clamp(22px,2.5vw,28px);">Related articles</h2>
+      <h2>Related articles</h2>
       <div class="blog-grid">
         ${related.map((p) => blogCard(p, 3)).join('\n')}
       </div>
@@ -30,9 +30,9 @@ export function buildRelatedPostsHtml(currentSlug, limit = 3) {
 export const BLOG_INDEX_MARKUP = `
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow" style="margin-bottom:14px">Blog</span>
+      <span class="eyebrow">Blog</span>
       <h1>Laundry &amp; dry cleaning tips for Islamabad</h1>
-      <p class="lede" style="max-width:52ch">
+      <p class="lede">
         Practical guides on pickup laundry, dry cleaning, and caring for everyday and formal wear — from the team at New Way Dry Cleaners, F-10.
       </p>
     </div>

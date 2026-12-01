@@ -23,7 +23,7 @@ export default function BlogPost() {
           <div className="container">
             <h1>Post not found</h1>
             <p className="lede">That article may have moved or the link is incorrect.</p>
-            <p style={{ marginTop: 24 }}>
+            <p className="actions">
               <Link className="btn btn-primary" to="/blog">Back to blog</Link>
             </p>
           </div>

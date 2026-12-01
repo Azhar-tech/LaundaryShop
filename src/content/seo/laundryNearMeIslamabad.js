@@ -13,7 +13,6 @@ import { formatPkr, getPriceItem } from '../prices.js';
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
 
-const CARD = 'padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg);';
 
 const shopImg = landingImg({
   src: '/WashandFold.webp',
@@ -35,12 +34,12 @@ export const MARKUP = `
   <section class="page-hero">
     <div class="container">
       ${breadcrumbHtml('Laundry near me')}
-      <span class="eyebrow" style="margin-bottom:14px">Near you · Islamabad</span>
+      <span class="eyebrow">Near you · Islamabad</span>
       <h1>Laundry near you — New Way F-10 and Pakway G-15</h1>
       <p class="lede">
         <strong>New Way</strong> is your laundry shop in F-10/2 Idrees Market, open ${NW.hoursShort} every day. Walk in, or book free doorstep pickup for wash &amp; fold — no minimum order. In G-13 to G-16, our sister shop <a href="/${PW.slug}">${PW.name}</a> in G-15 Markaz is closer.
       </p>
-      <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
+      <div class="actions">
         <a class="btn btn-primary" href="${PRIMARY_WHATSAPP_HREF}" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
         <a class="btn btn-ghost" href="/laundry-service-islamabad">Wash &amp; fold details</a>
       </div>
@@ -54,27 +53,27 @@ export const MARKUP = `
           <span class="eyebrow">Your nearest counter</span>
           <h2>Pick a shop by map, or book the rider that already covers you</h2>
         </div>
-        <p class="lede" style="max-width:46ch">Walk-in hours at New Way: ${NW.hoursShort}, every day including Sundays.</p>
+        <p class="lede">Walk-in hours at New Way: ${NW.hoursShort}, every day including Sundays.</p>
       </div>
       <div class="seo-cards-grid">
-        <article style="${CARD}">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">${NW.name} — F-10</h3>
-          <p style="margin: 0 0 12px; line-height: 1.65;">${NW.fullAddress}</p>
-          <p style="margin: 0 0 12px; line-height: 1.65;">Phone / WhatsApp <a href="tel:${NW.phone}">${NW.phoneDisplay}</a>. Pickup: ${NW.pickupAreas}.</p>
-          <p style="margin: 0;"><a href="/new-way-dry-cleaners-f10">Shop page with map and directions</a></p>
+        <article class="card">
+          <h3>${NW.name} — F-10</h3>
+          <p>${NW.fullAddress}</p>
+          <p>Phone / WhatsApp <a href="tel:${NW.phone}">${NW.phoneDisplay}</a>. Pickup: ${NW.pickupAreas}.</p>
+          <p><a href="/new-way-dry-cleaners-f10">Shop page with map and directions</a></p>
         </article>
-        <article style="${CARD}">
-          <h3 style="font-size: 18px; margin-bottom: 10px;">Free pickup instead</h3>
-          <p style="margin: 0 0 12px; line-height: 1.65;">Not near Idrees Market? Our rider collects from your door in ${NW.pickupAreas}, with no minimum order.</p>
-          <p style="margin: 0 0 12px; line-height: 1.65;">Send your sector and a time window on WhatsApp.</p>
-          <p style="margin: 0;"><a href="/pickup-areas">See every pickup area</a> · <a href="${getLocationMapsDirectionsUrl(NW)}" target="_blank" rel="noopener">Directions</a></p>
+        <article class="card">
+          <h3>Free pickup instead</h3>
+          <p>Not near Idrees Market? Our rider collects from your door in ${NW.pickupAreas}, with no minimum order.</p>
+          <p>Send your sector and a time window on WhatsApp.</p>
+          <p><a href="/pickup-areas">See every pickup area</a> · <a href="${getLocationMapsDirectionsUrl(NW)}" target="_blank" rel="noopener">Directions</a></p>
         </article>
       </div>
-      <p style="margin-top:28px; font-size:16.5px; line-height:1.7; max-width:68ch;">
+      <p>
         If you are standing in a markaz with a bag, walk in at Idrees Market. If you are at home, you do not need a laundromat. WhatsApp New Way with your sector and the rider comes to you. On the edge of a sector? Send the pin — we will not make you guess. The method itself (sort, wash, fold) is written on
         <a href="/laundry-service-islamabad">wash &amp; fold pickup in Islamabad</a>.
       </p>
-      <div class="svc-visual-card" style="margin-top:32px; max-width:720px;">${shopImg}</div>
+      <div class="svc-visual-card media-narrow">${shopImg}</div>
     </div>
   </section>
 
@@ -111,25 +110,25 @@ export const MARKUP = `
     <div class="container">
       <div class="blog-promo-box">
         <p class="blog-promo-box-title">Blanket wash — the published offer</p>
-        <p style="margin:0 0 12px; line-height:1.65;">
+        <p>
           If you are searching laundry near you because winter bedding is in a pile: <strong>${formatPkr(getPriceItem('blanket-quilt', 'blanket').price)} a blanket, fifth free</strong>.
           See <a href="/blanket-quilt-cleaning-islamabad">blanket and razai cleaning</a>, then message New Way.
         </p>
       </div>
       <h2>Laundromat, dhobi, or a shop with a rider?</h2>
-      <p style="margin-top:16px; font-size:16.5px; line-height:1.7; max-width:68ch;">
+      <p>
         A laundromat means you carry the weight and wait. A traditional dhobi may not send a tagged receipt or a WhatsApp slot. We sit in the middle: a fixed shop you can visit, plus free pickup for wash and fold. Compare the trade-offs in
         <a href="/blog/wash-and-fold-vs-laundromat-islamabad">wash &amp; fold vs laundromat in Islamabad</a>.
         Street-level coverage is on the <a href="/pickup-areas">pickup areas page</a>.
       </p>
-      <p style="margin-top:14px; font-size:16.5px; line-height:1.7; max-width:68ch;">
+      <p>
         Need solvent care instead of wash? Switch to <a href="/dry-cleaners-near-me-islamabad">dry cleaners near me</a> for the same address, or the service write-up at <a href="/dry-cleaning-islamabad">dry cleaning for suits, sarees and bridal</a>. Ironing-only is <a href="/ironing-service-islamabad">steam press pickup</a>. Per-piece prices are in the table below.
       </p>
-      <div class="svc-visual-card" style="margin-top:32px; max-width:640px;">${sofaImg}</div>
+      <div class="svc-visual-card media-narrow">${sofaImg}</div>
     </div>
   </section>
 
-  <section class="section" style="background: var(--blue-50);">
+  <section class="section section-alt">
     <div class="container blog-prose">
       <h2>In G-13 to G-16? Pakway Dry Cleaners, G-15 Markaz</h2>
       <p>

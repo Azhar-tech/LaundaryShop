@@ -12,7 +12,6 @@ import { formatPkr, getPriceItem } from '../prices.js';
 const NW = LOCATIONS.newWay;
 const price = (itemId) => formatPkr(getPriceItem('sofa', itemId).price);
 const SOFA_WA = getWhatsAppUrl(NW, "Hi, I'd like to book sofa cleaning at home. My area is: ");
-const P = 'style="margin-top:14px; font-size:16.5px; line-height:1.7;"';
 
 const sofaImg = landingImg({
   src: '/sofaCleaning.webp',
@@ -26,12 +25,12 @@ export const SOFA_MARKUP = `
   <section class="page-hero">
     <div class="container">
       ${breadcrumbHtml('Sofa cleaning')}
-      <span class="eyebrow" style="margin-bottom:14px">Sofa cleaning Islamabad</span>
+      <span class="eyebrow">Sofa cleaning Islamabad</span>
       <h1>Sofa cleaning in Islamabad — done at your home</h1>
       <p class="lede">
         Our team comes to your home with a steam and shampoo extraction machine and cleans the sofa where it stands. From ${price('per-seat')} a seat (minimum 4 seats), a 5-seater set ${price('five-seater')}. Send a photo on WhatsApp and we confirm the price before we come.
       </p>
-      <div style="display:flex; gap:10px; margin-top:24px; flex-wrap:wrap">
+      <div class="actions">
         <a class="btn btn-primary" href="${SOFA_WA}" target="_blank" rel="noopener">Book sofa cleaning on WhatsApp</a>
         <a class="btn btn-ghost" href="#prices">See sofa prices</a>
       </div>
@@ -42,18 +41,18 @@ export const SOFA_MARKUP = `
 
   <section class="section">
     <div class="container">
-      <div style="display:grid; grid-template-columns: 1fr 1.1fr; gap:48px; align-items:center;">
+      <div class="split">
         <div class="svc-visual-card">${sofaImg}</div>
         <div>
           <span class="eyebrow">At your home</span>
-          <h2 style="margin-top:14px">What happens when we clean your sofa</h2>
-          <p style="margin-top:18px; font-size:16.5px; line-height:1.7;">
+          <h2>What happens when we clean your sofa</h2>
+          <p>
             A fabric sofa holds more than it shows: dust, sweat, food crumbs, pet hair and the grey film that builds up on the arms and the front of the seats. Vacuuming lifts the surface; it does not reach what has soaked into the foam. Extraction does.
           </p>
-          <p ${P}>
+          <p>
             We start by vacuuming every seat, back and cushion. Marks such as tea, food and everyday grime are pre-treated by hand. Then the machine sprays a hot cleaning solution into the fabric and pulls it straight back out, with the dirt, in the same pass. Where a seat is very soiled we go over it again with shampoo and a soft brush before the final rinse-and-extract.
           </p>
-          <p ${P}>
+          <p>
             Because the water is pulled back out, the fabric is left damp, not wet. Nothing leaves your house and there is no week without a sofa.
           </p>
         </div>
@@ -81,7 +80,7 @@ export const SOFA_MARKUP = `
     ],
   })}
 
-  <section class="section" style="background: var(--blue-50);">
+  <section class="section section-alt">
     <div class="container blog-prose">
       <h2>What we clean</h2>
       <ul class="seo-checklist">

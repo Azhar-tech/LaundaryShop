@@ -13,19 +13,19 @@ export function blogBookCtaHtml({ highlight = 'newWay' } = {}) {
 
   // New Way always leads; 'both' adds the one-line Pakway mention for G-13 to G-16 readers.
   const shopLines = [
-    `<p style="margin-top:14px;font-size:15px;">WhatsApp <a href="${nwWa}" target="_blank" rel="noopener">${NW.phoneDisplay}</a> (New Way F-10) or <a ${book}>book pickup on WhatsApp</a>.</p>`,
+    `<p>WhatsApp <a href="${nwWa}" target="_blank" rel="noopener">${NW.phoneDisplay}</a> (New Way F-10) or <a ${book}>book pickup on WhatsApp</a>.</p>`,
     highlight === 'both'
-      ? `<p style="margin-top:8px;font-size:15px;">Live in G-13 to G-16? WhatsApp our sister shop <a href="${pwWa}" target="_blank" rel="noopener">${PW.name}</a> on ${PW.phoneDisplay}.</p>`
+      ? `<p>Live in G-13 to G-16? WhatsApp our sister shop <a href="${pwWa}" target="_blank" rel="noopener">${PW.name}</a> on ${PW.phoneDisplay}.</p>`
       : '',
   ].join('');
 
   return `
-  <section class="section" style="padding-top:0;">
+  <section class="section section-flush">
     <div class="container">
-      <div class="cta" style="margin-top:32px;">
+      <div class="cta">
         <div>
-          <h2 style="margin-top:6px">Ready to book pickup?</h2>
-          <p style="margin-top:14px">Free collection across our <a href="/pickup-areas">Islamabad pickup areas</a> — no minimum order.</p>
+          <h2>Ready to book pickup?</h2>
+          <p>Free collection across our <a href="/pickup-areas">Islamabad pickup areas</a> — no minimum order.</p>
           ${shopLines}
         </div>
         <div class="cta-actions">
@@ -53,7 +53,7 @@ export function blogServiceLinksHtml({ lead, paths }) {
     links.length > 2 ? `${links.slice(0, -1).join(', ')} and ${links[links.length - 1]}` : links.join(' and ');
 
   return `
-  <section class="section" style="padding-top:0;">
+  <section class="section section-flush">
     <div class="container blog-prose">
       <h2>Related services</h2>
       <p>${lead} ${list}.</p>

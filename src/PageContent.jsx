@@ -1,7 +1,6 @@
 import { Fragment, useMemo } from 'react';
 import parse, { attributesToProps, domToReact } from 'html-react-parser';
 import { Link } from 'react-router-dom';
-import { LivingPhoto } from './components/LivingPhoto.jsx';
 import { MapOnTap } from './components/MapOnTap.jsx';
 import { PriceNote } from './components/PriceNote.jsx';
 
@@ -41,21 +40,16 @@ export function PageContent({ html, slots }) {
   const options = {
     replace(domNode) {
       if (domNode.type !== 'tag') return undefined;
-      if (domNode.name === 'div' && domNode.attribs?.class?.split(' ').includes('svc-visual-card')) {
-        return <LivingPhoto {...attributesToProps(domNode.attribs)}>{domToReact(domNode.children, options)}</LivingPhoto>;
-      }
       if (domNode.name === 'div' && domNode.attribs && 'data-price-note' in domNode.attribs) {
         return <PriceNote />;
       }
       if (domNode.name === 'div' && domNode.attribs?.['data-map-embed']) {
-        const { style } = attributesToProps(domNode.attribs);
         return (
           <MapOnTap
             embed={domNode.attribs['data-map-embed']}
             title={domNode.attribs['data-map-title']}
             address={domNode.attribs['data-map-address']}
             className={domNode.attribs.class}
-            style={style}
           />
         );
       }

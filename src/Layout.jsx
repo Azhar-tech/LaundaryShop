@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LOCATIONS,
@@ -11,17 +11,12 @@ import {
 } from './seo/constants.js';
 import { useAnalytics } from './analytics.js';
 import { StickyContactBar } from './StickyContactBar.jsx';
-import { ScrollProgress } from './motion/ScrollProgress.jsx';
-import { CursorFollower } from './motion/CursorFollower.jsx';
+import { HeroCtaContext } from './heroCta.js';
 import { LANDING_PAGES, PICKUP_AREAS_PATH } from './content/landingPages.js';
 
 const NW = LOCATIONS.newWay;
 const PW = LOCATIONS.pakway;
 const BOOKING_URL = getBookingUrl();
-
-const DevSiteTweaks = import.meta.env.DEV
-  ? lazy(() => import('./tweak/SiteTweaks.jsx'))
-  : null;
 
 function LogoMark() {
   return (
@@ -29,8 +24,8 @@ function LogoMark() {
       <img
         src="/logo.webp"
         alt="LaundryCare.pk — New Way Dry Cleaners and Steam Press, F-10 Islamabad"
-        width="440"
-        height="104"
+        width="312"
+        height="208"
         decoding="async"
       />
     </span>
@@ -108,20 +103,8 @@ function NavLinkItem({ to, label, end, drawer = false }) {
           .join(' ')
       }
     >
-      <span className="nav-roll">
-        <span>{label}</span>
-      </span>
+      {label}
     </NavLink>
-  );
-}
-
-/** Tweaks panel is DEV-only. Production builds DCE this branch. */
-function ClientOnlyTweaks() {
-  if (!import.meta.env.DEV || !DevSiteTweaks) return null;
-  return (
-    <Suspense fallback={null}>
-      <DevSiteTweaks />
-    </Suspense>
   );
 }
 
@@ -129,6 +112,9 @@ export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   useAnalytics();
+  // null until the homepage hero reports in, so the extra booking buttons start hidden there.
+  const [heroCtaVisible, setHeroCtaVisible] = useState(null);
+  const hideExtraBooking = location.pathname === '/' && heroCtaVisible !== false;
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -151,10 +137,8 @@ export function Layout() {
   }, [menuOpen]);
 
   return (
-    <>
-      <ScrollProgress />
-      <CursorFollower />
-      <header className="site-header">
+    <HeroCtaContext.Provider value={setHeroCtaVisible}>
+      <header className={`site-header${location.pathname === '/' ? ' is-home' : ''}`}>
         <div className="container nav">
           <Link className="logo" to="/" aria-label="LaundryCare.pk — Home">
             <LogoMark />
@@ -207,7 +191,7 @@ export function Layout() {
               </svg>
               {NW.phoneDisplay}
             </a>
-            <BookingLink className="btn btn-primary nav-book-btn">
+            <BookingLink className={`btn btn-primary nav-book-btn${hideExtraBooking ? ' is-hidden' : ''}`}>
               Book pickup
               <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 5l7 7-7 7" />
@@ -276,10 +260,10 @@ export function Layout() {
                   <span className="b">New Way Dry Cleaners</span>
                 </span>
               </Link>
-              <p className="blurb" style={{ marginTop: '18px' }}>
+              <p className="blurb">
                 {`Dry cleaning, laundry & steam press at ${NW.areaLabel}, Islamabad, since ${NW.sinceYear}. Free pickup, no minimum order.`}
               </p>
-              <div className="foot-social" style={{ marginTop: '18px' }}>
+              <div className="foot-social">
                 <a href={getWhatsAppUrl(NW)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp New Way">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.34 11.892-11.894 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.017-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z" />
@@ -400,8 +384,7 @@ export function Layout() {
         </div>
       </footer>
 
-      <StickyContactBar />
-      <ClientOnlyTweaks />
-    </>
+      <StickyContactBar hidden={hideExtraBooking} />
+    </HeroCtaContext.Provider>
   );
 }

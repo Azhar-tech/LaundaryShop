@@ -42,7 +42,7 @@ export const post = {
   <section class="page-hero">
     <div class="container">
       <p class="blog-breadcrumb"><a href="/">Home</a> · <a href="/blog">Blog</a> · Dry cleaning suits</p>
-      <span class="eyebrow" style="margin-bottom:14px">Dry cleaning</span>
+      <span class="eyebrow">Dry cleaning</span>
       <h1>How often should you dry clean suits in Islamabad?</h1>
       ${blogMetaHtml({ publishedAt: PUBLISHED, updatedAt: CONTENT_UPDATED, readMinutes: READ_MINUTES })}
       <p class="lede">
