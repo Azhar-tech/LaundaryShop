@@ -8,7 +8,6 @@ import {
   getWhatsAppProfileUrl,
 } from './constants.js';
 import { PRICE_SHOP_ID, getPriceRangeLabel } from '../content/prices.js';
-import { REVIEWS } from '../content/reviews.js';
 
 const DAYS_ALL = [
   'Monday',
@@ -45,7 +44,8 @@ function getSameAsUrls(loc) {
 
 /**
  * DryCleaningOrLaundry node for one shop, built only from LOCATIONS (the GBP details).
- * Never carries aggregateRating: Google treats self-published ratings as self-serving.
+ * Never carries review or aggregateRating markup: Google treats self-published reviews and
+ * ratings as self-serving. Reviews and the score are visible page text only.
  * Pakway gets no Offer, price or priceRange until its prices are confirmed.
  *
  * @param {'newWay' | 'pakway'} locationId
@@ -122,16 +122,6 @@ export function getLocationJsonLd(locationId) {
   if (sameAs) node.sameAs = sameAs;
   if (loc.gbpUrl) node.hasMap = loc.gbpUrl;
 
-  // Review markup mirrors the reviews shown on the F-10 page. New Way only.
-  if (isPriceShop && REVIEWS.length) {
-    node.review = REVIEWS.map((review) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: review.author },
-      reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 1 },
-      reviewBody: review.text,
-    }));
-  }
-
   return node;
 }
 
@@ -170,8 +160,6 @@ export function getOrganizationNode() {
 export function getOrganizationJsonLd() {
   const shop = getLocationJsonLd('newWay');
   delete shop['@context'];
-  // Review markup stays on the shop page, where the reviews are shown.
-  delete shop.review;
   return {
     '@context': 'https://schema.org',
     '@graph': [getOrganizationNode(), shop],

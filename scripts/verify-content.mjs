@@ -259,21 +259,16 @@ for (const route of getPrerenderPaths()) {
     if (!/Rs\. \d/.test(text)) fail(`${route} shows no price from the price list`);
   }
 
-  // Reviews: shown on home and F-10 (below the FAQ); Review markup on F-10 only.
+  // Reviews: visible on home and F-10 (below the FAQ). No review markup anywhere.
   if (route === '/' || route === `/${NW.slug}`) {
     if (REVIEWS.length) {
       if (!text.includes(`What customers say about ${NW.name}`)) fail(`${route} missing reviews heading`);
-            if (!text.includes(c.googleRatingText(NW))) fail(`${route} missing "${c.googleRatingText(NW)}"`);
+      if (!text.includes(c.googleRatingText(NW))) fail(`${route} missing "${c.googleRatingText(NW)}"`);
       for (const r of REVIEWS) if (!text.includes(r.text)) fail(`${route} review not visible: ${r.author}`);
       if (html.indexOf('id="reviews"') < html.indexOf('id="faq')) fail(`${route} reviews are above the FAQ`);
     }
   }
-  if (route === `/${NW.slug}` && REVIEWS.length) {
-    const reviewNodes = findAll(blocks, 'Review');
-    if (reviewNodes.length !== REVIEWS.length) fail(`${route} has ${reviewNodes.length} Review nodes, want ${REVIEWS.length}`);
-  } else if (types.has('Review')) {
-    fail(`${route} emits Review markup`);
-  }
+  if (['Review', 'AggregateRating', 'Rating'].some((t) => types.has(t))) fail(`${route} emits review/rating markup`);
 
   // Internal links.
   const mainHtml = html.slice(html.indexOf('</header>'), html.indexOf('<footer'));

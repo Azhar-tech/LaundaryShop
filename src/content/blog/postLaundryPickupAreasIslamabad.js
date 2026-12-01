@@ -1,4 +1,4 @@
-import { blogBookCtaHtml, blogServiceLinksHtml } from './blogCta.js';
+import { blogBookCtaHtml, blogServiceLinksHtml, blogMetaHtml } from './blogCta.js';
 import { LOCATIONS } from '../../seo/constants.js';
 import { formatPkr, getPriceItem } from '../prices.js';
 
@@ -30,7 +30,7 @@ export const post = {
       <p class="blog-breadcrumb"><a href="/">Home</a> · <a href="/blog">Blog</a> · Pickup areas</p>
       <span class="eyebrow" style="margin-bottom:14px">Service areas</span>
       <h1>Laundry pickup areas in Islamabad — F10, G15 &amp; twin cities</h1>
-      <p class="lede blog-meta">Published 5 March 2026 · Updated 19 November 2026 · ${6} min read</p>
+      ${blogMetaHtml({ publishedAt: '2026-03-05', updatedAt: '2026-12-01', readMinutes: 6 })}
       <p class="lede">
         <strong>Laundry pickup in Islamabad</strong> should not mean guessing whether a rider will reach your sector. LaundryCare.pk runs two shops — <strong>New Way</strong> and <strong>${PW.name}</strong> — with routes built around where each storefront already serves walk-in customers.
       </p>

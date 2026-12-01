@@ -1,4 +1,5 @@
-import { blogBookCtaHtml, blogServiceLinksHtml } from './blogCta.js';
+import { blogBookCtaHtml, blogServiceLinksHtml, blogMetaHtml } from './blogCta.js';
+import { getBookingUrl } from '../../seo/constants.js';
 
 export const post = {
   slug: 'dry-cleaning-vs-washing',
@@ -22,7 +23,7 @@ export const post = {
       <p class="blog-breadcrumb"><a href="/">Home</a> · <a href="/blog">Blog</a> · Dry cleaning vs. washing</p>
       <span class="eyebrow" style="margin-bottom:14px">Garment care</span>
       <h1>Dry Cleaning vs. Washing: Which Is Better for Your Clothes?</h1>
-      <p class="lede blog-meta">Published 29 October 2026 · Updated 19 November 2026 · 6 min read</p>
+      ${blogMetaHtml({ publishedAt: '2026-10-29', updatedAt: '2026-12-01', readMinutes: 6 })}
       <p class="lede">
         Almost everyone has stood over a favourite shirt or a wedding outfit wondering whether it can go in the washing machine or needs to be taken to a cleaner. The honest answer is that neither method is better in every situation. The right choice depends on the fabric, the construction of the garment, and the kind of dirt you are trying to remove. This guide explains <strong>dry cleaning vs washing</strong> in plain terms so you can protect your clothes and make confident decisions.
       </p>
@@ -154,7 +155,7 @@ export const post = {
         <li><strong>Fabric-aware handling.</strong> Different garments are treated differently instead of one setting for everything.</li>
         <li><strong>Stain attention.</strong> Stains can be assessed and pre-treated before cleaning.</li>
         <li><strong>A neat finish.</strong> Pressing and careful packing help clothes arrive ready to wear.</li>
-        <li><strong>Convenience.</strong> Pickup and delivery means you do not need to travel. Learn more about the <a href="/blog/laundry-pickup-areas-islamabad-f10-g15">areas we cover</a> or <a href="/contact">book a pickup</a>.</li>
+        <li><strong>Convenience.</strong> Pickup and delivery means you do not need to travel. Learn more about the <a href="/blog/laundry-pickup-areas-islamabad-f10-g15">areas we cover</a> or <a href="${getBookingUrl()}" target="_blank" rel="noopener">book a pickup</a>.</li>
       </ul>
       <p>
         If you are still weighing up options, our article on <a href="/blog/wash-and-fold-vs-laundromat-islamabad">wash and fold vs laundromat</a> and our guide to <a href="/blog/how-often-dry-clean-suits-islamabad">how often to dry clean suits</a> may help.
