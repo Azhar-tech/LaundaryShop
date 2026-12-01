@@ -55,12 +55,13 @@ export function HomeHero() {
 
         <div className="hero-photo">
           <img
-            src="/SteamPress.webp"
-            srcSet="/SteamPress-800.webp 800w, /SteamPress.webp 1536w"
-            sizes="(max-width: 860px) 100vw, 560px"
-            alt="Steam iron pressing a navy garment beside a rail of pressed shirts"
-            width="1536"
-            height="1024"
+            src="/new-way-shop-pressing.webp"
+            srcSet="/new-way-shop-pressing-800.webp 800w, /new-way-shop-pressing-1000.webp 1000w, /new-way-shop-pressing.webp 1599w"
+            // The desktop frame crops this wide photo, so it needs about 970px of image, not just the frame width.
+            sizes="(max-width: 860px) 100vw, 970px"
+            alt="A staff member pressing clothes at New Way Dry Cleaners, F-10 Islamabad, with finished garments hanging in covers"
+            width="1599"
+            height="657"
             fetchPriority="high"
             decoding="async"
           />

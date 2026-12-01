@@ -20,6 +20,7 @@ export const PRICE_LIST_URL = `${SITE_URL}/services#prices`;
 
 export const LOGO_URL = `${SITE_URL}/logo.webp`;
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.webp`;
+export const DEFAULT_OG_IMAGE_ALT = 'Inside New Way Dry Cleaners, F-10 Islamabad: clothes being pressed beside garments in covers';
 
 export const DEFAULT_LOCALE = 'en_PK';
 

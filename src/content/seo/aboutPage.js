@@ -5,11 +5,18 @@ import {
   googleRatingText,
   hoursToWords,
 } from '../../seo/constants.js';
-import { BOOKING_ATTRS, areasHtml, lastUpdatedHtml, sisterShopLineHtml } from '../../seo/landingHtml.js';
+import { BOOKING_ATTRS, areasHtml, landingImg, lastUpdatedHtml, sisterShopLineHtml } from '../../seo/landingHtml.js';
 import { formatLongDate, formatMonthYear, PRICES_UPDATED } from '../prices.js';
 import { getOwnerProfile } from '../team.js';
 
 const NW = LOCATIONS.newWay;
+
+const shopImg = landingImg({
+  src: '/new-way-shop-garments.webp',
+  alt: 'Shalwar kameez, a waistcoat and embroidered outfits hanging inside New Way Dry Cleaners, F-10 Islamabad',
+  width: 1200,
+  height: 1056,
+});
 
 function esc(value) {
   return String(value)
@@ -68,6 +75,7 @@ export function buildAboutMarkup() {
           <p><a href="/${NW.slug}">${NW.name}</a> in F-10 is open ${hoursToWords(NW)}, Monday to Sunday.</p>
         </article>${ratingCard}
       </div>
+      <div class="svc-visual-card media-narrow">${shopImg}</div>
     </div>
   </section>
 

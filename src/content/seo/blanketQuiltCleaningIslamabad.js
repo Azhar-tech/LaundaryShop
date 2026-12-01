@@ -13,11 +13,11 @@ import { formatPkr, getPriceItem } from '../prices.js';
 const NW = LOCATIONS.newWay;
 const BLANKET = getPriceItem('blanket-quilt', 'blanket').price;
 
-const washImg = landingImg({
-  src: '/WashandFold.webp',
-  alt: 'Folded linen stacked on shelves beside a rail of pressed garments',
-  width: 760,
-  height: 502,
+const blanketImg = landingImg({
+  src: '/new-way-blankets-quilts.webp',
+  alt: 'Folded blankets and quilts stacked on a shelf at New Way Dry Cleaners, F-10 Islamabad',
+  width: 495,
+  height: 371,
 });
 
 /** /blanket-quilt-cleaning-islamabad */
@@ -42,7 +42,7 @@ export const BLANKET_MARKUP = `
   <section class="section">
     <div class="container">
       <div class="split">
-        <div class="svc-visual-card">${washImg}</div>
+        <div class="svc-visual-card">${blanketImg}</div>
         <div>
           <span class="eyebrow">The blanket offer</span>
           <h2>Five blankets, pay for four</h2>
