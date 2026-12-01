@@ -5,6 +5,7 @@ import {
   formatItemPrice,
   getPriceCategories,
 } from '../content/prices.js';
+import { PriceNote } from './PriceNote.jsx';
 
 const NW = LOCATIONS.newWay;
 
@@ -14,7 +15,7 @@ const NW = LOCATIONS.newWay;
  *
  * @param {{ category: import('../content/prices.js').PriceCategory, captionSuffix?: string }} props
  */
-export function PriceTable({ category, captionSuffix = `${NW.name} (F-10), PKR` }) {
+export function PriceTable({ category, captionSuffix = `${NW.name} (F-10) standard rates, PKR` }) {
   return (
     <div className="price-card">
       <table className="price-table">
@@ -26,7 +27,7 @@ export function PriceTable({ category, captionSuffix = `${NW.name} (F-10), PKR` 
           <tr>
             <th scope="col">Item</th>
             <th scope="col" className="price-table-amount">
-              Price
+              Standard rate
             </th>
           </tr>
         </thead>
@@ -45,7 +46,8 @@ export function PriceTable({ category, captionSuffix = `${NW.name} (F-10), PKR` 
 }
 
 /**
- * Price tables plus the shared "updated / free pickup" line. Omit `categoryIds` for the full list.
+ * Price tables plus the shared "updated / free pickup" line and one PriceNote below them.
+ * Omit `categoryIds` for the full list.
  *
  * @param {object} props
  * @param {string[]} [props.categoryIds]
@@ -54,6 +56,7 @@ export function PriceTable({ category, captionSuffix = `${NW.name} (F-10), PKR` 
  * @param {boolean} [props.linkToFullList] show a link to the full list on /services
  * @param {string} [props.note] extra sentence shown under the tables
  * @param {string} [props.captionSuffix] shop named in each table caption
+ * @param {object} [props.quoteShop] shop that receives the special-rate quote (default New Way)
  */
 export function PriceSection({
   categoryIds,
@@ -62,6 +65,7 @@ export function PriceSection({
   linkToFullList = false,
   note,
   captionSuffix,
+  quoteShop,
 }) {
   const categories = getPriceCategories(categoryIds);
 
@@ -70,7 +74,7 @@ export function PriceSection({
       <div className="container">
         <div className="section-head">
           <div className="h-left">
-            <span className="eyebrow">Price list</span>
+            <span className="eyebrow">Standard rates</span>
             <h2 id="prices-heading">{heading}</h2>
           </div>
           {intro ? (
@@ -87,6 +91,7 @@ export function PriceSection({
             <PriceTable key={category.id} category={category} captionSuffix={captionSuffix} />
           ))}
         </div>
+        <PriceNote shop={quoteShop} />
         {note || linkToFullList ? (
           <p className="price-note">
             {note ? `${note} ` : null}

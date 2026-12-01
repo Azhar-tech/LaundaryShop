@@ -131,7 +131,7 @@ export function buildAboutMarkup() {
         Quality care is mostly habit. Every piece is checked when it arrives and again before it leaves, and anything delicate is handled separately from the rest of the load. We keep the process the same on a quiet Tuesday and on the Saturday before a wedding.
       </p>
       <p>
-        We also try to be straightforward about money. The <a href="/services#prices">price list on our services page</a> shows the official ${NW.name} prices for the F-10 shop, last updated ${formatMonthYear(PRICES_UPDATED)}. A shalwar kameez wash and press, a shirt, a pant coat and a blanket all have a printed rate. Sofa cleaning and carpet washing have starting prices too, confirmed on WhatsApp once we see a photo.
+        We also try to be straightforward about money. The <a href="/services#prices">price list on our services page</a> shows ${NW.name} standard rates for the F-10 shop, last updated ${formatMonthYear(PRICES_UPDATED)}. A shalwar kameez wash and press, a shirt, a pant coat and a blanket all have a published standard rate. Sofa cleaning and carpet washing have starting prices too, confirmed on WhatsApp once we see a photo.
       </p>
     </div>
   </section>

@@ -10,7 +10,7 @@ const price = (categoryId, itemId) => formatPkr(getPriceItem(categoryId, itemId)
 /** Direct-answer price FAQ. Shared by the visible FAQ and FAQPage JSON-LD on home, F-10 and dry cleaning. */
 export const PRICE_FAQ = {
   q: 'How much does dry cleaning cost in Islamabad?',
-  a: `At ${NW.name} in F-10, a shirt is ${price('shirts-pants', 'shirt')}, a shalwar kameez dry clean ${price('shalwar-kameez', 'dry-clean')}, a pant coat ${price('winter-wear', 'pant-coat')} and a blanket ${price('winter-wear', 'blanket')}. Pickup and delivery are free.`,
+  a: `At ${NW.name} in F-10, standard rates are: a shirt ${price('shirts-pants', 'shirt')}, a shalwar kameez dry clean ${price('shalwar-kameez', 'dry-clean')}, a pant coat ${price('winter-wear', 'pant-coat')} and a blanket ${price('winter-wear', 'blanket')}. Pickup and delivery are free.`,
 };
 
 export const HOME_FAQ = [

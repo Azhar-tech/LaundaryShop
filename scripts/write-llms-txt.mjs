@@ -44,10 +44,11 @@ export function buildLlmsTxt() {
   add(`- [Pickup areas](${SITE_URL}/pickup-areas): every sector with free pickup.`);
   add('');
 
-  add(`## Prices (${NW.name}, ${NW.areaLabel}, ${prices.PRICE_CURRENCY}, updated ${prices.PRICES_UPDATED_LABEL})`, '');
+  add(`## Standard rates (${NW.name}, ${NW.areaLabel}, ${prices.PRICE_CURRENCY}, updated ${prices.PRICES_UPDATED_LABEL})`, '');
   for (const category of prices.PRICE_CATEGORIES) {
     add(`- ${category.name}: ${category.items.map((i) => `${i.name} ${prices.formatItemPrice(i)}`).join('; ')}`);
   }
+  add(`- ${c.PRICE_NOTE}`);
   add('- Pickup and delivery are free.');
   add(`- ${PW.name} uses the same price list.`);
   add(`- Full list: ${SITE_URL}/services#prices`);

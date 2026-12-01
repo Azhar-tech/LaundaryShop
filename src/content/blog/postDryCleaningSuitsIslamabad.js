@@ -37,7 +37,7 @@ export const post = {
     'You do not need to dry clean every suit after every wear. Here is a practical schedule for Islamabad’s climate and daily commutes.',
   priceCategories: ['winter-wear', 'shirts-pants', 'shalwar-kameez'],
   priceHeading: 'Dry cleaning prices for suits, shirts and kameez',
-  priceIntro: 'Official New Way prices from the F-10 shop for suit pieces, shirts and formal kameez.',
+  priceIntro: 'Standard rates from our F-10 shop for suit pieces, shirts and formal kameez.',
   html: `
   <section class="page-hero">
     <div class="container">

@@ -88,6 +88,7 @@ function findAll(node, type, acc = []) {
 }
 
 let failed = false;
+let notedRoutes = 0;
 const fail = (msg) => {
   console.error(`FAIL ${msg}`);
   failed = true;
@@ -202,6 +203,21 @@ for (const route of getPrerenderPaths()) {
     }
   }
 
+  // Every price block (tables or the homepage list) carries exactly one standard-rates note and quote link.
+  const priceBlocks = /class="price-(table|menu)"/.test(html);
+  const notes = (html.match(/class="price-info"/g) || []).length;
+  if (priceBlocks) {
+    if (notes !== 1) fail(`${route} has ${notes} price notes, want 1`);
+    if (!text.includes(c.PRICE_NOTE)) fail(`${route} missing the standard-rates note text`);
+    if (!text.includes(c.QUOTE_CTA)) fail(`${route} missing the special-rate quote link text`);
+    const quoteShop = route === `/${PW.slug}` ? PW : NW;
+    const quoteHref = c.getQuoteUrl(quoteShop).replace(/&/g, '&amp;').replace(/'/g, '&#x27;');
+    if (!html.includes(`href="${quoteHref}"`)) fail(`${route} quote link does not go to ${quoteShop.name}`);
+    notedRoutes += 1;
+  } else if (notes) {
+    fail(`${route} shows a price note without prices`);
+  }
+
   // Pakway: same price list shown with a note, but no Offer / price markup until the owner confirms.
   if (route === `/${PW.slug}`) {
     if (findAll(blocks, 'Offer').length) fail(`${route} emits Offer markup`);
@@ -299,6 +315,9 @@ for (const route of getPrerenderPaths()) {
 
   report.push(row);
 }
+
+// The 15 table pages plus the homepage list.
+if (notedRoutes < 16) fail(`only ${notedRoutes} pages with prices carry the note, want 16+`);
 
 // llms.txt must match what constants.js generates right now.
 const llmsFile = path.join(distDir, 'llms.txt');

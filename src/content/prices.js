@@ -1,5 +1,5 @@
 /**
- * Official New Way Dry Cleaners price list (F-10 shop), in PKR.
+ * New Way Dry Cleaners standard rates (F-10 shop), in PKR.
  *
  * THE ONE FILE TO EDIT PRICES IN. It feeds every price table on the site, the Service/Offer
  * JSON-LD on /services, the price FAQ, the priceRange and llms.txt. Change a number here,
@@ -7,7 +7,7 @@
  *
  * Item fields:
  *   price      number in PKR (omit when the price is only given on WhatsApp)
- *   from       true shows "from Rs. X" (a starting price, not a fixed one)
+ *   from       true shows "From Rs. X" (a true minimum: nobody pays less)
  *   unit       shown after the price, e.g. "per seat"
  *   priceLabel text shown instead of a number, e.g. "Price on WhatsApp"
  *
@@ -169,10 +169,10 @@ export function formatPkr(amount) {
   return `Rs. ${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
 }
 
-/** Text shown in the price cell, e.g. "Rs. 200", "from Rs. 350 per seat" or "Price on WhatsApp". */
+/** Text shown in the price cell, e.g. "Rs. 200", "From Rs. 350 per seat" or "Price on WhatsApp". */
 export function formatItemPrice(item) {
   if (item.price === undefined) return item.priceLabel;
-  return [item.from ? 'from' : '', formatPkr(item.price), item.unit || ''].filter(Boolean).join(' ');
+  return [item.from ? 'From' : '', formatPkr(item.price), item.unit || ''].filter(Boolean).join(' ');
 }
 
 const ALL_CATEGORIES = [...PRICE_CATEGORIES, ...EXTRA_PRICE_CATEGORIES];

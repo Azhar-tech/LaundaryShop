@@ -3,6 +3,7 @@ import parse, { attributesToProps, domToReact } from 'html-react-parser';
 import { Link } from 'react-router-dom';
 import { LivingPhoto } from './components/LivingPhoto.jsx';
 import { MapOnTap } from './components/MapOnTap.jsx';
+import { PriceNote } from './components/PriceNote.jsx';
 
 /** Map static HTML filenames to SPA paths (homepage markup still uses *.html links). */
 function rewriteStaticLinks(html) {
@@ -42,6 +43,9 @@ export function PageContent({ html, slots }) {
       if (domNode.type !== 'tag') return undefined;
       if (domNode.name === 'div' && domNode.attribs?.class?.split(' ').includes('svc-visual-card')) {
         return <LivingPhoto {...attributesToProps(domNode.attribs)}>{domToReact(domNode.children, options)}</LivingPhoto>;
+      }
+      if (domNode.name === 'div' && domNode.attribs && 'data-price-note' in domNode.attribs) {
+        return <PriceNote />;
       }
       if (domNode.name === 'div' && domNode.attribs?.['data-map-embed']) {
         const { style } = attributesToProps(domNode.attribs);

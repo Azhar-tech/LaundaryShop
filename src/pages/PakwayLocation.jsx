@@ -47,7 +47,8 @@ export default function PakwayLocation() {
             <PriceSection
               heading="Pakway prices — same prices as New Way"
               intro="Same prices as New Way. Sofas, carpets and special pieces are confirmed on WhatsApp after a photo."
-              captionSuffix={`${loc.name} (G-15), PKR`}
+              captionSuffix={`${loc.name} (G-15) standard rates, PKR`}
+              quoteShop={loc}
               note="Same prices as New Way."
             />
           ),

@@ -85,7 +85,7 @@ export const PICKUP_AREAS_MARKUP = `
       <h2>What every area gets</h2>
       <ul class="seo-checklist">
         <li>Free pickup and free delivery, with no minimum order</li>
-        <li>The same prices everywhere — see the table below and the <a href="/services#prices">full price list</a></li>
+        <li>The same standard rates everywhere — see the table below and the <a href="/services#prices">full price list</a></li>
         <li>About 24 hours for most clothes; same-day for many items if booked before 5pm</li>
         <li>One WhatsApp number for booking, questions and changes: ${NW.phoneDisplay}</li>
       </ul>

@@ -81,7 +81,7 @@ export function buildContactGuideHtml() {
 
       <h2>Prices before you book</h2>
       <p>
-        You can check what an order will cost before you message. The <a href="/services#prices">price list</a> shows ${NW.name} prices. For the full range of what we do, see <a href="/services">all services</a>, or the pages for <a href="/dry-cleaning-islamabad">dry cleaning</a>, <a href="/laundry-service-islamabad">laundry pickup</a>, <a href="/ironing-service-islamabad">ironing</a>, <a href="/sofa-cleaning-islamabad">sofa cleaning</a> and <a href="/carpet-cleaning-islamabad">carpet washing</a>.
+        You can check our standard rates before you message. The <a href="/services#prices">price list</a> shows ${NW.name} prices. For the full range of what we do, see <a href="/services">all services</a>, or the pages for <a href="/dry-cleaning-islamabad">dry cleaning</a>, <a href="/laundry-service-islamabad">laundry pickup</a>, <a href="/ironing-service-islamabad">ironing</a>, <a href="/sofa-cleaning-islamabad">sofa cleaning</a> and <a href="/carpet-cleaning-islamabad">carpet washing</a>.
       </p>
     </div>
   </section>

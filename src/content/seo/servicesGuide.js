@@ -17,7 +17,7 @@ export function buildServicesGuideHtml() {
     <div class="container blog-prose">
       <h2>How to use this price list</h2>
       <p>
-        The table above is the official ${NW.name} price list for the F-10 shop, in Pakistani rupees, updated ${PRICES_UPDATED_LABEL}. Pickup and delivery are free. Find your garment, add up the rows, and that is what an order costs. Sofa cleaning and carpet washing show starting prices; the final price is confirmed on WhatsApp after a photo.
+        The table above shows ${NW.name} standard rates for the F-10 shop, in Pakistani rupees, updated ${PRICES_UPDATED_LABEL}. Pickup and delivery are free. Find your garment and add up the rows for an estimate at standard rates. We confirm your final price on WhatsApp before we start. Sofa cleaning and carpet washing show starting prices; the final price is confirmed on WhatsApp after a photo.
       </p>
 
       <h2>Dry cleaning</h2>
